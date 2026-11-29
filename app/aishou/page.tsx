@@ -143,6 +143,11 @@ export default function AishouPage() {
               onChange={(e) => setCodeA(e.target.value.toUpperCase())}
               placeholder="例: 0K7M"
               maxLength={6}
+              autoCapitalize="characters"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="go"
               className="input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase"
             />
           </div>
@@ -153,6 +158,11 @@ export default function AishouPage() {
               onChange={(e) => setCodeB(e.target.value.toUpperCase())}
               placeholder="例: 9QAB"
               maxLength={6}
+              autoCapitalize="characters"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="go"
               className="input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase"
             />
           </div>

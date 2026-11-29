@@ -125,7 +125,7 @@ export default function DictPage() {
 
       <div className="flex items-center gap-2">
         <span className="text-sm text-sub">絞り込み:</span>
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="select-base text-sm py-1.5">
+        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="select-base">
           <option>すべて</option>
           {options.map((d) => (
             <option key={d}>{d}</option>
