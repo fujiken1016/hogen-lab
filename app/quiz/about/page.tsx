@@ -78,7 +78,7 @@ function BarChart({
 const TOC = [
   { id: "genre", label: "どの語から出題しているか" },
   { id: "source", label: "出典照合とは何をしているか" },
-  { id: "hantei", label: "合否の判定基準（8問中6問）" },
+  { id: "hantei", label: "合否の判定基準（8問中7問）" },
   { id: "gokai", label: "「答え」は辞典の語釈であって、正解ではない" },
   { id: "doukei", label: "同じ語形・同じ意味をどう扱っているか" },
   { id: "zu", label: "図と表の読み方" },
@@ -190,9 +190,9 @@ export default function QuizAboutPage() {
       </section>
 
       <section id="hantei" className="card p-5 space-y-3">
-        <h2 className="font-bold text-2xl">🏅 合否の判定基準（8問中6問）</h2>
+        <h2 className="font-bold text-2xl">🏅 合否の判定基準（8問中7問）</h2>
         <p className="text-sm leading-relaxed">
-          <strong>8問中6問（80%）が辞典の語釈と一致すると合格バッジ</strong>が出ます。
+          <strong>8問中7問（87.5%）以上が辞典の語釈と一致すると合格バッジ</strong>が出ます。「8割」はコードの上で正答率0.8以上と決めているため、8問では7問からが合格で、6問（75%）はあと1問足りません。
           方言ごとに難易度は変わりますが、基準は全{QUIZ_DIALECTS.length}方言で同じ8割です。
           方言によって合格ラインを上げ下げすると、検定同士を比べられなくなるためです。
         </p>
@@ -389,7 +389,7 @@ export default function QuizAboutPage() {
             出題は辞典に立項している語だけ。出典を照合し終えた語から先に出しています。
           </li>
           <li className="text-sm leading-relaxed">
-            合格は8問中6問（8割）。全{QUIZ_DIALECTS.length}方言で基準は同じです。
+            合格は8問中7問以上（正答率8割以上）。全{QUIZ_DIALECTS.length}方言で基準は同じです。
           </li>
           <li className="text-sm leading-relaxed">
             「答え」は辞典の語釈です。あなたの言葉が間違いという意味ではありません。

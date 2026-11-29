@@ -63,6 +63,16 @@ export default function QuizIndexPage() {
         );
       })}
 
+      <section className="card p-5 space-y-2">
+        <h2 className="font-bold text-lg">検定のしくみ（先に読む人向け）</h2>
+        <ul className="list-disc pl-5 space-y-1 text-sm text-sub leading-relaxed">
+          <li>1方言あたり8問の4択で、選ぶのは語の意味です。選択肢の並びは、始めるたびに入れ替わります。</li>
+          <li>合格は正答率0.8以上です。8問なので7問以上が合格で、6問（75%）は届きません。</li>
+          <li>合格バッジは、お使いのブラウザの中（localStorage）にだけ記録されます。サーバーには送らないので、端末の変更やブラウザのデータ削除で消えます。</li>
+          <li>「答え」は方言ラボ辞典の語釈です。地域や世代で使い方が違うときは、辞典側の記述を直します。誤りのご指摘は <Link href="/contact" className="text-primary-text underline underline-offset-2">お問い合わせ</Link> からどうぞ。</li>
+        </ul>
+      </section>
+
       {/* 2026-09-14: 出題方針・判定基準の本文は /quiz/about に集約した */}
       <p className="text-sm text-sub leading-relaxed">
         出題は方言ラボ辞典に立項している語だけ。判定は辞典の語釈にもとづきます。
