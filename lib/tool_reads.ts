@@ -122,6 +122,22 @@ const DIALECT_SPECIFIC: Record<string, { slug: string; reason: string }> = {
     slug: "toyama-ben-cha-nene-bayaku",
     reason: "例文95文のうち41文が「ちゃ」で終わる。呉東・呉西の区画と、「ねね」「ばやく」の意味も読みます。",
   },
+  出雲弁: {
+    slug: "izumo-ben-zuzu-tohoku",
+    reason: "「西のズーズー弁」は語彙でも東北に近いのか。辞典の92語を、東北・中国の方言と並べて数えました。",
+  },
+  信州弁: {
+    slug: "shinshu-ben-kowai-zura-ni",
+    reason: "「こわい」は固い。文末は「ずら」より「に」が多い。辞典の例文100文を数えました。",
+  },
+  金沢弁: {
+    slug: "kanazawa-ben-masshi-gen-gaine",
+    reason: "「まっし」「げん」「がいね」は何文あるか。辞典の例文102文の語尾を、Wikipedia の説明と見比べました。",
+  },
+  和歌山弁: {
+    slug: "wakayama-ben-ise-chikai",
+    reason: "大阪弁とは2語、伊勢弁とは17語。辞典の語の重なりと、「のし」「よし」の例文を数えました。",
+  },
   大阪弁: {
     slug: "media-to-hogen",
     reason: "テレビの「ニセ関西弁」はなぜ生まれたのか。役割語としての方言の話。",

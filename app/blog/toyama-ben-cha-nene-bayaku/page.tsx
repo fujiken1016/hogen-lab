@@ -277,6 +277,12 @@ export default function Page() {
         にあります。
       </P>
 
+      <P>
+        金沢弁の「まっし」「げん」「がいね」は、
+        <Link href="/blog/kanazawa-ben-masshi-gen-gaine" className={LINK}>金沢弁の語尾を数えた記事</Link>
+        にあります。
+      </P>
+
       <P>この記事の数字は、出どころで3つに分かれます。</P>
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-2">
         <li>方言区画、「ちゃ」「られ」「まいけ」「け」の説明、「ねね」「ばやく」「だら」の意味：Wikipedia「富山弁」の記述です。同記事には独自研究を含む可能性の注意書きがあり、引用元の原典は確認していません。</li>

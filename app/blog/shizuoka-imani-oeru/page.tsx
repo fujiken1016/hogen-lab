@@ -192,6 +192,12 @@ export default function Page() {
         </Link>
       </P>
 
+      <P>
+        静岡弁と重なる語が多い信州弁は、
+        <Link href="/blog/shinshu-ben-kowai-zura-ni" className="text-primary-text underline underline-offset-2">信州弁の「こわい」と文末「に」を数えた記事</Link>
+        で読めます。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

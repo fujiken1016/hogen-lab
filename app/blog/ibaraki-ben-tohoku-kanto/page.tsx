@@ -360,6 +360,12 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        東北の方言との語の重なりを、日本海側の出雲弁で数えた記事は、
+        <Link href="/blog/izumo-ben-zuzu-tohoku" className={LINK}>出雲弁と東北の方言を数えた記事</Link>
+        にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

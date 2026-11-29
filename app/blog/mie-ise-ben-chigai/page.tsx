@@ -293,6 +293,12 @@ export default function Page() {
         </Link>
       </P>
 
+      <P>
+        伊勢弁と重なる語が多い和歌山弁は、
+        <Link href="/blog/wakayama-ben-ise-chikai" className={LINK}>和歌山弁と伊勢弁の重なりを数えた記事</Link>
+        で読めます。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
