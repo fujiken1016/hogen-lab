@@ -3,6 +3,8 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { ArticleToc } from "@/components/ArticleToc";
+import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("hitei-kei-chiiki")!;
 
@@ -32,11 +34,29 @@ export default function Page() {
         「行かない」を実際に置き換えてみたい人は、方言ラボの<Link href="/translate/kansai" className="text-primary-text underline underline-offset-2">大阪弁 変換</Link>や<Link href="/translate/hakata" className="text-primary-text underline underline-offset-2">博多弁 変換</Link>で、否定形がどう変わるか試せます。
       </P>
 
-      <H2>「行かん」の意味は？ 紛らわしい「いかん」との違い</H2>
+      <ArticleToc items={[
+        { id: "s1", label: "「行かん」の意味は？ 紛らわしい「いかん」との違い" },
+        { id: "s2", label: "大きな線は「ない」と「ん」" },
+        { id: "s3", label: "関西の「〜へん」はどこから来たのか" },
+        { id: "s4", label: "いま広がっている「〜やん」" },
+        { id: "s5", label: "過去の否定でも、地域が割れる" },
+        { id: "s6", label: "そのほかの否定形" },
+        { id: "s7", label: "まとめ：次にやること" },
+      ]} />
+
+      <H2 id="s1">「行かん」の意味は？ 紛らわしい「いかん」との違い</H2>
       <P>
         「行かん」は、「行かない」にあたる西日本・九州の言い方です。意味は打ち消しで、
         「行かぬ」が縮まった形と説明されます（次の節でくわしく扱います）。
       </P>
+      <SentenceList
+        caption="同じ音でも別の語（本文で挙げた3つ。博多弁辞典・古文の説明にもとづく）"
+        items={[
+          { s: "行かん", note: "「行かない」にあたる西日本・九州の言い方。打ち消し" },
+          { s: "それはいかん", note: "「いけない・だめ」の意味。博多弁辞典では、行くの打消とは別の見出し" },
+          { s: "いざ行かん", note: "古文の「ん」は打消ではなく、「行こう」という意志の助動詞「む」" },
+        ]}
+      />
       <P>
         同じ音の「いかん」には、別の意味もあります。博多弁辞典（博多弁推進会）は「いかん」を二つ立てていて、
         一つは〔行くの打消〕の「行かない」、もう一つは「いけない・だめ」です。
@@ -47,7 +67,7 @@ export default function Page() {
         現代の方言の「行かん」（行かない）とは別物なので、文脈で見分けます。
       </P>
 
-      <H2>大きな線は「ない」と「ん」</H2>
+      <H2 id="s2">大きな線は「ない」と「ん」</H2>
       <P>
         いちばん太い境目は、<strong>東の「ない」と西の「ん」</strong>です。
         西日本の「ん」は、古い打ち消しの助動詞「ぬ」から続く形とされ、
@@ -65,6 +85,14 @@ export default function Page() {
           → 東西境界線の記事
         </Link>
       </P>
+      <BigNums
+        caption="国立国語研究所『方言文法全国地図』の規模（第4集の否定表現は16項目・全55面）"
+        items={[
+          { n: "807", unit: "地点", label: "面接調査をした全国の地点数" },
+          { n: "267", unit: "項目", label: "調べた文法・表現法の項目" },
+          { n: "16", unit: "項目", label: "第4集に含まれる否定表現" },
+        ]}
+      />
       <Note title="全国の否定形を、まとめて見た地図がある">
         国立国語研究所『方言文法全国地図』は、
         <strong>全国807地点で文法・表現法267項目を面接調査</strong>した結果を地図化したものです。
@@ -73,13 +101,21 @@ export default function Page() {
         分布を自分の目で確かめたい人は、PDF版が公開されているので直接見るのが早いです。
       </Note>
 
-      <H2>関西の「〜へん」はどこから来たのか</H2>
+      <H2 id="s3">関西の「〜へん」はどこから来たのか</H2>
       <P>
         関西の否定といえば「行かへん」「食べへん」。
         この「へん」の出どころについては、
         <strong>「〜はせぬ」が縮まったという説</strong>がよく挙げられます。
         「ありはせぬ」→「ありゃせん」→「あらへん」のような変化を想定する説明です。
       </P>
+      <SentenceList
+        caption="「〜はせぬ」が縮まったという説の想定する変化（説明のひとつで、決着はしていない）"
+        items={[
+          { s: "ありはせぬ", note: "もとの形として想定される" },
+          { s: "ありゃせん", note: "縮まった途中の形" },
+          { s: "あらへん", note: "関西の「へん」の形" },
+        ]}
+      />
       <P>
         ただし、ここは断定を避けたいところです。
         「へん」の成立過程については研究者のあいだでも複数の見方があり、
@@ -101,13 +137,20 @@ export default function Page() {
         方言が古い形のまま止まっているわけではない、という良い例です。
       </P>
 
-      <H2>いま広がっている「〜やん」</H2>
+      <H2 id="s4">いま広がっている「〜やん」</H2>
       <P>
         さらに新しい動きもあります。同じ紹介記事によると、
         若年層（19〜29歳）では「見やん」にあたる「ミヤン」が24.6%現れ、
         <strong>老年層・壮年層にはほとんど見られない</strong>とされています。
         「来やん」「しやん」も同様です。
       </P>
+      <BigNums
+        caption="世代別の出現率（大修館書店 WEB国語教室が紹介する調査にもとづく）"
+        items={[
+          { n: "72.6", unit: "%", label: "壮年層で優勢な「見ない」の「ミーヒン」" },
+          { n: "24.6", unit: "%", label: "若年層（19〜29歳）に現れる「ミヤン」" },
+        ]}
+      />
       <P>
         ここからが本題です。この「〜やん」、
         <strong>和歌山県・三重県・奈良県南部では、いまも老年層が使っている</strong>と紹介されています。
@@ -126,7 +169,7 @@ export default function Page() {
         </Link>
       </Note>
 
-      <H2>過去の否定でも、地域が割れる</H2>
+      <H2 id="s5">過去の否定でも、地域が割れる</H2>
       <P>
         現在形だけでなく、過去の否定も地域差が大きい部分です。
         「行かなかった」に対して、
@@ -134,13 +177,21 @@ export default function Page() {
         「〜なんだ」は近世の上方でよく使われた形で、
         いまも近畿・中国・四国などの年配層に残っています。
       </P>
+      <ArticleTable
+        caption="過去の否定の形と、使われる層（本文の説明をまとめたもの）"
+        heads={["形", "どこで・誰が"]}
+        rows={[
+          ["行かなんだ", "近世の上方でよく使われた形。いまも近畿・中国・四国などの年配層に残る"],
+          ["行かんかった", "若い世代で優勢になっている地域が多い"],
+        ]}
+      />
       <P>
         一方、若い世代では<strong>「行かんかった」</strong>が優勢になっている地域が多く、
         ここでも世代交代が進んでいます。
         同じ県内で、祖父母は「行かなんだ」、孫は「行かんかった」という状態は珍しくありません。
       </P>
 
-      <H2>そのほかの否定形</H2>
+      <H2 id="s6">そのほかの否定形</H2>
       <P>
         <strong>「〜ねぇ」（東北・関東）</strong>——「ない」の変化形。
         「行かねぇ」「知らねぇ」。乱暴な言い方というより、
@@ -163,49 +214,45 @@ export default function Page() {
         </Link>
       </P>
 
-      <div className="overflow-x-auto my-5">
-        <table className="w-full text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
-            否定形の地域差の早見表（本文で取り上げた形。使われる範囲は目安で、世代や県内でも違う）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">形</th>
-              <th scope="col" className="py-2 pr-3 font-bold">おもな地域</th>
-              <th scope="col" className="py-2 font-bold">ひとこと</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["〜ない", "東日本を中心に広く", "標準語と同じ。「ぬ」より新しい形と説明される"],
-              ["〜ねぇ", "東北・関東", "「ない」の変化形。ふつうの形として使われてきた"],
-              ["〜ん", "西日本・九州", "「ぬ」から続く形とされる。九州は基本的に「ん」"],
-              ["〜へん", "関西", "「〜はせぬ」が縮まったという説があるが、決着はしていない"],
-              ["〜せん", "中部〜西日本の一部", "「行きゃせん」のように「〜はせぬ」系が短くなった形"],
-              ["〜やん", "大阪の若年層。和歌山・三重・奈良南部の老年層", "周辺部にあった形が中心に入った、と説明される"],
-            ].map(([c0, c1, c2]) => (
-              <tr key={c0} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap font-bold">{c0}</td>
-                <td className="py-2 pr-3 break-words">{c1}</td>
-                <td className="py-2 break-words">{c2}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ArticleTable
+        caption="否定形の地域差の早見表（本文で取り上げた形。使われる範囲は目安で、世代や県内でも違う）"
+        heads={["形", "おもな地域", "ひとこと"]}
+        rows={[
+          ["〜ない", "東日本を中心に広く", "標準語と同じ。「ぬ」より新しい形と説明される"],
+          ["〜ねぇ", "東北・関東", "「ない」の変化形。ふつうの形として使われてきた"],
+          ["〜ん", "西日本・九州", "「ぬ」から続く形とされる。九州は基本的に「ん」"],
+          ["〜へん", "関西", "「〜はせぬ」が縮まったという説があるが、決着はしていない"],
+          ["〜せん", "中部〜西日本の一部", "「行きゃせん」のように「〜はせぬ」系が短くなった形"],
+          ["〜やん", "大阪の若年層。和歌山・三重・奈良南部の老年層", "周辺部にあった形が中心に入った、と説明される"],
+        ]}
+      />
 
-      <H2>まとめ</H2>
+      <H2 id="s7">まとめ：次にやること</H2>
       <P>
         否定形は、語彙のように「知っているかどうか」ではなく、
         <strong>体に染みついた文法</strong>です。
         だから引っ越しても最後まで残りやすく、
         逆に言えば、いちばん自分の出どころを言い当てられる部分でもあります。
       </P>
+      <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-2">
+        <li>いちばん太い境目は、東の「ない」と西の「ん」。</li>
+        <li>関西の「へん」は「〜はせぬ」が縮まったという説があるが、決着はしていない。</li>
+        <li>壮年層では「ミーヒン」が優勢で、若年層には「ミヤン」が現れるなど、形は世代で動いている。</li>
+      </ul>
       <P>
         そして、その否定形もまた動いています。
         「メーヘン」が「ミーヒン」になり、「ミヤン」が現れる。
         方言は保存された標本ではなく、
         いまも形を変えている生きた仕組みです。
+      </P>
+      <P>
+        次にやることは、自分が「行かない」をどう言うかを、家族や友だちと言い比べてみることです。
+        方言ラボの大阪弁変換に文を入れて、置き換わる語を見てみるのもひとつの手です。
+      </P>
+      <P>
+        <Link href="/translate/kansai" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
+          → 大阪弁変換で「行かない」を置き換えてみる
+        </Link>
       </P>
 
       <ShindanCta
