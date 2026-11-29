@@ -196,6 +196,12 @@ export default function Page() {
         body="言葉づかい6問・性格4問の診断で、あなたの言語感覚に近い方言キャラを判定します。地元を離れた人ほど、意外な結果が出ます。"
       />
 
+      <P>
+        「なげる」が捨てるの意味になる地域は、
+        <Link href="/blog/suteru-hogen-hokasu-nageru" className="text-primary-text underline underline-offset-2">「捨てる」の方言を辞典で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

@@ -196,6 +196,12 @@ export default function Page() {
         そのため、この3語を「山形県内どこでも通じる」とは書いていません。
       </Note>
 
+      <P>
+        「捨てる」の言い方を35方言で並べた様子は、
+        <Link href="/blog/suteru-hogen-hokasu-nageru" className="text-primary-text underline underline-offset-2">「捨てる」の方言を数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

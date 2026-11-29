@@ -150,6 +150,34 @@ const DIALECT_SPECIFIC: Record<string, { slug: string; reason: string }> = {
 
 /** 2本目も方言固有の記事を出したい方言（1本目は DIALECT_SPECIFIC）。 */
 const SPECIFIC_SECOND: Record<string, { slug: string; reason: string }> = {
+  岡山弁: {
+    slug: "kowai-hogen-kyoutee-ezui",
+    reason: "「きょうてー」は鳥取・出雲・広島・讃岐にもある。辞典の「怖い」21語を、形で分けて数えました。",
+  },
+  金沢弁: {
+    slug: "baka-hogen-dara-tawake-ango",
+    reason: "「だら」は富山・鳥取・出雲にもある。辞典の「ばか」にあたる26語を数えました。",
+  },
+  出雲弁: {
+    slug: "baka-hogen-dara-tawake-ango",
+    reason: "「だらず」は鳥取にも、「だら」は北陸にもある。辞典の「ばか」にあたる26語を数えました。",
+  },
+  山形弁: {
+    slug: "suteru-hogen-hokasu-nageru",
+    reason: "「うだる」は捨てるの意味。「捨てる」の言い方を、辞典26語と診断35方言で数えました。",
+  },
+  名古屋弁: {
+    slug: "tsukareta-hogen-erai-kowai",
+    reason: "「えらい」は疲れたの意味。「疲れた」の言い方を、35方言で数えました。",
+  },
+  仙台弁: {
+    slug: "kowai-hogen-kyoutee-ezui",
+    reason: "「おっかね」は怖いの意味。辞典の「怖い」21語を、形で分けて数えました。",
+  },
+  長崎弁: {
+    slug: "kowai-hogen-kyoutee-ezui",
+    reason: "「えずか」「おとろしか」は怖いの意味。辞典の「怖い」21語を、形で分けて数えました。",
+  },
   北海道弁: {
     slug: "ainugo-chimei",
     reason: "「〜内」「〜別」が多い理由。北海道の地名の多くはアイヌ語に漢字を当てたものです。",

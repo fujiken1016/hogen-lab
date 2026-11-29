@@ -9,7 +9,7 @@
  },
  "/aishou": {
   "published": "2026-08-02",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/blog": {
   "published": "2026-08-12",
@@ -29,6 +29,10 @@
  },
  "/blog/awa-ben-jo-deyo-ken": {
   "published": "2026-11-28",
+  "modified": "2026-11-29"
+ },
+ "/blog/baka-hogen-dara-tawake-ango": {
+  "published": "2026-11-29",
   "modified": "2026-11-29"
  },
  "/blog/chousi-ni-noru-hogen": {
@@ -111,6 +115,10 @@
   "published": "2026-11-23",
   "modified": "2026-11-29"
  },
+ "/blog/kowai-hogen-kyoutee-ezui": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
+ },
  "/blog/kyoto-kotoba-dosu-haru": {
   "published": "2026-11-23",
   "modified": "2026-11-23"
@@ -191,6 +199,10 @@
   "published": "2026-11-04",
   "modified": "2026-11-29"
  },
+ "/blog/suteru-hogen-hokasu-nageru": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
+ },
  "/blog/tohoku-6hogen-kasanari": {
   "published": "2026-11-29",
   "modified": "2026-11-29"
@@ -215,6 +227,10 @@
   "published": "2026-11-28",
   "modified": "2026-11-29"
  },
+ "/blog/tsukareta-hogen-erai-kowai": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
+ },
  "/blog/wakayama-ben-ise-chikai": {
   "published": "2026-11-29",
   "modified": "2026-11-29"
@@ -237,7 +253,7 @@
  },
  "/dict": {
   "published": "2026-08-02",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/disclaimer": {
   "published": "2026-08-02",
@@ -245,7 +261,7 @@
  },
  "/doko": {
   "published": "2026-08-14",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/kawaii": {
   "published": "2026-08-14",
@@ -261,11 +277,11 @@
  },
  "/quiz": {
   "published": "2026-08-02",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/quiz/about": {
   "published": "2026-09-14",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/quiz/akita": {
   "published": "2026-08-14",
@@ -409,7 +425,7 @@
  },
  "/shindan": {
   "published": "2026-08-02",
-  "modified": "2026-11-20"
+  "modified": "2026-11-29"
  },
  "/today": {
   "published": "2026-08-02",

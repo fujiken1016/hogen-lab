@@ -318,6 +318,12 @@ export default function Page() {
         そのため、これらを「長崎の人はこう話す」とは書いていません。
       </Note>
 
+      <P>
+        長崎弁の「えずか」「おとろしか」を含む、「怖い」の方言は、
+        <Link href="/blog/kowai-hogen-kyoutee-ezui" className="text-primary-text underline underline-offset-2">「怖い」の方言を辞典21語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

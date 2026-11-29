@@ -297,6 +297,12 @@ export default function Page() {
         そのため、これらを「信州ではこう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        「疲れた」の言い方が、「こわい」「えらい」などに分かれる様子は、
+        <Link href="/blog/tsukareta-hogen-erai-kowai" className="text-primary-text underline underline-offset-2">「疲れた」の方言を35方言で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

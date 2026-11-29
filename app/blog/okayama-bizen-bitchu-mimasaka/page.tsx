@@ -346,6 +346,12 @@ export default function Page() {
         そのため、これらを「備前ではこう、美作ではこう」と断定する形では書いていません。
       </Note>
 
+      <P>
+        岡山弁の「きょうてー」を含む、「怖い」の方言は、
+        <Link href="/blog/kowai-hogen-kyoutee-ezui" className="text-primary-text underline underline-offset-2">「怖い」の方言を辞典21語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

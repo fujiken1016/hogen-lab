@@ -334,6 +334,12 @@ export default function Page() {
         そのため、これらを「福島の人は全員こう話す」という形では書いていません。
       </Note>
 
+      <P>
+        「こわい」と並ぶ「えらい」まで、35方言の「疲れた」を数えた記事は、
+        <Link href="/blog/tsukareta-hogen-erai-kowai" className="text-primary-text underline underline-offset-2">「疲れた」の方言を数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

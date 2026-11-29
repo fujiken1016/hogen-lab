@@ -285,6 +285,12 @@ export default function Page() {
         そのため、これらを「金沢ではこう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        「だら」の仲間（富山・鳥取・出雲）は、
+        <Link href="/blog/baka-hogen-dara-tawake-ango" className="text-primary-text underline underline-offset-2">「ばか」の方言を辞典26語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {
