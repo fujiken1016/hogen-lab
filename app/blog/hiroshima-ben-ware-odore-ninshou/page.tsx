@@ -336,6 +336,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        隣の山口県の言葉は、<Link href="/blog/yamaguchi-ben-buchi-cha-chotoru" className="text-primary-text underline underline-offset-2">山口弁の「ぶち」「〜ちゃ」「〜ちょる」を広島弁と並べて数えた記事</Link>で読めます。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

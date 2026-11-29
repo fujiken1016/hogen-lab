@@ -75,8 +75,12 @@ const DIALECT_SPECIFIC: Record<string, { slug: string; reason: string }> = {
     reason: "例文100文のうち47文が「て」で終わる。「すけ」の語源と、新潟県内の方言区分も読みます。",
   },
   土佐弁: {
-    slug: "media-to-hogen",
-    reason: "ドラマやマンガの「龍馬語」がどう作られたか。役割語としての方言の話。",
+    slug: "tosa-ben-zeyo-chiya-ki",
+    reason: "「ぜよ」は辞典の例文98文で6文だけ。「ちや」「き」を、変換結果と一緒に数えました。",
+  },
+  山口弁: {
+    slug: "yamaguchi-ben-buchi-cha-chotoru",
+    reason: "「ぶち」「〜ちゃ」「〜ちょる」を辞典の例文96文で数え、広島弁と並べて読みます。",
   },
   讃岐弁: {
     slug: "sanuki-okiru-makeru",

@@ -85,7 +85,7 @@
  },
  "/blog/ibaraki-ben-tohoku-kanto": {
   "published": "2026-11-25",
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  "/blog/iyo-ben-zonamoshi": {
   "published": "2026-11-23",
@@ -125,7 +125,7 @@
  },
  "/blog/mie-ise-ben-chigai": {
   "published": "2026-11-23",
-  "modified": "2026-11-25"
+  "modified": "2026-11-29"
  },
  "/blog/nagasaki-reibun-bunmatsu": {
   "published": "2026-11-23",
@@ -134,6 +134,10 @@
  "/blog/nagoya-ben-gaya-gane-namo": {
   "published": "2026-11-25",
   "modified": "2026-11-26"
+ },
+ "/blog/nanbu-ben-gansu-tsugaru-chigai": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
  },
  "/blog/naze-hogen-umareru": {
   "published": "2026-08-12",
@@ -159,6 +163,10 @@
   "published": "2026-11-11",
   "modified": "2026-11-23"
  },
+ "/blog/osaka-ben-moukarimakka-wate": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
+ },
  "/blog/sanuki-okiru-makeru": {
   "published": "2026-11-01",
   "modified": "2026-11-08"
@@ -166,6 +174,10 @@
  "/blog/sendai-ben-ccha-dakara": {
   "published": "2026-11-25",
   "modified": "2026-11-25"
+ },
+ "/blog/shikoku-4hogen-tosa-dake-chigau": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
  },
  "/blog/shindan-guide": {
   "published": "2026-08-12",
@@ -177,11 +189,19 @@
  },
  "/blog/shizuoka-imani-oeru": {
   "published": "2026-11-04",
-  "modified": "2026-11-08"
+  "modified": "2026-11-29"
+ },
+ "/blog/tohoku-6hogen-kasanari": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
  },
  "/blog/tohoku-kansai-hakata": {
   "published": "2026-08-12",
   "modified": "2026-11-24"
+ },
+ "/blog/tosa-ben-zeyo-chiya-ki": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
  },
  "/blog/tottemo-hogen-henkan": {
   "published": "2026-11-11",
@@ -189,7 +209,7 @@
  },
  "/blog/toyama-ben-cha-nene-bayaku": {
   "published": "2026-11-28",
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  "/blog/tsugaru-ben-hande-ja": {
   "published": "2026-11-28",
@@ -202,6 +222,10 @@
  "/blog/yamagata-udaru-kamasu": {
   "published": "2026-11-04",
   "modified": "2026-11-08"
+ },
+ "/blog/yamaguchi-ben-buchi-cha-chotoru": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29"
  },
  "/blog/yobina-chiiki-sa": {
   "published": "2026-08-13",

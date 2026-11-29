@@ -370,6 +370,10 @@ export default function Page() {
         </Link>
       </P>
 
+      <P>
+        大阪弁の古い言い回しが今も使われているかは、<Link href="/blog/osaka-ben-moukarimakka-wate" className="text-primary-text underline underline-offset-2">「もうかりまっか」「わて」を辞典の大阪弁96語とWikipediaの説明で照らした記事</Link>で読めます。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

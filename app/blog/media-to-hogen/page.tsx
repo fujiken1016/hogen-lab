@@ -186,6 +186,10 @@ export default function Page() {
         body="言葉づかい6問・性格4問の全10問。全国35体のご当地キャラから、あなたの言語感覚に近い相棒を判定します。"
       />
 
+      <P>
+        「龍馬語」の「ぜよ」が、辞典の土佐弁の例文でどれだけ出てくるかは、<Link href="/blog/tosa-ben-zeyo-chiya-ki" className="text-primary-text underline underline-offset-2">土佐弁の「ぜよ」「ちや」「き」を例文98文で数えた記事</Link>で読めます。
+      </P>
+
       <Sources
         items={[
           {
