@@ -6,8 +6,9 @@
 // 既存の TranslateTool には触っていない（個別ページの挙動を変えないため）。
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { STANDARD } from "@/lib/data";
+import { shake } from "@/lib/shake";
 import { track } from "@/lib/ga";
 import { convert, type ConvertResult } from "@/lib/translate_dict";
 
@@ -40,8 +41,18 @@ export default function RegionTranslateTool({
     setRows(null);
   }
 
+  // 空のまま押しても「反応なし」にしない（J926・K83）：文・赤枠・シェイク（0.4秒・左右6px）で返す
+  const [warn, setWarn] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
   function run() {
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      setWarn("変換したい文を入力してください");
+      shake(inputRef.current);
+      inputRef.current?.focus();
+      return;
+    }
+    setWarn("");
     let out: Row[];
     if (mode === "to") {
       out = dialects.map((dia) => ({ dia, res: convert(text, STANDARD, dia.name) }));
@@ -114,12 +125,17 @@ export default function RegionTranslateTool({
           </label>
           <textarea
             id="region-text"
+            ref={inputRef}
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setText(e.target.value);
+              if (warn) setWarn("");
+            }}
             placeholder={mode === "to" ? "例：今日はとても寒いね。こっちにおいで" : `${fromDia}の文を入力`}
             rows={4}
             maxLength={500}
-            className="input-base resize-none"
+            aria-invalid={!!warn && !text.trim() ? true : undefined}
+            className={warn && !text.trim() ? "input-base resize-none field-bad" : "input-base resize-none"}
           />
         </div>
 
@@ -136,9 +152,19 @@ export default function RegionTranslateTool({
           </div>
         )}
 
-        <button type="button" onClick={run} disabled={!text.trim()} className="btn-primary w-full min-h-[48px]">
+        <button
+          type="button"
+          onClick={run}
+          aria-disabled={!text.trim()}
+          className="btn-primary w-full min-h-[48px] aria-disabled:opacity-40 aria-disabled:cursor-not-allowed"
+        >
           {mode === "to" ? `${dialects.length}方言にまとめて変換する` : "標準語に変換する"}
         </button>
+        {warn && (
+          <p role="alert" className="field-msg">
+            {warn}
+          </p>
+        )}
       </div>
 
       {rows && (

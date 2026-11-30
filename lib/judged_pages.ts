@@ -1,9 +1,9 @@
 /**
- * 効果判定中の面（J671 の東北弁・九州弁だけ。判定日 12/08・12/22 の後に J926 が解除する）。
- * それ以外の判定・対照面は J925（K89）で見た目と操作の改善を当てたので載せない。
+ * 効果判定中の面の一覧（見た目・挙動を変えない面）。
+ * J926（K89）で東北弁・九州弁（J671・RegionTranslatePage）にも組版・シェイクを当てたので、現在は空。
  * 台帳＝副業/seo_loop/changes_log.md
  */
-const JUDGED_TRANSLATE = ["tohoku", "kyushu"];
+const JUDGED_TRANSLATE: string[] = [];
 const JUDGED_BLOG: string[] = [];
 
 export const JUDGED_TRANSLATE_SLUGS: ReadonlySet<string> = new Set(JUDGED_TRANSLATE);
