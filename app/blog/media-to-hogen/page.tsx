@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, PrBox, Sources, ShindanCta } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, PrBox, Sources, ShindanCta, AmazonBooks } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("media-to-hogen")!;
@@ -180,6 +180,13 @@ export default function Page() {
         だからこそ、記号の向こう側に生活のことばがあることは、
         ときどき思い出しておきたいところです。
       </P>
+
+      <AmazonBooks
+        lead="この記事で触れたヴァーチャル方言の考え方を、岩波ジュニア新書の1冊で読みたい人に。"
+        books={[
+          { name: "方言萌え!? ヴァーチャル方言を読み解く", meta: "田中ゆかり／岩波ジュニア新書", asin: "4005008453" },
+        ]}
+      />
 
       <ShindanCta
         title="あなたは、どの方言キャラ？"

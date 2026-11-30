@@ -187,6 +187,45 @@ export function PrBox({
   );
 }
 
+/**
+ * Amazonアソシエイト（本人の直アカウント）の書籍リンク枠。文中の書籍リンクを1〜2点だけ置く。
+ * 価格・在庫・星評価は載せない（Amazon規約）。ASINはISBN-10（openBDで書名・版元・刊行年月を照合した実在の書籍のみ）。
+ */
+export function AmazonBooks({
+  lead,
+  books,
+}: {
+  lead: string;
+  books: { name: string; meta: string; asin: string }[];
+}) {
+  return (
+    <section className="my-7 rounded-xl border border-line bg-paper/60 px-4 py-4">
+      <p className="text-base leading-[1.9] mb-1.5">{lead}</p>
+      <ul>
+        {books.map((b) => (
+          <li key={b.asin}>
+            <a
+              href={`https://www.amazon.co.jp/dp/${b.asin}?tag=mainichilab01-22`}
+              target="_blank"
+              rel="sponsored noopener"
+              className="flex min-h-[48px] items-center gap-2 text-base text-primary-text underline"
+            >
+              <span className="min-w-0 break-words">
+                『{b.name}』
+                <span className="text-sm text-sub no-underline"> {b.meta}</span>
+              </span>
+              <span aria-hidden className="ml-auto shrink-0">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1.5 text-sm leading-[1.7] text-sub">
+        Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。
+      </p>
+    </section>
+  );
+}
+
 /** 参考文献・出典の一覧（記事末に置く） */
 export function Sources({ items }: { items: { label: string; url?: string }[] }) {
   return (

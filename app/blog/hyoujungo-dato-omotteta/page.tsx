@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, WordCard } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, WordCard, AmazonBooks } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("hyoujungo-dato-omotteta")!;
@@ -190,6 +190,13 @@ export default function Page() {
       <P>
         「こわい」の北海道、「なおす」の京都、「いずい」の仙台など、紹介した言葉の土地の言い回しを文でたしかめたいときは、方言ラボの<Link href="/translate/hokkaido" className="text-primary-text underline underline-offset-2">北海道弁 変換</Link>・<Link href="/translate/kyoto" className="text-primary-text underline underline-offset-2">京都弁 変換</Link>・<Link href="/translate/sendai" className="text-primary-text underline underline-offset-2">仙台弁 変換</Link>に標準語の文を入れてみてください。
       </P>
+
+      <AmazonBooks
+        lead="標準語だと思っていた言葉に出会ったあと、ほかの地域の言い回しものぞいてみたい人に。"
+        books={[
+          { name: "ちょっと使ってみたくなる！ニッポンの方言", meta: "ニッポンの方言を楽しむ会／池田書店", asin: "4262155544" },
+        ]}
+      />
 
       <ShindanCta
         title="あなたが無自覚に使っているのは、何弁？"

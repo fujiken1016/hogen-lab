@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, AmazonBooks } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("hogen-chizu-chousa")!;
@@ -216,6 +216,14 @@ export default function Page() {
       <P>
         地図で目に留まった地域の言い回しを、実際の文で見てみたいときは、方言ラボの<Link href="/translate" className="text-primary-text underline underline-offset-2">方言変換の一覧</Link>から地域を選んで、標準語の文を入れてみてください。
       </P>
+
+      <AmazonBooks
+        lead="方言の分布を地図で見たい人、方言の調べ方の基本を押さえたい人には、次の2冊が手に取りやすい入門です。"
+        books={[
+          { name: "方言の地図帳", meta: "佐藤亮一／講談社学術文庫", asin: "4065166799" },
+          { name: "方言学入門", meta: "木部暢子ほか編著／三省堂", asin: "4385363935" },
+        ]}
+      />
 
       <ShindanCta
         title="いまのあなたの言葉は、どの土地寄り？"

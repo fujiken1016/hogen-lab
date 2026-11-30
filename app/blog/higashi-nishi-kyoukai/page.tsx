@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, AmazonBooks } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("higashi-nishi-kyoukai")!;
@@ -208,6 +208,13 @@ export default function Page() {
         という発見をしやすいはずです。線の上に立っているというのは、
         <strong>両方の日本語を持っている</strong>ということでもあります。
       </P>
+
+      <AmazonBooks
+        lead="県境をまたぐ方言の分布を、全国の地図で眺めたい人に。"
+        books={[
+          { name: "方言の地図帳", meta: "佐藤亮一／講談社学術文庫", asin: "4065166799" },
+        ]}
+      />
 
       <ShindanCta
         title="あなたの日本語は、東と西のどちら寄り？"
