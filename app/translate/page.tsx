@@ -52,7 +52,7 @@ export default function TranslatePage() {
   const phraseCount = SHINDAN_QUESTIONS.length;
 
   return (
-    <div className="space-y-6 max-w-2xl mx-auto">
+    <div className="space-y-6 max-w-2xl mx-auto typo-ja">
       <div className="text-center space-y-2">
         <h1 className="section-title">🗣️ 方言変換</h1>
         <p className="text-sub text-sm">

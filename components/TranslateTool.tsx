@@ -8,10 +8,12 @@
 // 置き換えたのは辞典に載っている語だけ。語尾・活用はそのまま残し、何を置き換えたかを必ず見せる。
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ShareBar from "@/components/ShareBar";
 import VoiceBox from "@/components/VoiceBox";
 import { DIALECTS, STANDARD, speak, unlockBadge } from "@/lib/data";
+import { isJudgedTranslate } from "@/lib/judged_pages";
+import { shake } from "@/lib/shake";
 import { track } from "@/lib/ga";
 import { shareBlock } from "@/lib/share_text";
 import { convert, type ConvertResult } from "@/lib/translate_dict";
@@ -38,8 +40,27 @@ export default function TranslateTool({
   // 変換のたびにカードを描き直して「1拍」見せる（同じ結果でも押したことが分かるように）
   const [runId, setRunId] = useState(0);
   const [shownPair, setShownPair] = useState({ from: STANDARD, to: dialect ?? "大阪弁" });
+  // 入力のまちがい（空・同じ言語どうし）を「押しても反応なし」にしない（J918・K83）。
+  // 効果判定中の面（lib/judged_pages.ts）は従来どおり disabled のまま＝見た目も挙動も変えない。
+  const enhanced = !isJudgedTranslate(slug);
+  const [warn, setWarn] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const pairRef = useRef<HTMLDivElement>(null);
 
   function run() {
+    if (enhanced) {
+      if (!text.trim()) {
+        setWarn("変換したい文を入力してください");
+        shake(inputRef.current);
+        inputRef.current?.focus();
+        return;
+      }
+      if (from === to) {
+        shake(pairRef.current);
+        return;
+      }
+      setWarn("");
+    }
     if (!text.trim() || from === to) return;
     const r = convert(text, from, to);
     setResult(r);
@@ -103,7 +124,7 @@ export default function TranslateTool({
           </div>
         ) : (
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
+            <div ref={pairRef} className="flex items-center gap-2">
               <select value={from} onChange={(e) => setFrom(e.target.value)} className="select-base flex-1 min-h-[48px]">
                 {DIALECTS.map((d) => (
                   <option key={d}>{d}</option>
@@ -130,18 +151,38 @@ export default function TranslateTool({
         )}
 
         <textarea
+          ref={inputRef}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (warn) setWarn("");
+          }}
           placeholder={`${from}の文を入力（500文字まで）`}
           rows={4}
           maxLength={500}
-          className="input-base resize-none"
+          aria-invalid={enhanced && !!warn && !text.trim() ? true : undefined}
+          className={enhanced && warn && !text.trim() ? "input-base resize-none field-bad" : "input-base resize-none"}
         />
 
-        <button onClick={run} disabled={!text.trim() || from === to} className="btn-primary w-full min-h-[48px]">
-          {to}に変換する
-        </button>
-        {from === to && <p className="text-sm text-sub">変換元と変換先が同じです</p>}
+        {enhanced ? (
+          <button
+            onClick={run}
+            aria-disabled={!text.trim() || from === to}
+            className="btn-primary w-full min-h-[48px] aria-disabled:opacity-40 aria-disabled:cursor-not-allowed"
+          >
+            {to}に変換する
+          </button>
+        ) : (
+          <button onClick={run} disabled={!text.trim() || from === to} className="btn-primary w-full min-h-[48px]">
+            {to}に変換する
+          </button>
+        )}
+        {from === to && <p className={enhanced ? "field-msg" : "text-sm text-sub"}>変換元と変換先が同じです</p>}
+        {enhanced && warn && (
+          <p role="alert" className="field-msg">
+            {warn}
+          </p>
+        )}
       </div>
 
       {result && result.hits.length > 0 && (
@@ -195,7 +236,7 @@ export default function TranslateTool({
           <button onClick={() => speak(result.output)} className="btn-secondary text-sm min-h-[48px]">
             🔊 読み上げる
           </button>
-          <ShareBar text={shareBlockText ?? ""} url={url} block={shareBlockText} />
+          <ShareBar text={shareBlockText ?? ""} url={url} block={shareBlockText} toast={enhanced} />
 
           {dialect && quizSlug && (
             <div className="border-t border-line pt-3 text-center space-y-2">

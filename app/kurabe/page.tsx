@@ -128,7 +128,7 @@ function KurabePage() {
   // ───────── 意味を選ぶ ─────────
   if (!phraseKey) {
     return (
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="max-w-2xl mx-auto space-y-6 typo-ja">
         <div className="text-center space-y-2">
           <h1 className="section-title">🗾 全国方言くらべ</h1>
           <p className="text-sub text-sm leading-relaxed">
@@ -184,7 +184,7 @@ function KurabePage() {
     ]);
 
     return (
-      <div className="max-w-2xl mx-auto space-y-4">
+      <div className="max-w-2xl mx-auto space-y-4 typo-ja">
         <div className="card p-7 text-center space-y-4 anim-fade-up">
           <p className="text-sm text-sub tracking-widest">あなたが選んだ言い方</p>
           <div className="font-display font-bold text-3xl sm:text-4xl break-words">「{pick.text}」</div>

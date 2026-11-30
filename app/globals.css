@@ -791,3 +791,122 @@ h2,
 }
 @media (min-width:768px){ .ad-slot{ max-width:728px; min-height:110px; } }
 .ad-label{ display:block; font-size:15px; color:var(--sub); margin-bottom:6px; }
+
+/* ---------- J918（2026-11-30）日本語の組版・操作の応答 ----------
+   .typo-ja は判定中・対照の面には付けない（lib/judged_pages.ts）。
+   孤立文字（最終行が1〜2字）を出さない：本文は pretty、見出し・短い札・ボタンは balance、
+   句の途中では折らない（auto-phrase。未対応ブラウザは従来どおり）。 */
+.typo-ja {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.typo-ja :is(h1, h2, h3, h4, th, td, a, button, figcaption, .ttl, .chip, span.block, div.font-bold, p.text-sm.text-sub, p.text-center) {
+  text-wrap: balance;
+}
+.typo-ja :is(button, .chip, span.block.text-sm, div.text-sm.font-bold) {
+  /* 幅の狭い札では、auto-phrase が「コ|ン吉」「診|断」のように割るので通常の規則に戻す */
+  word-break: normal;
+}
+.typo-ja time {
+  white-space: nowrap;
+}
+/* 記事の日付行：日付・読了時間の途中で折り返さず、入りきらなければ行ごと下へ */
+.typo-ja header .flex.items-center {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.typo-ja header .flex.items-center > span {
+  white-space: nowrap;
+}
+
+/* 保存・コピーの結果を一時的に知らせる札（トースト）。表示時間は --toast-ms。
+   音声読み上げは本文側の aria-live が担当するので、札は aria-hidden。 */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes toastOut {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: max-content;
+  max-width: min(92vw, 360px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #2b2438;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(55, 42, 77, 0.35);
+  pointer-events: none;
+  animation:
+    toastIn 0.22s ease-out both,
+    toastOut 0.25s ease-in calc(var(--toast-ms, 3500ms) - 0.25s) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+    transform: translate(-50%, 0);
+  }
+}
+/* 入力のまちがい：枠を赤くして、文を出す。揺れは lib/shake.ts（0.4秒・左右6px）で付ける */
+.field-bad {
+  border-color: #b3261e !important;
+  box-shadow: 0 0 0 2px rgba(179, 38, 30, 0.2);
+}
+.field-msg {
+  color: #b3261e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 横に動く表：左右の端に影を出して「まだ続く」ことを伝える（中身と一緒に動く層＋端に固定の影） */
+.typo-ja div.overflow-x-auto {
+  background:
+    linear-gradient(to right, #fff8f8 30%, rgba(255, 248, 248, 0)) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, #fff8f8 30%, rgba(255, 248, 248, 0)) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(55, 42, 77, 0.22), rgba(55, 42, 77, 0)) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(55, 42, 77, 0.22), rgba(55, 42, 77, 0)) right center / 10px 100% no-repeat scroll;
+}
+
+/* 札の名前（2行まで）：-webkit-box の line-clamp では balance が効かず「最終行が1〜2字」になるので、
+   通常の block に戻して balance で等分する（名前は最長7字＝2行に収まる） */
+.typo-ja div.line-clamp-2.font-bold {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  /* auto-phrase は「コン吉」を「コ|ン吉」と割るので、仮名の切れ目で折る通常の規則に戻す */
+  word-break: normal;
+}
+
+/* 段落と段落のあいだは 1em 以上（行送りの約半分）。見出しは下の本文に属して見えるよう、上より下を狭く。 */
+.typo-ja p + p {
+  margin-top: 1em;
+}
+.typo-ja p.mb-4 {
+  margin-bottom: 1.15em;
+}
+.typo-ja h2.font-display.text-3xl {
+  margin-bottom: 0.75rem;
+}
+/* 質問見出し（h3）が本文 17px の 1.12 倍 → 1.2 倍以上に */
+.typo-ja h3.text-lg {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+}

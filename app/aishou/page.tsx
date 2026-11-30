@@ -2,10 +2,11 @@
 
 // 相性チェッカー — 診断し直さずに、相性コード2つで多角相性を鑑定するページ
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CompatCard, { CompatPerson } from "@/components/CompatCard";
 import { CLUSTERS, decodeCode, loadMyResult } from "@/lib/compat";
 import { track } from "@/lib/ga";
+import { shake } from "@/lib/shake";
 import { MASCOT_NAMES, TYPES } from "@/lib/types";
 import { ToolIntro } from "@/components/ToolIntro";
 import { PageDates } from "@/components/PageDates";
@@ -97,6 +98,10 @@ export default function AishouPage() {
   const [codeA, setCodeA] = useState("");
   const [codeB, setCodeB] = useState("");
   const [error, setError] = useState("");
+  // どちらの欄が違うかを、枠の赤・文・シェイクで知らせる（J918・K83）
+  const [badField, setBadField] = useState<"a" | "b" | null>(null);
+  const refA = useRef<HTMLInputElement>(null);
+  const refB = useRef<HTMLInputElement>(null);
   const [pair, setPair] = useState<{ a: CompatPerson; b: CompatPerson } | null>(null);
 
   // 自分の結果が端末に保存されていれば自動入力
@@ -111,11 +116,16 @@ export default function AishouPage() {
     if (!a || !b) {
       track("aishou_error", { reason: !a ? "code_a" : "code_b" });
       setError(!a ? "1人目のコードが正しくありません" : "2人目のコードが正しくありません");
+      setBadField(!a ? "a" : "b");
+      const el = !a ? refA.current : refB.current;
+      shake(el);
+      el?.focus();
       setPair(null);
       return;
     }
     track("aishou_check", { type_a: a.type.slug, type_b: b.type.slug });
     setError("");
+    setBadField(null);
     setPair({
       a: { type: a.type, cluster: a.cluster, level: a.level, label: MASCOT_NAMES[a.type.slug] },
       b: { type: b.type, cluster: b.cluster, level: b.level, label: MASCOT_NAMES[b.type.slug] },
@@ -123,7 +133,7 @@ export default function AishouPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5">
+    <div className="max-w-2xl mx-auto space-y-5 typo-ja">
       <div className="text-center space-y-2">
         <p className="text-primary-text font-bold tracking-widest text-sm">AISHOU CHECKER</p>
         <h1 className="text-3xl font-bold font-display">相性チェッカー</h1>
@@ -139,8 +149,13 @@ export default function AishouPage() {
           <div>
             <label className="text-sm font-bold text-sub">あなたのコード</label>
             <input
+              ref={refA}
               value={codeA}
-              onChange={(e) => setCodeA(e.target.value.toUpperCase())}
+              aria-invalid={badField === "a" ? true : undefined}
+              onChange={(e) => {
+                setCodeA(e.target.value.toUpperCase());
+                if (badField === "a") setBadField(null);
+              }}
               placeholder="例: 0K7M"
               maxLength={6}
               autoCapitalize="characters"
@@ -148,14 +163,19 @@ export default function AishouPage() {
               autoComplete="off"
               spellCheck={false}
               enterKeyHint="go"
-              className="input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase"
+              className={`input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase${badField === "a" ? " field-bad" : ""}`}
             />
           </div>
           <div>
             <label className="text-sm font-bold text-sub">相手のコード</label>
             <input
+              ref={refB}
               value={codeB}
-              onChange={(e) => setCodeB(e.target.value.toUpperCase())}
+              aria-invalid={badField === "b" ? true : undefined}
+              onChange={(e) => {
+                setCodeB(e.target.value.toUpperCase());
+                if (badField === "b") setBadField(null);
+              }}
               placeholder="例: 9QAB"
               maxLength={6}
               autoCapitalize="characters"
@@ -163,11 +183,15 @@ export default function AishouPage() {
               autoComplete="off"
               spellCheck={false}
               enterKeyHint="go"
-              className="input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase"
+              className={`input-base mt-1 text-center font-display font-bold text-2xl tracking-[0.3em] uppercase${badField === "b" ? " field-bad" : ""}`}
             />
           </div>
         </div>
-        {error && <p className="text-primary-text text-sm font-bold text-center">{error}</p>}
+        {error && (
+          <p role="alert" className="field-msg text-center">
+            {error}
+          </p>
+        )}
         <button onClick={check} disabled={!codeA.trim() || !codeB.trim()} className="btn-primary w-full py-3.5">
           💞 相性を鑑定する
         </button>

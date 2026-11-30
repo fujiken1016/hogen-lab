@@ -68,7 +68,7 @@ export default function HomeClient() {
   ];
 
   return (
-    <div className="space-y-9">
+    <div className="space-y-9 typo-ja">
       {/* 方言ティッカー */}
       <div className="full-bleed border-y border-line bg-white/80 -mt-6 overflow-hidden">
         <div className="marquee-track py-2 text-sm font-bold text-indigo/80">

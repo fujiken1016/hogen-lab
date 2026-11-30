@@ -24,6 +24,7 @@ import {
 } from "@/lib/translate_meta";
 import { typeByDialect } from "@/lib/types";
 import { PageDates } from "@/components/PageDates";
+import { isJudgedTranslate } from "@/lib/judged_pages";
 
 const BASE = "https://hogen.mainichi-lab.com";
 
@@ -183,7 +184,7 @@ export default async function TranslateDialectPage({ params }: Props) {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className={isJudgedTranslate(slug) ? "max-w-2xl mx-auto space-y-6" : "max-w-2xl mx-auto space-y-6 typo-ja"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       <div className="text-center space-y-2">

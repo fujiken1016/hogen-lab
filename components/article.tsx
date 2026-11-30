@@ -5,6 +5,7 @@ import { ARTICLES, otherArticles, type Article } from "@/lib/articles";
 import { dialectLinksForArticle } from "@/lib/article_dialects";
 import { SITE, jpDate, pageDates } from "@/lib/page_dates";
 import { eyeFor } from "@/lib/eye";
+import { isJudgedBlog } from "@/lib/judged_pages";
 
 /** 楽天アフィリエイトID（2026-08-12 取得・全記事共通） */
 const RAKUTEN_ID = "5684fd12.0952a564.5684fd13.520271a6";
@@ -334,7 +335,7 @@ export function ArticleShell({ article, children }: { article: Article; children
   };
 
   return (
-    <article className="max-w-2xl mx-auto">
+    <article className={isJudgedBlog(article.slug) ? "max-w-2xl mx-auto" : "max-w-2xl mx-auto typo-ja"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}

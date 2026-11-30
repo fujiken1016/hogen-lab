@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@/lib/ga";
-import { useCopy } from "@/lib/clipboard";
+import { COPY_FAIL_MS, COPY_OK_MS, useCopy } from "@/lib/clipboard";
 import { shareUrls } from "@/lib/types";
 
 /**
@@ -12,7 +12,18 @@ import { shareUrls } from "@/lib/types";
  * - block は「答え」を含めない。含めるのは「結果の形」と「どのツールか」だけ
  * - block を渡さない場合は従来どおり text を使う（既存の呼び出しを壊さない）
  */
-export default function ShareBar({ text, url, block }: { text: string; url: string; block?: string }) {
+export default function ShareBar({
+  text,
+  url,
+  block,
+  toast = true,
+}: {
+  text: string;
+  url: string;
+  block?: string;
+  /** コピーの結果を、画面下に一時的な札（トースト）でも知らせる。判定中の面では false（従来の表示のまま） */
+  toast?: boolean;
+}) {
   const { status, copy: runCopy } = useCopy();
   const body = block ?? text;
   const links = shareUrls(body, url);
@@ -87,6 +98,17 @@ export default function ShareBar({ text, url, block }: { text: string; url: stri
           </button>
         )}
       </div>
+      {/* 結果の札：ボタンが画面の外に出ていても「コピーできた／できなかった」が見える（読み上げは下の aria-live 側） */}
+      {toast && status !== "idle" && (
+        <div
+          key={status}
+          aria-hidden="true"
+          className="toast"
+          style={{ ["--toast-ms" as string]: `${status === "ok" ? COPY_OK_MS : COPY_FAIL_MS}ms` }}
+        >
+          {status === "ok" ? "✓ コピーしました" : "コピーできませんでした。下のURLを手動でコピーしてください"}
+        </div>
+      )}
       {/* コピーの結果は、読める長さだけ必ず表示する */}
       <p aria-live="polite" className="text-sm font-bold text-center min-h-[1.25rem]">
         {status === "ok" && (
