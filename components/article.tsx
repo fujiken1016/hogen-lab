@@ -208,11 +208,11 @@ export function AmazonBooks({
               href={`https://www.amazon.co.jp/dp/${b.asin}?tag=mainichilab01-22`}
               target="_blank"
               rel="sponsored noopener"
-              className="flex min-h-[48px] items-center gap-2 text-base text-primary-text underline"
+              className="flex min-h-[48px] items-center gap-2 py-1.5 text-base text-primary-text"
             >
               <span className="min-w-0 break-words">
-                『{b.name}』
-                <span className="text-sm text-sub no-underline"> {b.meta}</span>
+                <span className="block font-bold underline [word-break:auto-phrase]">『{b.name}』</span>
+                <span className="block text-sm leading-[1.6] text-sub">{b.meta}</span>
               </span>
               <span aria-hidden className="ml-auto shrink-0">↗</span>
             </a>
