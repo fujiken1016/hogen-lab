@@ -290,6 +290,12 @@ export default function Page() {
         そのため、「東日本はこわい、西日本はえらい」と、地図の線を引く形では書いていません。
       </Note>
 
+      <P>
+        「たいぎい」「よだきい」を含む、「面倒くさい」の方言は、
+        <Link href="/blog/mendokusai-hogen-taigii-yodakii" className="text-primary-text underline underline-offset-2">「面倒くさい」の方言を辞典15語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

@@ -352,6 +352,12 @@ export default function Page() {
         そのため、これらを「広島ではこう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        広島弁の「たいぎい」「せんない」を含む、「面倒くさい」の方言は、
+        <Link href="/blog/mendokusai-hogen-taigii-yodakii" className="text-primary-text underline underline-offset-2">「面倒くさい」の方言を辞典15語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

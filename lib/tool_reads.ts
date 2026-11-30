@@ -150,6 +150,46 @@ const DIALECT_SPECIFIC: Record<string, { slug: string; reason: string }> = {
 
 /** 2本目も方言固有の記事を出したい方言（1本目は DIALECT_SPECIFIC）。 */
 const SPECIFIC_SECOND: Record<string, { slug: string; reason: string }> = {
+  新潟弁: {
+    slug: "kusuguttai-hogen-kosobai-kochoba",
+    reason: "「こちょまっけ」はくすぐったいの意味。「くすぐったい」の言い方を、辞典20語で形ごとに数えました。",
+  },
+  富山弁: {
+    slug: "kusuguttai-hogen-kosobai-kochoba",
+    reason: "「こちょがしい」「ちょこがしい」はくすぐったいの意味。「くすぐったい」の方言を、辞典20語で数えました。",
+  },
+  信州弁: {
+    slug: "kusuguttai-hogen-kosobai-kochoba",
+    reason: "「くつばったい」はくすぐったいの意味。同じ「くつ」の形が飛騨・岡山にもあります。辞典の20語を数えました。",
+  },
+  山口弁: {
+    slug: "dame-hogen-akan-ikan-iken-oen",
+    reason: "「いけん」はだめの意味。「ダメ」の言い方を、診断フレーズ35方言と辞典22語で数えました。",
+  },
+  静岡弁: {
+    slug: "dame-hogen-akan-ikan-iken-oen",
+    reason: "診断フレーズの「ダメだよ」は「だめだに〜」。「だめ」系は13方言、「あかん」「いかん」「いけん」系は17方言でした。",
+  },
+  讃岐弁: {
+    slug: "mendokusai-hogen-taigii-yodakii",
+    reason: "「たいぎい」は面倒くさいの意味。鳥取・広島・山口・伊予にも同じ形があります。辞典の15語を数えました。",
+  },
+  伊予弁: {
+    slug: "mendokusai-hogen-taigii-yodakii",
+    reason: "「たいぎい」は面倒くさい・だるいの意味。診断フレーズの「疲れた」も「たいぎいわい」。辞典の15語を数えました。",
+  },
+  茨城弁: {
+    slug: "takusan-hogen-yoke-ippe-etto",
+    reason: "「いっぺー」は「たくさん」の意味。南部・秋田・新潟・名古屋・沖縄にも「いっぺ」の仲間があります。辞典の39語を数えました。",
+  },
+  秋田弁: {
+    slug: "takusan-hogen-yoke-ippe-etto",
+    reason: "「いっぺ」「じっぱり」「がっぱり」は、どれも「たくさん」の意味。辞典の39語を形で分けて数えました。",
+  },
+  和歌山弁: {
+    slug: "takusan-hogen-yoke-ippe-etto",
+    reason: "「ようさん」は「たくさん」の意味。「ようけ」「ぎょうさん」の仲間は、辞典では11方言にあります。",
+  },
   岡山弁: {
     slug: "kowai-hogen-kyoutee-ezui",
     reason: "「きょうてー」は鳥取・出雲・広島・讃岐にもある。辞典の「怖い」21語を、形で分けて数えました。",

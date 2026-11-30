@@ -353,6 +353,12 @@ export default function Page() {
         そのため、これらを「名古屋ではこう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        名古屋弁の「よーけ」「いっぺこと」を含む、「たくさん」の方言は、
+        <Link href="/blog/takusan-hogen-yoke-ippe-etto" className="text-primary-text underline underline-offset-2">「たくさん」の方言を辞典39語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

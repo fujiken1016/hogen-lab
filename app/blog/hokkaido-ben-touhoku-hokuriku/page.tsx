@@ -308,6 +308,12 @@ export default function Page() {
         そのため、これらを「この語は東北から来た」と断定する形では書いていません。
       </Note>
 
+      <P>
+        北海道弁の「もちょこい」を含む、「くすぐったい」の方言は、
+        <Link href="/blog/kusuguttai-hogen-kosobai-kochoba" className="text-primary-text underline underline-offset-2">「くすぐったい」の方言を辞典20語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

@@ -299,6 +299,12 @@ export default function Page() {
         そのため、これらを「山口弁は広島弁に近い」と断定する形では書いていません。
       </Note>
 
+      <P>
+        山口弁の「いけん」を含む、「ダメ」の方言は、
+        <Link href="/blog/dame-hogen-akan-ikan-iken-oen" className="text-primary-text underline underline-offset-2">「ダメ」の方言を診断35方言と辞典22語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

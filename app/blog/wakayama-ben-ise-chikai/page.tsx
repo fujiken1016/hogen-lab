@@ -301,6 +301,12 @@ export default function Page() {
         そのため、これらを「和歌山は伊勢に近い」と断定する形では書いていません。
       </Note>
 
+      <P>
+        和歌山弁の「ようさん」を含む、「たくさん」の方言は、
+        <Link href="/blog/takusan-hogen-yoke-ippe-etto" className="text-primary-text underline underline-offset-2">「たくさん」の方言を辞典39語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

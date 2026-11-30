@@ -303,6 +303,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        信州弁の「くつばったい」を含む、「くすぐったい」の方言は、
+        <Link href="/blog/kusuguttai-hogen-kosobai-kochoba" className="text-primary-text underline underline-offset-2">「くすぐったい」の方言を辞典20語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

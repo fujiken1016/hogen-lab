@@ -305,6 +305,12 @@ export default function Page() {
         そのため、これらを「富山ではこう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        富山弁の「こちょがしい」を含む、「くすぐったい」の方言は、
+        <Link href="/blog/kusuguttai-hogen-kosobai-kochoba" className="text-primary-text underline underline-offset-2">「くすぐったい」の方言を辞典20語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {
