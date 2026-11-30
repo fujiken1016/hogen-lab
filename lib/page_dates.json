@@ -1,7 +1,7 @@
 {
  "/": {
   "published": "2026-07-04",
-  "modified": "2026-11-20"
+  "modified": "2026-11-30"
  },
  "/about": {
   "published": "2026-08-02",
@@ -9,7 +9,7 @@
  },
  "/aishou": {
   "published": "2026-08-02",
-  "modified": "2026-11-29"
+  "modified": "2026-11-30"
  },
  "/blog": {
   "published": "2026-08-12",
@@ -269,7 +269,7 @@
  },
  "/kurabe": {
   "published": "2026-08-14",
-  "modified": "2026-11-20"
+  "modified": "2026-11-30"
  },
  "/privacy": {
   "published": "2026-08-02",
@@ -433,7 +433,7 @@
  },
  "/translate": {
   "published": "2026-08-02",
-  "modified": "2026-11-24"
+  "modified": "2026-11-30"
  },
  "/translate/akita": {
   "published": "2026-08-14",
