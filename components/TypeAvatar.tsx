@@ -6,7 +6,7 @@
 // すべて決定論的（SSR安全）。3Dレンダー期のPNGは廃止（リアルすぎるため）。
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import CharScene from "@/components/scenes";
 import { DialectType } from "@/lib/types";
 
@@ -146,6 +146,7 @@ export default function TypeAvatar({
   dance = false,
   bg = false,
   still = false,
+  uniq = false,
 }: {
   type: DialectType;
   size?: number;
@@ -153,13 +154,15 @@ export default function TypeAvatar({
   dance?: boolean; // 結果ヒーロー用の大きめダンス
   bg?: boolean; // ご当地背景（図鑑カード用。キャラは少し縮小して風景を見せる）
   still?: boolean; // 全アニメ停止（マーキー等の大量表示でのパフォーマンス用）
+  uniq?: boolean; // 同じタイプを1ページに複数描くとき、グラデーション id を重複させない（J937。既定は従来の g-<slug> のまま）
 }) {
   const [hop, setHop] = useState(false);
   const h = hash(type.slug);
   const cfg: Cfg =
     CFG[type.slug] ?? { animal: "human", shape: (h % 3) as 0 | 1 | 2, hat: "hachimaki", item: "none", palette: h % 8 };
   const p = PALETTES[cfg.palette];
-  const gid = `g-${type.slug}`;
+  const rid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gid = uniq ? `g-${type.slug}-${rid}` : `g-${type.slug}`;
   const eyeStyle = h % 7; // 0グロス/1にっこり/2キリッ/3たれ目/4ジト目/5星目/6ウインク
   const mouthStyle = (h >> 2) % 6; // 0スマイル/1あんぐり/2波/3ぺろ/4おちょぼ/5にかっ
   const muzzleMouth = (h >> 6) % 3; // 動物口: 0ω/1あんぐり舌/2ω舌ぺろ

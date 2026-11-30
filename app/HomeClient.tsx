@@ -71,10 +71,10 @@ export default function HomeClient() {
     <div className="space-y-9 typo-ja">
       {/* 方言ティッカー */}
       <div className="full-bleed border-y border-line bg-white/80 -mt-6 overflow-hidden">
-        <div className="marquee-track py-2 text-sm font-bold text-indigo/80">
+        <div className="marquee-track py-2 text-sm font-bold text-indigo opacity-80">
           {[...TICKER, ...TICKER].map((t, i) => (
             <span key={i} className="px-4 whitespace-nowrap">
-              {t} <span className="text-primary/50 pl-4">●</span>
+              {t} <span className="text-primary opacity-60 pl-4">●</span>
             </span>
           ))}
         </div>
@@ -121,14 +121,14 @@ export default function HomeClient() {
           {/* モバイル用キャラ列（PCでは右カラムに表示） */}
           <div className="md:hidden pt-3 space-y-1">
             <div className="flex justify-center gap-6">
-              <span className="bubble !text-sm rotate-[-4deg]">なんしよっと？</span>
-              <span className="bubble !text-sm rotate-[3deg]">めっちゃええやん</span>
+              <span className="bubble !rounded-xl !text-sm rotate-[-4deg]">なんしよっと？</span>
+              <span className="bubble !rounded-xl !text-sm rotate-[3deg]">めっちゃええやん</span>
             </div>
             <div className="flex -space-x-2 justify-center">
               {[9, 11, 29, 21, 34, 5, 16].map((idx, i) => (
                 <div key={idx} style={{ transform: `rotate(${[-6, 4, -3, 5, -4, 3, -5][i]}deg)` }}>
                   <div className="avatar-float" style={{ animationDelay: `${i * 0.35}s` }}>
-                    <TypeAvatar type={TYPES[idx]} size={56} />
+                    <TypeAvatar uniq type={TYPES[idx]} size={56} />
                   </div>
                 </div>
               ))}
@@ -144,17 +144,17 @@ export default function HomeClient() {
             {[10, 12, 30].map((idx, i) => (
               <div key={idx} className="relative avatar-float" style={{ animationDelay: `${i * 0.35}s` }}>
                 {i === 0 && (
-                  <span className="bubble absolute -top-9 -left-3 whitespace-nowrap">なんしよっと？</span>
+                  <span className="bubble !rounded-xl absolute -top-9 -left-3 whitespace-nowrap">なんしよっと？</span>
                 )}
-                <TypeAvatar type={TYPES[idx]} size={92} />
+                <TypeAvatar uniq type={TYPES[idx]} size={92} />
               </div>
             ))}
             {[3, 22, 34].map((idx, i) => (
               <div key={idx} className="relative avatar-float" style={{ animationDelay: `${(i + 3) * 0.35}s` }}>
                 {i === 2 && (
-                  <span className="bubble absolute -top-9 right-0 whitespace-nowrap">めっちゃええやん</span>
+                  <span className="bubble !rounded-xl absolute -top-9 right-0 whitespace-nowrap">めっちゃええやん</span>
                 )}
-                <TypeAvatar type={TYPES[idx]} size={92} />
+                <TypeAvatar uniq type={TYPES[idx]} size={92} />
               </div>
             ))}
           </div>
@@ -169,7 +169,7 @@ export default function HomeClient() {
         <div className="marquee-track marquee-rev items-center py-2">
           {[...TYPES, ...TYPES].map((t, i) => (
             <span key={i} className="px-2.5 shrink-0">
-              <TypeAvatar type={t} size={52} still />
+              <TypeAvatar uniq type={t} size={52} still />
             </span>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default function HomeClient() {
                 {s.n}
                 <span className="text-sm font-bold ml-0.5 text-white/80">{s.unit}</span>
               </div>
-              <div className="text-sm text-white/60 mt-1.5 tracking-widest">{s.sub}</div>
+              <div className="text-sm text-white/80 mt-1.5 tracking-widest">{s.sub}</div>
             </div>
           ))}
         </div>
@@ -199,7 +199,7 @@ export default function HomeClient() {
           {[...TYPES, ...TYPES].map((t, i) => (
             <span key={i} className="inline-flex items-center gap-1.5 px-3 shrink-0">
               <span style={{ transform: `rotate(${[-5, 4, -3, 5][i % 4]}deg)` }} className="inline-block">
-                <TypeAvatar type={t} size={52} still />
+                <TypeAvatar uniq type={t} size={52} still />
               </span>
               <span className="chip !px-2 !py-0.5 !text-sm bg-primary/10 text-primary whitespace-nowrap">
                 {MASCOT_NAMES[t.slug]}
@@ -225,11 +225,11 @@ export default function HomeClient() {
               className="!rounded-xl border border-line shadow-[0_2px_12px_rgba(34,48,63,0.06)] p-5 pr-16 relative overflow-hidden anim-fade-up"
               style={{ animationDelay: `${i * 0.12}s`, background: ["#FDEFEC", "#FFF6E0", "#EAF3F1"][i] }}
             >
-              <span className="font-display font-bold text-6xl text-primary/10 absolute -top-2 right-2 select-none">
+              <span className="font-display font-bold text-6xl text-primary opacity-10 absolute -top-2 right-2 select-none">
                 {s.n}
               </span>
               <div className="absolute -bottom-2 -right-2 rotate-[-8deg]">
-                <TypeAvatar type={TYPES[[1, 13, 33][i]]} size={62} />
+                <TypeAvatar uniq type={TYPES[[1, 13, 33][i]]} size={62} />
               </div>
               <div className="text-sm font-bold text-primary-text mb-1">STEP {s.n}</div>
               <div className="font-bold mb-1">{s.t}</div>
@@ -263,7 +263,7 @@ export default function HomeClient() {
                 }}
               >
                 <div className="flex justify-center">
-                  <TypeAvatar type={t} size={92} bg />
+                  <TypeAvatar uniq type={t} size={92} bg />
                 </div>
                 <div className="text-sm font-bold text-primary-text leading-tight mt-1 line-clamp-2 min-h-[2.5em] [word-break:auto-phrase]">
                   {MASCOT_NAMES[t.slug]}
@@ -283,20 +283,20 @@ export default function HomeClient() {
                   style={{ background: "linear-gradient(160deg, #241C3A, #3A2A5E)" }}
                   title={opened ? s.name : "診断でごくまれに出現…"}
                 >
-                  <span className="sparkle text-sm" style={{ top: "6%", left: "10%" }}>✦</span>
-                  <span className="sparkle text-sm" style={{ top: "14%", right: "8%", animationDelay: "1.2s" }}>✧</span>
+                  <span className="sparkle !text-gold text-sm" style={{ top: "6%", left: "10%" }}>✦</span>
+                  <span className="sparkle !text-gold text-sm" style={{ top: "14%", right: "8%", animationDelay: "1.2s" }}>✧</span>
                   <div className={`flex justify-center ${opened ? "" : "secret-hidden"}`}>
                     <SecretAvatar slug={s.slug} size={92} bg />
                   </div>
                   {!opened && (
                     <div className="absolute inset-x-0 top-6 grid place-items-center pointer-events-none">
-                      <span className="text-5xl font-bold text-white/95 drop-shadow-lg font-display">？</span>
+                      <span className="text-5xl font-bold text-white drop-shadow-lg font-display">？</span>
                     </div>
                   )}
                   <div className="text-sm font-bold text-gold leading-tight mt-1 truncate">
                     {opened ? s.name : "？？？"}
                   </div>
-                  <div className="text-sm text-white/60">{opened ? "SECRET" : s.rateLabel}</div>
+                  <div className="text-sm text-white/80">{opened ? "SECRET" : s.rateLabel}</div>
                 </Link>
               </div>
             );
@@ -428,14 +428,14 @@ export default function HomeClient() {
           <div className="flex justify-center gap-1 flex-wrap opacity-95">
             {[1, 5, 9, 13, 17, 21, 25, 29, 33].map((idx, i) => (
               <div key={idx} className="avatar-float" style={{ animationDelay: `${i * 0.25}s` }}>
-                <TypeAvatar type={TYPES[idx]} size={56} />
+                <TypeAvatar uniq type={TYPES[idx]} size={56} />
               </div>
             ))}
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold">
             さあ、あなたは<span className="text-gold">何弁</span>？
           </h2>
-          <p className="text-white/70 text-sm">
+          <p className="text-white/80 text-sm">
             全国{DIALECTS.length - 1}方言・{TYPES.length}キャラ。あなたの相棒が待っています。
           </p>
           <div className="relative inline-block">

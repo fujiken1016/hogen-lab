@@ -353,7 +353,7 @@ export function ArticleShell({ article, children }: { article: Article; children
           読みもの
         </Link>
         <span aria-hidden>›</span>
-        <span className="text-ink/70">{article.category}</span>
+        <span className={isJudgedBlog(article.slug) ? "text-ink/70" : "text-ink/85"}>{article.category}</span>
       </nav>
 
       <header className="mb-7">
