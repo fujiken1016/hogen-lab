@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, PrBox, Sources, ShindanCta } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta } from "@/components/article";
+import { AffBookCard } from "@/components/AffBookCard";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("naze-hogen-umareru")!;
@@ -103,16 +104,18 @@ export default function Page() {
         旧藩の境で分かれる津軽弁、古い語彙が残る京都弁、東西の境目にある名古屋弁。この記事に出てきた地域の言い回しは、方言ラボの<Link href="/translate/tsugaru" className="text-primary-text underline underline-offset-2">津軽弁 変換</Link>・<Link href="/translate/kyoto" className="text-primary-text underline underline-offset-2">京都弁 変換</Link>・<Link href="/translate/nagoya" className="text-primary-text underline underline-offset-2">名古屋弁 変換</Link>で、文として見比べられます。
       </P>
 
-      <PrBox
+      <AffBookCard
         title="周圏分布を、実際の地図で確かめてみる"
-        body="「同心円状に広がる」という話は、語ごとの分布図を見ると一気に腑に落ちます。文庫サイズで方言地図をまとめた一冊があると、この記事の内容を地図の上で追えます。"
-        books={[
-          {
-            name: "方言の地図帳",
-            meta: "佐藤亮一／講談社学術文庫",
-            url: "https://item.rakuten.co.jp/book/15966411/",
-          },
-        ]}
+        book={{
+          name: "方言の地図帳",
+          meta: "佐藤亮一ほか／講談社学術文庫・2019年刊",
+          url: "https://item.rakuten.co.jp/book/15966411/",
+          cover: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6796/9784065166796.jpg?_ex=200x200",
+          price: 1639,
+          priceDate: "12/1時点",
+          rating: { avg: "4.0", count: 3, date: "2026年12月1日" },
+          why: "「同心円状に広がる」という話は、語ごとの分布図を見ると腑に落ちます。この記事の内容を地図の上で追ってみたい人向けの、文庫サイズの一冊です。",
+        }}
         slot="RAKUTEN_HOGEN_4"
       />
 

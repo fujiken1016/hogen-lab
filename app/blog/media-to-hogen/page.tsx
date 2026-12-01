@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, H3, P, Note, PrBox, Sources, ShindanCta, AmazonBooks } from "@/components/article";
+import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, AmazonBooks } from "@/components/article";
+import { AffBookCard } from "@/components/AffBookCard";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("media-to-hogen")!;
@@ -85,22 +86,34 @@ export default function Page() {
         「どんな人か」を示す記号へと役割を移しつつある、ということです。
       </P>
 
-      <PrBox
-        title="この記事の元になった2冊"
-        body="役割語と方言コスプレは、どちらもこの2冊で提唱された考え方です。記事で紹介した内容は要点だけなので、実例の量と分析はぜひ原著で。どちらも岩波現代文庫で手に入ります。"
-        books={[
-          {
-            name: "ヴァーチャル日本語 役割語の謎",
-            meta: "金水敏／岩波現代文庫",
-            url: "https://item.rakuten.co.jp/book/17484007/",
-          },
-          {
-            name: "「方言コスプレ」の時代 ニセ関西弁から龍馬語まで",
-            meta: "田中ゆかり／岩波現代文庫",
-            url: "https://item.rakuten.co.jp/book/18000859/",
-          },
-        ]}
+      <AffBookCard
+        title="この記事の元になった1冊目：役割語"
+        book={{
+          name: "ヴァーチャル日本語 役割語の謎",
+          meta: "金水敏／岩波現代文庫・2023年刊",
+          url: "https://item.rakuten.co.jp/book/17484007/",
+          cover: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4668/9784006004668_1_4.jpg?_ex=200x200",
+          price: 1386,
+          priceDate: "12/1時点",
+          rating: { avg: "4.0", count: 3, date: "2026年12月1日" },
+          why: "記事で紹介した「役割語」を提唱した原著です。記事は要点だけなので、実例の量と分析をじっくり読みたい人向けです。",
+        }}
         slot="RAKUTEN_HOGEN_6"
+      />
+
+      <AffBookCard
+        title="この記事の元になった2冊目：方言コスプレ"
+        book={{
+          name: "「方言コスプレ」の時代 ニセ関西弁から龍馬語まで",
+          meta: "田中ゆかり／岩波現代文庫・2024年刊",
+          url: "https://item.rakuten.co.jp/book/18000859/",
+          cover: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3484/9784006033484_1_3.jpg?_ex=200x200",
+          price: 1650,
+          priceDate: "12/1時点",
+          rating: { avg: "3.0", count: 3, date: "2026年12月1日" },
+          why: "ドラマの方言の「地域用法」と「キャラ用法」を整理した原著です。テレビやマンガの方言が、なぜそう聞こえるのかを深く知りたい人向けです。",
+        }}
+        slot="RAKUTEN_HOGEN_6_B"
       />
 
       <H2>メディアが実際に方言を広めた例</H2>
