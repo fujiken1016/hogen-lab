@@ -107,20 +107,25 @@ export default function Page() {
         data-cta="A"
         className="-mt-3 mb-7 rounded-2xl border-2 border-dashed border-gold/60 bg-gold/[0.07] p-4 sm:p-5"
       >
-        <p className="text-base font-bold leading-[1.7]">もう1冊：田中ゆかり『「方言コスプレ」の時代』</p>
-        <p className="mt-1 text-base leading-[1.8] text-ink/85">
+        <p className="text-base font-bold leading-[1.7] [word-break:auto-phrase] [text-wrap:pretty]">
+          <span className="whitespace-nowrap">もう1冊：</span>
+          <span className="whitespace-nowrap">田中ゆかり</span>
+          <span className="whitespace-nowrap">『「方言コスプレ」の時代』</span>
+        </p>
+        <p className="mt-1 text-base leading-[1.8] text-ink/85 [word-break:auto-phrase] [text-wrap:pretty]">
           ドラマの方言の「地域用法」と「キャラ用法」を整理した原著です。テレビやマンガの方言が、なぜそう聞こえるのかを深く知りたい人向けです。
         </p>
         <a
           href={rakutenLink("https://item.rakuten.co.jp/book/18000859/")}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
-          className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 text-center text-base font-bold hover:bg-white/80"
+          className="mt-3 flex min-h-[48px] flex-wrap items-center justify-center gap-x-2 rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 text-center text-base font-bold hover:bg-white/80"
         >
-          楽天ブックスで詳細を見る　1,650円（12/1時点）
+          <span className="whitespace-nowrap">楽天ブックスで詳細を見る</span>
+          <span className="whitespace-nowrap">1,650円（12/1時点）</span>
           <span aria-hidden className="text-indigo">↗</span>
         </a>
-        <p className="mt-2 text-sm leading-[1.7] text-sub">岩波現代文庫・2024年刊。楽天ブックスのレビュー5点満点中3.0（3件・2026年12月1日時点）。広告（アフィリエイトリンク）を含みます。</p>
+        <p className="mt-2 text-sm leading-[1.7] text-sub">岩波現代文庫・2024年刊。楽天ブックスのレビュー5点満点中3.0（3件・2026年12月1日時点）。<span className="whitespace-nowrap">広告（アフィリエイトリンク）</span>を含みます。</p>
       </aside>
 
       <H2>メディアが実際に方言を広めた例</H2>
