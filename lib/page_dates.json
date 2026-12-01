@@ -107,6 +107,10 @@
   "published": "2026-08-13",
   "modified": "2026-11-23"
  },
+ "/blog/kagoshima-ben-do-ja-yanse": {
+  "published": "2026-12-01",
+  "modified": "2026-12-01"
+ },
  "/blog/kanazawa-ben-masshi-gen-gaine": {
   "published": "2026-11-29",
   "modified": "2026-11-29"
@@ -123,6 +127,10 @@
   "published": "2026-11-29",
   "modified": "2026-11-29"
  },
+ "/blog/kumamoto-ben-bai-tai-ken": {
+  "published": "2026-12-01",
+  "modified": "2026-12-01"
+ },
  "/blog/kusuguttai-hogen-kosobai-kochoba": {
   "published": "2026-11-30",
   "modified": "2026-11-30"
@@ -133,7 +141,7 @@
  },
  "/blog/kyushu-hogen-gradation": {
   "published": "2026-08-13",
-  "modified": "2026-11-29"
+  "modified": "2026-12-01"
  },
  "/blog/media-to-hogen": {
   "published": "2026-08-13",
@@ -149,7 +157,7 @@
  },
  "/blog/nagasaki-reibun-bunmatsu": {
   "published": "2026-11-23",
-  "modified": "2026-11-29"
+  "modified": "2026-12-01"
  },
  "/blog/nagoya-ben-gaya-gane-namo": {
   "published": "2026-11-25",
@@ -205,11 +213,15 @@
  },
  "/blog/shinshu-ben-kowai-zura-ni": {
   "published": "2026-11-29",
-  "modified": "2026-11-30"
+  "modified": "2026-12-01"
+ },
+ "/blog/shizuoka-ben-ra-dani-jan": {
+  "published": "2026-12-01",
+  "modified": "2026-12-01"
  },
  "/blog/shizuoka-imani-oeru": {
   "published": "2026-11-04",
-  "modified": "2026-11-29"
+  "modified": "2026-12-01"
  },
  "/blog/suteru-hogen-hokasu-nageru": {
   "published": "2026-11-29",
@@ -221,7 +233,7 @@
  },
  "/blog/tohoku-6hogen-kasanari": {
   "published": "2026-11-29",
-  "modified": "2026-11-29"
+  "modified": "2026-12-01"
  },
  "/blog/tohoku-kansai-hakata": {
   "published": "2026-08-12",
@@ -233,7 +245,7 @@
  },
  "/blog/tottemo-hogen-henkan": {
   "published": "2026-11-11",
-  "modified": "2026-11-23"
+  "modified": "2026-12-01"
  },
  "/blog/toyama-ben-cha-nene-bayaku": {
   "published": "2026-11-28",
@@ -251,9 +263,13 @@
   "published": "2026-11-29",
   "modified": "2026-11-30"
  },
+ "/blog/yamagata-ben-basama-zuntsa-yaroko": {
+  "published": "2026-12-01",
+  "modified": "2026-12-01"
+ },
  "/blog/yamagata-udaru-kamasu": {
   "published": "2026-11-04",
-  "modified": "2026-11-29"
+  "modified": "2026-12-01"
  },
  "/blog/yamaguchi-ben-buchi-cha-chotoru": {
   "published": "2026-11-29",
