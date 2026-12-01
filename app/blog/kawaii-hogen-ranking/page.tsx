@@ -6,7 +6,7 @@ import { AffBookCard } from "@/components/AffBookCard";
 import { getArticle } from "@/lib/articles";
 import CrossSite from "@/components/CrossSite";
 import { ArticleToc } from "@/components/ArticleToc";
-import { ArticleTable, BigNums } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, RankQuickTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("kawaii-hogen-ranking")!;
 
@@ -70,9 +70,8 @@ export default function Page() {
       </div>
 
       <H2 id="s1">かわいい方言ランキング 1〜5位</H2>
-      <ArticleTable
+      <RankQuickTable
         caption="1〜5位の早見表（編集部の順位・2026年8月公開。詳しい理由と例文は下のカードで読めます）"
-        heads={["順位", "方言", "代表の言い回し", "意味"]}
         rows={[
           ["1位", "博多弁（福岡）", "〜と？", "〜なの？（やわらかい疑問）"],
           ["2位", "京都弁（京都）", "〜はる", "軽い敬意・親しみを表す敬語"],
@@ -167,9 +166,8 @@ export default function Page() {
       />
 
       <H2 id="s2">かわいい方言ランキング 6〜10位</H2>
-      <ArticleTable
+      <RankQuickTable
         caption="6〜10位の早見表（編集部の順位・2026年8月公開）"
-        heads={["順位", "方言", "代表の言い回し", "意味"]}
         rows={[
           ["6位", "金沢弁（石川）", "〜まっし", "〜しなさい（やさしい命令）"],
           ["7位", "土佐弁（高知）", "〜ちや", "〜だよ（語尾）"],

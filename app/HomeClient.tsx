@@ -62,7 +62,7 @@ export default function HomeClient() {
   const badgeList = allBadges();
   const stats = [
     { n: DIALECTS.length - 1, unit: "方言", sub: "全国カバー" },
-    { n: TYPES.length, unit: "キャラ", sub: "ご当地マスコット" },
+    { n: TYPES.length, unit: "体", sub: "ご当地キャラ" },
     { n: Object.values(QUIZZES).flat().length, unit: "問", sub: "検定クイズ" },
     { n: allWords().length, unit: "語", sub: "方言辞典" },
   ];
@@ -187,7 +187,7 @@ export default function HomeClient() {
                 {s.n}
                 <span className="text-sm font-bold ml-0.5 text-white/80">{s.unit}</span>
               </div>
-              <div className="text-sm text-white/80 mt-1.5 tracking-widest">{s.sub}</div>
+              <div className="text-[13px] sm:text-sm text-white/80 mt-1.5 tracking-normal sm:tracking-widest whitespace-nowrap">{s.sub}</div>
             </div>
           ))}
         </div>

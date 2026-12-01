@@ -47,6 +47,51 @@ export function ArticleTable({
   );
 }
 
+/**
+ * ランキングの早見表（順位・名前・言い回し・意味）。375px で1行あたり約64pxに収める（K96：@cosme のランキング行・マイベストの順位バッジの型）。
+ * ArticleTable の「縦に積む」表は1件が約210px になり、5件で約1,050px かかっていた。既存の ArticleTable は変更しない。
+ */
+export function RankQuickTable({
+  caption,
+  rows,
+}: {
+  caption: string;
+  rows: [string, string, string, string][];
+}) {
+  return (
+    <figure className="my-5">
+      <figcaption className="text-sm text-sub leading-relaxed pb-2">{caption}</figcaption>
+      <ol aria-label={caption} className="m-0 list-none p-0 border-t border-line">
+        {rows.map(([rank, name, phrase, meaning]) => {
+          const n = parseInt(rank, 10);
+          return (
+            <li key={rank} className="flex items-start gap-3 border-b border-line py-2.5">
+              <span
+                aria-label={rank}
+                className={
+                  "mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[15px] font-bold leading-none " +
+                  (n <= 3 ? "bg-primary-deep text-white" : "border border-line bg-white text-ink")
+                }
+              >
+                {n}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold leading-snug">{name}</span>
+                <span className="mt-0.5 block text-sm leading-snug text-sub">
+                  <b className="font-bold text-primary-deep">{phrase}</b>
+                  <span aria-hidden="true"> ・ </span>
+                  <span className="sr-only">、意味は</span>
+                  {meaning}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </figure>
+  );
+}
+
 /** 大きい数字を2〜4個並べる。n は数字、unit は単位、label は何の数字か（1行で）。 */
 export function BigNums({
   items,
