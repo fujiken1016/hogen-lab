@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
-import { ArticleShell, H2, P, Note, PrBox, RankItem, Sources, ShindanCta } from "@/components/article";
+import { ArticleShell, H2, P, Note, RankItem, Sources, ShindanCta } from "@/components/article";
+import { AffBookCard } from "@/components/AffBookCard";
 import { getArticle } from "@/lib/articles";
 import CrossSite from "@/components/CrossSite";
 import { ArticleToc } from "@/components/ArticleToc";
@@ -143,16 +144,25 @@ export default function Page() {
         しみじみとした愛情が乗るのが特徴。子どもや動物に向けたとき、この語ほど自然に出てくる言葉はありません。
       </RankItem>
 
-      <PrBox
+      <AffBookCard
         title="この記事で紹介しきれなかった言い回しを引くなら"
-        body="ここで挙げた10語は、各地の方言のごく一部です。都道府県ごとに語を並べた辞典が1冊あると、旅先で聞こえた言い方をその場で引けます。"
-        books={[
-          {
-            name: "都道府県別 全国方言辞典",
-            meta: "佐藤亮一 編／三省堂",
-            url: "https://item.rakuten.co.jp/book/6143391/",
-          },
-        ]}
+        book={{
+          name: "都道府県別 全国方言辞典",
+          meta: "佐藤亮一 編／三省堂・2009年刊",
+          url: "https://item.rakuten.co.jp/book/6143391/",
+          cover: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7308/9784385137308.jpg?_ex=200x200",
+          price: 2860,
+          priceDate: "12/1時点",
+          rating: { avg: "4.6", count: 6, date: "2026年12月1日" },
+          why: "ここで挙げた10語は、各地の方言のごく一部です。都道府県ごとに語を並べた辞典が1冊あると、旅先で聞こえた言い方をその場で引けます。",
+        }}
+        deal={{
+          checked: "2026-12-01",
+          days: 60,
+          head: "楽天ブックスで買うなら（楽天会員の方へ）",
+          body: "楽天ブックスで1回の注文が3,000円以上（クーポン割引後・税込）になると、SPUで＋0.5倍のポイントが付きます。この辞典は1冊で2,860円なので、あと140円ぶんの本を足すと条件に届きます。",
+          note: "月の獲得上限は500ポイント・エントリー不要・常時（付与は購入月の翌月15日・期間限定ポイント）。楽天市場の公式「SPU」ページで2026年12月1日に確認。条件は予告なく変わることがあります。",
+        }}
         slot="RAKUTEN_HOGEN_1"
       />
 
