@@ -46,7 +46,7 @@ export default function BlogIndex() {
           <Link
             key={a.slug}
             href={`/blog/${a.slug}`}
-            className="card overflow-hidden flex flex-row hover:-translate-y-0.5 transition-transform"
+            className="card overflow-hidden flex flex-row max-sm:h-[136px] hover:-translate-y-0.5 transition-transform"
           >
             <img
               src={eyeFor(a.slug).small}
@@ -55,14 +55,14 @@ export default function BlogIndex() {
               alt=""
               loading="lazy"
               decoding="async"
-              className="block w-[88px] sm:w-44 h-auto self-stretch object-cover shrink-0"
+              className="block w-[88px] sm:w-44 h-full sm:h-auto self-stretch object-cover shrink-0"
             />
-            <span className="min-w-0 flex-1 px-3 py-3 sm:p-5">
+            <span className="min-w-0 flex-1 px-3 py-2.5 sm:p-5">
               <span className="flex items-center gap-2 mb-1.5">
                 <span className="chip bg-indigo/10 text-indigo">{a.category}</span>
                 <span className="text-sm text-sub">約{a.readMin}分</span>
               </span>
-              <span className="block font-bold text-base leading-snug">{a.title}</span>
+              <span className="block font-bold text-[15px] sm:text-base leading-snug max-sm:line-clamp-4">{a.title}</span>
               <span className="block text-sm text-sub leading-[1.85] mt-1.5 max-sm:hidden">{a.lead}</span>
             </span>
           </Link>
