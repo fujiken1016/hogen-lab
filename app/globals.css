@@ -910,3 +910,21 @@ h2,
   font-size: var(--text-xl);
   line-height: var(--text-xl--line-height);
 }
+
+/* ---------- J1130（2026-12-01）日本語の改行を文節の境目に揃える（文字組みのプロパティだけ） ----------
+   JaPhrase（components/JaPhrase.tsx）が BudouX の文節境界へ U+200B を入れ、html に .ja-phrase を付ける。
+   ・word-break:keep-all … 漢字・仮名の間では折らない（折れるのは U+200B＝文節の境目と、約物・欧文の切れ目）。
+     Safari/iPhone は word-break:auto-phrase 未対応のため CSS だけでは「方|言」「ふわっ|と」を防げない。
+   ・overflow-wrap:break-word … 1 文節が行より長いときだけ途中で折る（anywhere は min-content を縮めて表が潰れるので使わない）。
+   ・line-break:strict … 小書き仮名・長音・約物を行頭に置かない（JLREQ §3.1.7。Zenn・デジタル庁と同じ）。
+   JS が走らない環境は従来どおり（.typo-ja の auto-phrase／通常の折り返し）。 */
+body {
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+html.ja-phrase body,
+html.ja-phrase body *,
+html.ja-phrase .typo-ja :is(button, .chip, span.block.text-sm, div.text-sm.font-bold),
+html.ja-phrase .typo-ja div.line-clamp-2.font-bold {
+  word-break: keep-all;
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import Header from "@/components/Header";
+import JaPhrase from "@/components/JaPhrase";
 import "./globals.css";
 
 // next/font/google はTurbopackの内部モジュール解決不具合でビルドが壊れるため、
@@ -61,6 +62,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={FONTS_URL} />
         <Header />
+        <JaPhrase />
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6">{children}</main>
         <footer className="border-t border-line seigaiha">
           <div className="max-w-5xl mx-auto px-4 py-5 space-y-2 text-center">
