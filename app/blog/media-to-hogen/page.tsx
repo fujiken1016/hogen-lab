@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, AmazonBooks } from "@/components/article";
 import { AffBookCard } from "@/components/AffBookCard";
+import { rakutenLink } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("media-to-hogen")!;
@@ -101,20 +102,26 @@ export default function Page() {
         slot="RAKUTEN_HOGEN_6"
       />
 
-      <AffBookCard
-        title="この記事の元になった2冊目：方言コスプレ"
-        book={{
-          name: "「方言コスプレ」の時代 ニセ関西弁から龍馬語まで",
-          meta: "田中ゆかり／岩波現代文庫・2024年刊",
-          url: "https://item.rakuten.co.jp/book/18000859/",
-          cover: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3484/9784006033484_1_3.jpg?_ex=200x200",
-          price: 1650,
-          priceDate: "12/1時点",
-          rating: { avg: "3.0", count: 3, date: "2026年12月1日" },
-          why: "ドラマの方言の「地域用法」と「キャラ用法」を整理した原著です。テレビやマンガの方言が、なぜそう聞こえるのかを深く知りたい人向けです。",
-        }}
-        slot="RAKUTEN_HOGEN_6_B"
-      />
+<aside
+        data-aff="RAKUTEN_HOGEN_6_B"
+        data-cta="A"
+        className="-mt-3 mb-7 rounded-2xl border-2 border-dashed border-gold/60 bg-gold/[0.07] p-4 sm:p-5"
+      >
+        <p className="text-base font-bold leading-[1.7]">もう1冊：田中ゆかり『「方言コスプレ」の時代』</p>
+        <p className="mt-1 text-base leading-[1.8] text-ink/85">
+          ドラマの方言の「地域用法」と「キャラ用法」を整理した原著です。テレビやマンガの方言が、なぜそう聞こえるのかを深く知りたい人向けです。
+        </p>
+        <a
+          href={rakutenLink("https://item.rakuten.co.jp/book/18000859/")}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 text-center text-base font-bold hover:bg-white/80"
+        >
+          楽天ブックスで詳細を見る　1,650円（12/1時点）
+          <span aria-hidden className="text-indigo">↗</span>
+        </a>
+        <p className="mt-2 text-sm leading-[1.7] text-sub">岩波現代文庫・2024年刊。楽天ブックスのレビュー5点満点中3.0（3件・2026年12月1日時点）。広告（アフィリエイトリンク）を含みます。</p>
+      </aside>
 
       <H2>メディアが実際に方言を広めた例</H2>
       <P>
