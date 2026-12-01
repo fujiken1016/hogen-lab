@@ -202,6 +202,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        山形弁の「ばさま」「やろこ」など、人・家族の呼び方は、
+        <Link href="/blog/yamagata-ben-basama-zuntsa-yaroko" className="text-primary-text underline underline-offset-2">山形弁の呼び方を辞典92語で数えた記事</Link>
+        にあります。
+      </P>
+
       <Sources
         items={[
           {

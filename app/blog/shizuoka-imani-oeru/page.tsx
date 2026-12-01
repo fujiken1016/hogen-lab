@@ -213,6 +213,12 @@ export default function Page() {
         そのため、これらを「静岡県内どこでも通じる」「いまも使われている」とは書いていません。
       </Note>
 
+      <P>
+        静岡弁の文末の「ら」「だに」「じゃん」は、
+        <Link href="/blog/shizuoka-ben-ra-dani-jan" className="text-primary-text underline underline-offset-2">静岡弁の語尾を辞典90語で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

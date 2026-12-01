@@ -277,6 +277,14 @@ export default function Page() {
         body="言葉づかい6問・性格4問の全10問。全国35体のご当地キャラから、あなたの言語感覚に近い相棒を判定します。"
       />
 
+      <P>
+        鹿児島弁と熊本弁の文末を数えた記事は、
+        <Link href="/blog/kagoshima-ben-do-ja-yanse" className="text-primary-text underline underline-offset-2">鹿児島弁の「ど」「じゃ」「やんせ」を数えた記事</Link>
+        と、
+        <Link href="/blog/kumamoto-ben-bai-tai-ken" className="text-primary-text underline underline-offset-2">熊本弁の「ばい」「たい」を数えた記事</Link>
+        です。
+      </P>
+
       <Sources
         items={[
           {

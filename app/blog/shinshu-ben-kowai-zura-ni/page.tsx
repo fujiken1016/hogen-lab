@@ -309,6 +309,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        信州弁と見出し語がいちばん重なる静岡弁の文末は、
+        <Link href="/blog/shizuoka-ben-ra-dani-jan" className="text-primary-text underline underline-offset-2">静岡弁の語尾を辞典90語で数えた記事</Link>
+        にあります。
+      </P>
+
       <Sources
         items={[
           {

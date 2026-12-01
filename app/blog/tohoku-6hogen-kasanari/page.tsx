@@ -287,6 +287,12 @@ export default function Page() {
         そのため、これらを「津軽弁は仙台弁と無関係」と断定する形では書いていません。
       </Note>
 
+      <P>
+        山形弁の人・家族の呼び方は、
+        <Link href="/blog/yamagata-ben-basama-zuntsa-yaroko" className="text-primary-text underline underline-offset-2">山形弁の呼び方を辞典92語で数えた記事</Link>
+        で、山形県の公式サイトと照らしています。
+      </P>
+
       <Sources
         items={[
           {

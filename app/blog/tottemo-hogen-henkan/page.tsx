@@ -309,6 +309,14 @@ export default function Page() {
         そのため、表の語を「その地域で正しい言い方」とは書いていません。
       </Note>
 
+      <P>
+        「わっぜ」を含む鹿児島弁の文末と、「たいぎゃ」を含む熊本弁の文末は、
+        <Link href="/blog/kagoshima-ben-do-ja-yanse" className="text-primary-text underline underline-offset-2">鹿児島弁の記事</Link>
+        と、
+        <Link href="/blog/kumamoto-ben-bai-tai-ken" className="text-primary-text underline underline-offset-2">熊本弁の記事</Link>
+        で数えています。
+      </P>
+
       <Sources
         items={[
           {

@@ -324,6 +324,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        同じ九州の熊本弁の文末は、
+        <Link href="/blog/kumamoto-ben-bai-tai-ken" className="text-primary-text underline underline-offset-2">熊本弁の「ばい」「たい」を数えた記事</Link>
+        で、辞典の例文102文を数えています。
+      </P>
+
       <Sources
         items={[
           {
