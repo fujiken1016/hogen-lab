@@ -281,6 +281,11 @@ export default function Page() {
         そのため、これらを「土佐弁で『ぜよ』は使わない」と断定する形では書いていません。
       </Note>
 
+      <P>
+        「まっこと」など「本当に？」の言い方は、
+        <Link href="/blog/hontou-ni-hogen-honma-honto-makkoto" className="text-primary-text underline underline-offset-2">「本当に？」の方言</Link>で35方言と並べて数えています。
+      </P>
+
       <Sources
         items={[
           {

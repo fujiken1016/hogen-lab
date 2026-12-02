@@ -279,6 +279,11 @@ export default function Page() {
         そのため、これらを「大阪の人は使わない」と断定する形では書いていません。
       </Note>
 
+      <P>
+        大阪の「かんにん」など「ごめん」の言い方は、
+        <Link href="/blog/gomen-hogen-kannin-kani-kinodoku" className="text-primary-text underline underline-offset-2">「ごめん」の方言</Link>で辞典の語を数えて並べています。
+      </P>
+
       <Sources
         items={[
           {

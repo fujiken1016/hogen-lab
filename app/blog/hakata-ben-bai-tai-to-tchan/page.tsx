@@ -343,6 +343,11 @@ export default function Page() {
         そのため、「博多弁は〇割がこの語尾」とは書いていません。
       </Note>
 
+      <P>
+        博多の「しゃーしい」「せからしか」など、「うるさい」の言い方は、
+        <Link href="/blog/urusai-hogen-shaashii-sekarashika-sashine" className="text-primary-text underline underline-offset-2">「うるさい」の方言</Link>で辞典の語を数えて並べています。
+      </P>
+
       <Sources
         items={[
           {

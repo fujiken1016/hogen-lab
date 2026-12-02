@@ -317,6 +317,12 @@ export default function Page() {
         で数えています。
       </P>
 
+      <P>
+        診断フレーズの「寒い」と「本当に？」の言い方は、
+        <Link href="/blog/samui-hogen-shibareru-sabui-hiisan" className="text-primary-text underline underline-offset-2">「寒い」の方言</Link>、<Link href="/blog/hontou-ni-hogen-honma-honto-makkoto" className="text-primary-text underline underline-offset-2">「本当に？」の方言</Link>
+        の記事で数えています。
+      </P>
+
       <Sources
         items={[
           {

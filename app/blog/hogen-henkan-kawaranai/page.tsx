@@ -378,6 +378,12 @@ export default function Page() {
         を35方言で数えた記事で読めます。
       </P>
 
+      <P>
+        診断フレーズの「寒い」「本当に？」の言い方と、辞典の「ごめん」「うるさい」の語は、それぞれ
+        <Link href="/blog/samui-hogen-shibareru-sabui-hiisan" className="text-primary-text underline underline-offset-2">「寒い」の方言</Link>、<Link href="/blog/hontou-ni-hogen-honma-honto-makkoto" className="text-primary-text underline underline-offset-2">「本当に？」の方言</Link>、<Link href="/blog/gomen-hogen-kannin-kani-kinodoku" className="text-primary-text underline underline-offset-2">「ごめん」の方言</Link>、<Link href="/blog/urusai-hogen-shaashii-sekarashika-sashine" className="text-primary-text underline underline-offset-2">「うるさい」の方言</Link>
+        の記事で数えています。
+      </P>
+
       <Sources
         items={[
           {

@@ -299,6 +299,11 @@ export default function Page() {
         そのため、これらを「京都の人は今こう言う」と断定する形では書いていません。
       </Note>
 
+      <P>
+        京都の「かんにん」など「ごめん」の言い方は、
+        <Link href="/blog/gomen-hogen-kannin-kani-kinodoku" className="text-primary-text underline underline-offset-2">「ごめん」の方言</Link>で辞典の語を数えて並べています。
+      </P>
+
       <Sources
         items={[
           {

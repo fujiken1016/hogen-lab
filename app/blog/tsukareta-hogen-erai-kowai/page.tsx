@@ -296,6 +296,11 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        同じ診断フレーズの「寒い」は、
+        <Link href="/blog/samui-hogen-shibareru-sabui-hiisan" className="text-primary-text underline underline-offset-2">「寒い」の方言</Link>で35方言と並べて数えています。
+      </P>
+
       <Sources
         items={[
           {
