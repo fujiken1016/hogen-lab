@@ -61,7 +61,11 @@
  },
  "/blog/hiroshima-ben-ware-odore-ninshou": {
   "published": "2026-11-28",
-  "modified": "2026-11-30"
+  "modified": "2026-12-03"
+ },
+ "/blog/hisashiburi-hogen-yattokame-shibaraku": {
+  "published": "2026-12-03",
+  "modified": "2026-12-03"
  },
  "/blog/hitei-kei-chiiki": {
   "published": "2026-08-13",
@@ -81,7 +85,7 @@
  },
  "/blog/hogen-henkan-kawaranai": {
   "published": "2026-11-16",
-  "modified": "2026-11-23"
+  "modified": "2026-12-03"
  },
  "/blog/hogen-keigo-chiiki": {
   "published": "2026-08-13",
@@ -93,7 +97,7 @@
  },
  "/blog/hokkaido-ben-touhoku-hokuriku": {
   "published": "2026-11-23",
-  "modified": "2026-11-30"
+  "modified": "2026-12-03"
  },
  "/blog/hyoujungo-dato-omotteta": {
   "published": "2026-08-12",
@@ -111,6 +115,10 @@
   "published": "2026-11-29",
   "modified": "2026-12-03"
  },
+ "/blog/jaane-hogen-hona-shitakke-aba": {
+  "published": "2026-12-03",
+  "modified": "2026-12-03"
+ },
  "/blog/jan-shin-hogen": {
   "published": "2026-08-13",
   "modified": "2026-11-23"
@@ -121,7 +129,7 @@
  },
  "/blog/kanazawa-ben-masshi-gen-gaine": {
   "published": "2026-11-29",
-  "modified": "2026-11-29"
+  "modified": "2026-12-03"
  },
  "/blog/kawaii-hogen-ranking": {
   "published": "2026-08-12",
@@ -169,11 +177,15 @@
  },
  "/blog/nagoya-ben-gaya-gane-namo": {
   "published": "2026-11-25",
-  "modified": "2026-11-30"
+  "modified": "2026-12-03"
  },
  "/blog/nanbu-ben-gansu-tsugaru-chigai": {
   "published": "2026-11-29",
   "modified": "2026-11-29"
+ },
+ "/blog/nani-shiteru-hogen-shiyoru-shitoru": {
+  "published": "2026-12-03",
+  "modified": "2026-12-03"
  },
  "/blog/naze-hogen-umareru": {
   "published": "2026-08-12",
@@ -186,6 +198,10 @@
  "/blog/ninshou-kotoba-chiiki": {
   "published": "2026-08-13",
   "modified": "2026-11-28"
+ },
+ "/blog/oide-hogen-kinsai-kinshai-nasai": {
+  "published": "2026-12-03",
+  "modified": "2026-12-03"
  },
  "/blog/oita-ben-bai-tai-nai-shikoku": {
   "published": "2026-12-03",
@@ -217,7 +233,7 @@
  },
  "/blog/shikoku-4hogen-tosa-dake-chigau": {
   "published": "2026-11-29",
-  "modified": "2026-11-30"
+  "modified": "2026-12-03"
  },
  "/blog/shindan-guide": {
   "published": "2026-08-12",
@@ -269,7 +285,7 @@
  },
  "/blog/tsugaru-ben-hande-ja": {
   "published": "2026-11-28",
-  "modified": "2026-11-30"
+  "modified": "2026-12-03"
  },
  "/blog/tsukareta-hogen-erai-kowai": {
   "published": "2026-11-29",
