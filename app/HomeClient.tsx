@@ -187,7 +187,7 @@ export default function HomeClient() {
                 {s.n}
                 <span className="text-sm font-bold ml-0.5 text-white/80">{s.unit}</span>
               </div>
-              <div className="text-[13px] sm:text-sm text-white/80 mt-1.5 tracking-normal sm:tracking-widest whitespace-nowrap">{s.sub}</div>
+              <div className="text-sm text-white/80 mt-1.5 tracking-normal sm:tracking-widest whitespace-nowrap">{s.sub}</div>
             </div>
           ))}
         </div>
