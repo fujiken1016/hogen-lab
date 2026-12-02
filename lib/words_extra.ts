@@ -5641,8 +5641,8 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
     },
     {
       "word": "かちゃましい",
-      "meaning": "うるさい、いらいらする",
-      "example": "かちゃましぃはんで、静かにしへ。"
+      "meaning": "ごちゃごちゃで乱雑なさま・散らかっている",
+      "example": "机の上がかちゃましくて、なんも見つがらね。"
     },
     {
       "word": "さだだ",
@@ -7811,8 +7811,8 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
     },
     {
       "word": "やぜねえ",
-      "meaning": "うるさい・わずらわしい",
-      "example": "横でごちゃごちゃ言われると、やぜねえわ。"
+      "meaning": "忙しい・せわしない",
+      "example": "年末は朝から晩までやぜねえわ。"
     },
     {
       "word": "わくど",
