@@ -1,7 +1,7 @@
 {
  "/": {
   "published": "2026-07-04",
-  "modified": "2026-11-30"
+  "modified": "2026-12-02"
  },
  "/about": {
   "published": "2026-08-02",
@@ -13,7 +13,7 @@
  },
  "/blog": {
   "published": "2026-08-12",
-  "modified": "2026-11-09"
+  "modified": "2026-12-02"
  },
  "/blog/ainugo-chimei": {
   "published": "2026-08-13",
@@ -117,7 +117,7 @@
  },
  "/blog/kawaii-hogen-ranking": {
   "published": "2026-08-12",
-  "modified": "2026-11-29"
+  "modified": "2026-12-02"
  },
  "/blog/kobe-ben-osaka-chigai": {
   "published": "2026-11-23",
@@ -145,7 +145,7 @@
  },
  "/blog/media-to-hogen": {
   "published": "2026-08-13",
-  "modified": "2026-11-30"
+  "modified": "2026-12-02"
  },
  "/blog/mendokusai-hogen-taigii-yodakii": {
   "published": "2026-11-30",
@@ -169,7 +169,7 @@
  },
  "/blog/naze-hogen-umareru": {
   "published": "2026-08-12",
-  "modified": "2026-11-16"
+  "modified": "2026-12-01"
  },
  "/blog/niigata-ben-te-rate-suke": {
   "published": "2026-11-25",
