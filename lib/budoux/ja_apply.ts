@@ -117,10 +117,12 @@ function phraseBlock(nodes: Text[]) {
   // 長い文節（9 字以上）は、行より長くて途中で折れることがあるので、語（Intl.Segmenter）の境目にも折り目を足す。
   // 折り目は「折ってよい場所」であって強制ではないので、短い文節には足さない（文節をまとめて次の行へ送る動きを保つ）。
   if (seg) {
+    // 札の名前・見出しのような短いブロック（16 字以内）は、4 字以上の塊でも語の境目に折り目を足す（狭い幅で語の途中で折れやすい）
+    const minLong = S.length <= 16 ? 4 : 9;
     let start = 0;
     for (let i = 1; i <= S.length; i++) {
       if (i === S.length || marks[i]) {
-        if (i - start >= 9) {
+        if (i - start >= minLong) {
           for (const g of seg.segment(S.slice(start, i))) {
             const at = start + g.index;
             if (at <= start || at - start < 2 || i - at < 2) continue;
@@ -137,7 +139,7 @@ function phraseBlock(nodes: Text[]) {
     }
   }
   for (let i = 1; i < S.length; i++) {
-    if (S[i] === "｜" || S[i] === "／") wj[i] = true; //     区切り記号は行頭に置かない
+    if (S[i] === "｜" || S[i] === "／" || /[～〜…‥]/.test(S[i]) || (S[i] === "/" && CJK.test(S[i - 1]))) wj[i] = true; // 区切り・波ダッシュ・三点リーダは行頭に置かない
     if ((S[i - 1] === "｜" || S[i - 1] === "／") && !/\s/.test(S[i]) && !NOSTART.test(S[i])) marks[i] = true; // 区切りの後ろは折ってよい
   }
   let off = 0;

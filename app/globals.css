@@ -926,5 +926,6 @@ html.ja-phrase body,
 html.ja-phrase body *,
 html.ja-phrase .typo-ja :is(button, .chip, span.block.text-sm, div.text-sm.font-bold),
 html.ja-phrase .typo-ja div.line-clamp-2.font-bold {
+  /* 札の名前も BudouX＋語の境目（短いブロックは 4 字以上の塊に折り目を足す）で折る。J918 は auto-phrase が「コ|ン吉」と割るので normal にしていた */
   word-break: keep-all;
 }
