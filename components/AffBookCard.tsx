@@ -64,13 +64,13 @@ export function AffBookCard({
         <div className="min-w-0 flex-1">
           <p className="text-base font-bold leading-[1.6]">『{book.name}』</p>
           <p className="mt-0.5 text-sm leading-[1.6] text-sub">{book.meta}</p>
-          {book.rating && (
-            <p className="mt-1 text-sm leading-[1.6] text-sub">
-              楽天ブックスのレビュー <b className="text-ink">5点満点中{book.rating.avg}</b>（{book.rating.count}件・{book.rating.date}時点）
-            </p>
-          )}
         </div>
       </div>
+      {book.rating && (
+        <p className="mt-2 text-sm leading-[1.6] text-sub">
+          楽天ブックスのレビュー <b className="text-ink">5点満点中{book.rating.avg}</b>（{book.rating.count}件・{book.rating.date}時点）
+        </p>
+      )}
       <p className="mt-3 text-base leading-[1.8] text-ink/85">{book.why}</p>
       {deal && (
         <div
@@ -89,7 +89,10 @@ export function AffBookCard({
         rel="nofollow sponsored noopener noreferrer"
         className="mt-3.5 flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 text-base font-bold hover:bg-white/80"
       >
-        楽天ブックスで詳細を見る　{book.price.toLocaleString("ja-JP")}円（{book.priceDate}）
+        <span className="text-center">
+          <span className="whitespace-nowrap">楽天ブックスで詳細を見る</span>{" "}
+          <span className="whitespace-nowrap">{book.price.toLocaleString("ja-JP")}円（{book.priceDate}）</span>
+        </span>
         <span aria-hidden className="text-indigo">↗</span>
       </a>
       <p className="mt-2.5 text-sm leading-[1.7] text-sub">
