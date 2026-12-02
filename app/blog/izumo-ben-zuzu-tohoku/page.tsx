@@ -335,6 +335,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        隣の鳥取弁の文末は、
+        <Link href="/blog/tottori-ben-da-ja-sanin-sanyo" className="text-primary-text underline underline-offset-2">鳥取弁の「だ」と山陽の「じゃ」を数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

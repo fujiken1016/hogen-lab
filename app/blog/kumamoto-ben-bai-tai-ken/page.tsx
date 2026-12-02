@@ -196,6 +196,13 @@ export default function Page() {
         <Link href="/blog/tottemo-hogen-henkan" className={LINK}>「とても」を35方言で数えた記事</Link>
         にまとめています。
       </P>
+      <P>
+        同じ九州の博多弁の語尾は
+        <Link href="/blog/hakata-ben-bai-tai-to-tchan" className={LINK}>博多弁の語尾を辞典99文で数えた記事</Link>
+        に、「ばい」「たい」が大分弁にあるかどうかは
+        <Link href="/blog/oita-ben-bai-tai-nai-shikoku" className={LINK}>大分弁の記事</Link>
+        にあります。
+      </P>
 
       <H2 id="s6">変換ツールで、語尾はどう変わるか</H2>
       <P>

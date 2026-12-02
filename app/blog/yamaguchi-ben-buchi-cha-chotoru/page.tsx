@@ -305,6 +305,14 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        中国地方の「だ」と「じゃ」の分かれ方は、
+        <Link href="/blog/tottori-ben-da-ja-sanin-sanyo" className="text-primary-text underline underline-offset-2">鳥取弁の「だ」と山陽の「じゃ」を数えた記事</Link>
+        で、九州側の大分弁との重なりは
+        <Link href="/blog/oita-ben-bai-tai-nai-shikoku" className="text-primary-text underline underline-offset-2">大分弁の記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

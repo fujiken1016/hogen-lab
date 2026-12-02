@@ -304,6 +304,12 @@ export default function Page() {
       </P>
 
       <P>
+        隣の飛騨弁の文末は、
+        <Link href="/blog/hida-ben-yasa-maika" className="text-primary-text underline underline-offset-2">飛騨弁の「やさ」「まいか」を数えた記事</Link>
+        で読めます。
+      </P>
+
+      <P>
         信州弁の「くつばったい」を含む、「くすぐったい」の方言は、
         <Link href="/blog/kusuguttai-hogen-kosobai-kochoba" className="text-primary-text underline underline-offset-2">「くすぐったい」の方言を辞典20語で数えた記事</Link>
         で読めます。
