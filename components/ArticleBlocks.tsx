@@ -140,3 +140,103 @@ export function SentenceList({
     </figure>
   );
 }
+
+/**
+ * 表（スマホで1行を低く収める版）。J1209（K96：大手の方言解説は1項目を約70〜140pxに収める）。
+ * ArticleTable は 375px で「見出し→値」を縦に積み、1行が約200px・5行で1,300〜1,800px になっていた。
+ * こちらは 1行目＝最初の列（太字）＋短い列（8字以内）を小さな札で横並び、長い列は見出し語を行頭に小さく置いて文として流す。
+ * 既存の ArticleTable は変更しない。PC幅（md 以上）は通常の表。short は札の見出し（長い列名の短縮）を上書きする。
+ */
+export function CompactTable({
+  caption,
+  heads,
+  rows,
+  short,
+}: {
+  caption: string;
+  heads: string[];
+  rows: string[][];
+  short?: string[];
+}) {
+  const isChip = heads.map((_, i) => i > 0 && rows.every((r) => (r[i] ?? "").length <= 8));
+  // 長い列の見出し語を同じ幅に揃える（ぶら下げインデント）。全角=1em・半角=0.55em、13px
+  const lw = Math.ceil(
+    Math.max(
+      0,
+      ...heads.map((h, i) =>
+        i === 0 || isChip[i] ? 0 : [...(short?.[i] ?? h)].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 0.55 : 1), 0) * 13,
+      ),
+    ),
+  );
+  const chipN = isChip.filter(Boolean).length;
+  const titleFull = chipN === 0 || chipN >= 2;
+  // 札を2列に並べられるか（札1枚の推定幅 ≤ 165px）。入らなければ1列。全角=13px・半角=7px
+  const cw = (t: string) => [...t].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 7 : 13), 0);
+  const chipW = Math.max(
+    0,
+    ...heads.map((h, i) => (isChip[i] ? cw(short?.[i] ?? h) + Math.max(...rows.map((r) => cw(r[i] ?? ""))) + 34 : 0)),
+  );
+  const chipHalf = chipW <= 165;
+  // 札が全部1行（343px＝375−左右16px）に収まるなら格子にせず横一列に並べる
+  const chipGrid = chipN >= 2 && chipN * chipW + (chipN - 1) * 12 > 343;
+  return (
+    <figure className="overflow-x-auto my-5" style={{ ["--lw" as string]: `${lw}px` }}>
+      <figcaption className="text-sm text-sub leading-relaxed pb-2">{caption}</figcaption>
+      <table aria-label={caption} className="w-full text-sm border-collapse max-md:block">
+        <thead className="max-md:sr-only">
+          <tr className="border-b border-line text-left align-bottom">
+            {heads.map((h) => (
+              <th key={h} scope="col" className="py-2 pr-3 font-bold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="max-md:block">
+          {rows.map((r) => (
+            <tr
+              key={r.join("|")}
+              className="border-b border-line align-top max-md:flex max-md:flex-wrap max-md:items-baseline max-md:gap-x-3 max-md:gap-y-0.5 max-md:py-2.5"
+            >
+              {r.map((c, i) => {
+                const label = short?.[i] ?? heads[i];
+                if (i === 0)
+                  return (
+                    <td key={heads[i]} className={
+                        "py-2 pr-3 max-md:p-0 max-md:text-base max-md:font-bold max-md:leading-snug max-md:mr-auto" +
+                        (titleFull ? " max-md:basis-full" : "")
+                      }
+                    >
+                      {c}
+                    </td>
+                  );
+                if (isChip[i])
+                  return (
+                    <td
+                      key={heads[i]}
+                      data-l={label}
+                      className={
+                        "py-2 pr-3 max-md:rounded-full max-md:border max-md:border-line max-md:bg-paper/60 max-md:px-3 max-md:py-1 max-md:text-[13px] max-md:leading-snug max-md:before:mr-1.5 max-md:before:text-sub max-md:before:content-[attr(data-l)]" +
+                        (chipGrid ? (chipHalf ? " max-md:flex max-md:basis-[calc(50%-0.375rem)] max-md:justify-between" : " max-md:flex max-md:basis-full max-md:justify-between") : "")
+                      }
+                    >
+                      {c}
+                    </td>
+                  );
+                return (
+                  <td
+                    key={heads[i]}
+                    data-l={label}
+                    className="py-2 pr-3 max-md:flex max-md:basis-full max-md:gap-2 max-md:p-0 max-md:text-[15px] max-md:leading-snug max-md:before:shrink-0 max-md:before:min-w-[var(--lw)] max-md:before:text-[13px] max-md:before:leading-[1.7] max-md:before:text-sub max-md:before:content-[attr(data-l)]"
+                  >
+                    {c}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}

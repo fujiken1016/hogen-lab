@@ -5,7 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("hida-ben-yasa-maika")!;
 
@@ -51,6 +51,11 @@ export default function Page() {
         ]}
       />
       <P>
+        <strong>意味の早見：</strong>
+        「やさ」は、辞典の語釈で「〜だよ」にあたる語尾です。
+        「まいか」は、辞典の4文とも「〜しようよ」の誘いでした。
+      </P>
+      <P>
         「行こまいか」「あんきやさ」。
         飛騨弁というと、この2つの言い方が思い浮かびます。
         この記事では、辞典の例文の終わりを数えて、Wikipedia「飛騨弁」の説明と並べました。
@@ -72,7 +77,7 @@ export default function Page() {
         1語ごとに、例文が1つ付いています。
         その90文を、最後の言葉で分けました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の飛騨弁90文を、文の終わりで分けた数（2026年12月3日・自社集計）"
         heads={["文の終わり", "文数", "例文の一部"]}
         rows={[
@@ -115,7 +120,7 @@ export default function Page() {
         Wikipedia「飛騨弁」は、文法・表現の節で、いくつかの形を挙げています。
         辞典の例文に何文あるかを、並べました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="Wikipedia が挙げる形と、辞典の例文の数（Wikipedia は2026年12月3日に読んだ）"
         heads={["形", "Wikipedia の説明", "辞典の例文"]}
         rows={[
@@ -151,7 +156,7 @@ export default function Page() {
         そのうち、意味が食い違う語は、ありませんでした。
         8語を並べます。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の飛騨弁と、Wikipedia の語彙の項（Wikipedia は2026年12月3日に読んだ）"
         heads={["語", "辞典の語釈", "Wikipedia の記述"]}
         rows={[
@@ -181,9 +186,10 @@ export default function Page() {
         辞典の見出し語を、ほかの34方言と照らしました。
         飛騨弁90語のうち、同じ見出しがほかの方言にもある語は、34語（37.8％）です。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の飛騨弁と、同じ見出しがある地方の語数（2026年12月3日・自社集計。1語が複数の地方に入ることがある）"
         heads={["地方", "方言の数", "同じ見出しの語数", "語の例"]}
+        short={["", "方言", "同じ見出し", "語の例"]}
         rows={[
           ["北陸（新潟・富山・金沢）", "3", "10", "ねまる・おとましい・うい・ぬくとい・てきない"],
           ["北海道・東北", "7", "9", "しみる・ごっつぉ・まめ・ねまる・あば"],
@@ -215,7 +221,7 @@ export default function Page() {
       <P>
         方言ラボの変換ツールで、この記事の語と文を入れました（2026年12月3日・ツールと同じ関数で実行）。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="入れた語・文と、変換ツールの出力（2026年12月3日・方言ラボ自社実測）"
         heads={["向き", "入れた語・文", "出力"]}
         rows={[

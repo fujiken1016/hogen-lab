@@ -5,7 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("oita-ben-bai-tai-nai-shikoku")!;
 
@@ -72,9 +72,10 @@ export default function Page() {
         辞典の例文で、同じ形を数えました。
         九州の5方言を、同じ方法で並べています。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="九州5方言の例文で数えた「ばい」「たい」「ばってん」と、「か」で終わる見出し語（2026年12月3日・自社集計）"
         heads={["方言", "例文数", "「ばい」が入る文", "文末が「たい」の文", "「ばってん」が入る文", "「か」で終わる見出し語"]}
+        short={["", "例文", "「ばい」文", "「たい」文", "「ばってん」文", "「か」終わり"]}
         rows={[
           ["熊本弁", "102", "35文", "17文", "1文", "21語"],
           ["博多弁", "99", "18文", "5文", "1文", "16語"],
@@ -113,7 +114,7 @@ export default function Page() {
         では、大分弁の例文は、何で終わっているのでしょうか。
         113文を、最後の言葉で分けました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の大分弁113文を、文の終わりで分けた数（2026年12月3日・自社集計）"
         heads={["文の終わり", "文数", "例文の一部"]}
         rows={[
@@ -157,18 +158,20 @@ export default function Page() {
         辞典の見出し語を、ほかの34方言と照らして、同じ見出しがある語を数えました。
         大分弁113語のうち、29語（25.7％）が、ほかの方言にも同じ見出しを持っています。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の大分弁と、同じ見出しがある方言の語数（2026年12月3日・自社集計）"
         heads={["区分", "方言の数", "重なる語数", "語"]}
+        short={["", "方言", "重なる語", "語"]}
         rows={[
           ["中国・四国", "9", "19", "おらぶ・かく・かやす・かるう・しゃっち・ねぶる・どべ・ちみきる・めんどしい ほか"],
           ["九州のほかの5方言", "5", "5", "なおす・たまがる・すらごと・あゆる・あど"],
           ["近畿・東海", "7", "10", "なおす・ねぶる・すかん・ちみきる・ほかる・どべ・かたる・にき・あいた・わやく"],
         ]}
       />
-      <ArticleTable
+      <CompactTable
         caption="1つの方言と重なる語数が多い順（2026年12月3日・自社集計）"
         heads={["方言", "同じ見出しの語数", "語"]}
+        short={["", "同じ見出し", "語"]}
         rows={[
           ["讃岐弁", "8", "どべ・ちみきる・おらぶ・すかん・ねぶる・いっすんずり・しゃっち・かく"],
           ["山口弁", "5", "なおす・いびしい・かやす・たまがる・おらぶ"],
@@ -203,7 +206,7 @@ export default function Page() {
         語釈を読み比べると、76語は同じ方向でした。
         食い違ったのは、「やぜねえ」の1語です。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の大分弁と、Wikipedia の語彙の項（Wikipedia は2026年12月3日に読んだ）"
         heads={["語", "辞典の語釈", "Wikipedia の記述"]}
         rows={[
@@ -232,7 +235,7 @@ export default function Page() {
       <P>
         方言ラボの変換ツールで、この記事の語と文を入れました（2026年12月3日・ツールと同じ関数で実行）。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="入れた語・文と、変換ツールの出力（2026年12月3日・方言ラボ自社実測）"
         heads={["向き", "入れた語・文", "出力"]}
         rows={[

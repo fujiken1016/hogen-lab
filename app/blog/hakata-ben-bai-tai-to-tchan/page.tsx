@@ -5,7 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("hakata-ben-bai-tai-to-tchan")!;
 
@@ -51,6 +51,11 @@ export default function Page() {
         ]}
       />
       <P>
+        <strong>意味の早見：</strong>
+        「ばい」「たい」は、どちらも「〜だよ」にあたる文末の言葉として紹介されます。
+        2つの違いは、解説によって割れています（下の「使い分け」の節で並べました）。
+      </P>
+      <P>
         「よかばい」「しょんなかたい」。
         博多弁というと、この2つの語尾が思い浮かびます。
         ところが Wikipedia「博多弁」は、この2つは福岡の若者世代では廃れている、と書いています。
@@ -63,8 +68,9 @@ export default function Page() {
         { id: "s3", label: "「ばい」は、博多だけの語尾ではない" },
         { id: "s4", label: "辞典の語と、Wikipedia の語彙を照らす" },
         { id: "s5", label: "変換ツールで、語尾はどう変わるか" },
-        { id: "s6", label: "よくある質問" },
-        { id: "s7", label: "まとめ" },
+        { id: "s6", label: "「ばい」と「たい」の使い分けは、解説が割れている" },
+        { id: "s7", label: "よくある質問" },
+        { id: "s8", label: "まとめ" },
       ]} />
 
       <H2 id="s1">例文99文の、文の終わりを数える</H2>
@@ -73,7 +79,7 @@ export default function Page() {
         1語ごとに、例文が1つ付いています。
         その99文を、最後の言葉で分けました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の博多弁99文を、文の終わりで分けた数（2026年12月3日・自社集計）"
         heads={["文の終わり", "文数", "例文の一部"]}
         rows={[
@@ -112,7 +118,7 @@ export default function Page() {
         Wikipedia「博多弁」は、特徴として、「どげん」「っちゃん」「と？」「やけん」を使うことを挙げています。
         同じ4つが、辞典の例文に何文あるかを数えました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="Wikipedia が挙げる4つの形と、辞典の例文の数（Wikipedia は2026年12月3日に読んだ）"
         heads={["形", "Wikipedia の説明", "辞典の例文"]}
         rows={[
@@ -147,9 +153,10 @@ export default function Page() {
         そこで、同じ数え方を、九州の5方言の例文に当てました。
         「ばい」が入る文と、「たい」で終わる文の数です。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="九州5方言の例文で、「ばい」「たい」を数えた結果（2026年12月3日・自社集計）"
         heads={["方言", "例文数", "「ばい」が入る文（実測）", "文末が「たい」の文（実測）"]}
+        short={["", "例文", "「ばい」文", "「たい」文"]}
         rows={[
           ["熊本弁", "102", "35文（34％）", "17文"],
           ["博多弁", "99", "18文（18％）", "5文"],
@@ -195,7 +202,7 @@ export default function Page() {
         そのうち、意味が食い違うと言える語は、見つかりませんでした。
         8語を並べます。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の博多弁と、Wikipedia の語彙の項（Wikipedia は2026年12月3日に読んだ）"
         heads={["語", "辞典の語釈", "Wikipedia の記述"]}
         rows={[
@@ -226,7 +233,7 @@ export default function Page() {
       <P>
         方言ラボの変換ツールで、この記事の語と文を入れました（2026年12月3日・ツールと同じ関数で実行）。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="入れた語・文と、変換ツールの出力（2026年12月3日・方言ラボ自社実測）"
         heads={["向き", "入れた語・文", "出力"]}
         rows={[
@@ -251,7 +258,31 @@ export default function Page() {
         にまとめています。
       </P>
 
-      <H2 id="s6">よくある質問</H2>
+      <H2 id="s6">「ばい」と「たい」の使い分けは、解説が割れている</H2>
+      <P>
+        検索で多いのは、「ばいとたいは、どう違うのか」という疑問です。
+        2026年12月3日に、福岡の方言を扱う3つの解説を読み比べました。
+        軸がそろっていません。
+      </P>
+      <CompactTable
+        caption="「ばい」「たい」の説明の違い（3つの解説を2026年12月3日に読んで要約。原文の引用ではありません）"
+        heads={["出どころ", "「ばい」の説明", "「たい」の説明"]}
+        short={["", "ばい", "たい"]}
+        rows={[
+          ["Wikipedia「博多弁」", "断定や詠嘆のニュアンス。終助詞「は」が転じたとされる", "状態の存続や作業の完了などのニュアンス。古語「たり」の転という説もある"],
+          ["福岡の銀行系の情報サイト（blog.ncbank.co.jp）", "語尾を強調して言い切る。年配の人に多い印象", "「ばい」より柔らかい響き。かわいらしさを出したいときに向く"],
+          ["個人ブログ（eternalcollegest.com）", "相手がまだ知らないことを、知らせる（外向き）", "自分の考えや事実を、言い切る（内向き）"],
+        ]}
+      />
+      <P>
+        <strong>3つの説明は、「ばい」を「断定・強調・知らせる」、「たい」を「存続・柔らかさ・内向き」と、別々の軸で書いています。</strong>
+        どれか1つが正解、とは言えません。
+        辞典の例文は、1語に1文で、「ばい」が17文、「たい」が5文あるだけです。
+        例文から、この使い分けを確かめることはできません。
+        この記事は、使い分けの規則を決めていません。
+      </P>
+
+      <H2 id="s7">よくある質問</H2>
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-1.5">
         {FAQ.map((f) => (
           <li key={f.q}>{f.q}</li>
@@ -264,7 +295,7 @@ export default function Page() {
         </div>
       ))}
 
-      <H2 id="s7">まとめ：次にやること</H2>
+      <H2 id="s8">まとめ：次にやること</H2>
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-2">
         <li>辞典の博多弁99文のうち、文末が「ばい」は17文、「たい」は5文、「っちゃん」は3文、「と」は9文。</li>
         <li>Wikipedia は、「ばい」「たい」は福岡の若者世代では廃れているとし、特徴に「どげん」「っちゃん」「と？」「やけん」を挙げる。</li>
@@ -290,7 +321,7 @@ export default function Page() {
         </Link>
       </P>
 
-      <P>この記事の数字は、出どころで3つに分かれます。</P>
+      <P>この記事の数字は、出どころで3つに分かれます（使い分けの説明の表は、上の2つのサイトの要約です）。</P>
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-2">
         <li>「ばい」「たい」「どげん」「っちゃん」などの説明：Wikipedia の記述です。引用元の原典は確認していません。なお Wikipedia「博多弁」の記事には、「出典の明記」「独自研究」の注意書きがあり、「若者世代では廃れている」の箇所には「いつ」の確認依頼のタグが付いています（2026年12月3日に確認）。この記事の Wikipedia の記述は、その前提で読んでください。</li>
         <li>辞典の語・文の数（99語・17文・31語・44語など）と、文末の分類：方言ラボの辞典を2026年12月3日に数えた自社集計です。</li>
@@ -321,6 +352,14 @@ export default function Page() {
           {
             label: "Wikipedia「大分弁」概要・区画の節 2026年12月3日取得",
             url: "https://ja.wikipedia.org/wiki/大分弁",
+          },
+          {
+            label: "LIFUQU note（西日本シティ銀行）「県外にウケる博多弁15選」2026年12月3日取得",
+            url: "https://blog.ncbank.co.jp/posts/546/",
+          },
+          {
+            label: "永遠の大学生「博多弁一覧44選」2026年12月3日取得",
+            url: "https://eternalcollegest.com/entry/hakata-ben",
           },
           {
             label: "方言ラボ 変換ツールの実行結果・辞典の語の集計（2026年12月3日・自社実測）",

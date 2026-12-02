@@ -314,6 +314,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        北海道弁の「したっけ」は、
+        <Link href="/blog/jaane-hogen-hona-shitakke-aba" className="text-primary-text underline underline-offset-2">「じゃあね」の言い方を35方言で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

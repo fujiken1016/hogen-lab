@@ -272,6 +272,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        四国4方言が、4つとも「しよる」系になる「何してるの？」は、
+        <Link href="/blog/nani-shiteru-hogen-shiyoru-shitoru" className="text-primary-text underline underline-offset-2">「何してるの？」を35方言で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

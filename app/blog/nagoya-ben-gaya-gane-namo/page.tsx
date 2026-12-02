@@ -359,6 +359,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        名古屋弁の「やっとかめ」は、
+        <Link href="/blog/hisashiburi-hogen-yattokame-shibaraku" className="text-primary-text underline underline-offset-2">「久しぶり」の言い方を35方言で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

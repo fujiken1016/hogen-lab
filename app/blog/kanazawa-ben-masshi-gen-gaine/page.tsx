@@ -291,6 +291,12 @@ export default function Page() {
         で読めます。
       </P>
 
+      <P>
+        金沢弁の「きまっし」は、
+        <Link href="/blog/oide-hogen-kinsai-kinshai-nasai" className="text-primary-text underline underline-offset-2">「おいで」の言い方を35方言で数えた記事</Link>
+        で読めます。
+      </P>
+
       <Sources
         items={[
           {

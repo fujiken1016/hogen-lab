@@ -5,7 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("tottori-ben-da-ja-sanin-sanyo")!;
 
@@ -73,7 +73,7 @@ export default function Page() {
         1語ごとに、例文が1つ付いています。
         その91文を、最後の言葉で分けました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の鳥取弁91文を、文の終わりで分けた数（2026年12月3日・自社集計）"
         heads={["文の終わり", "文数", "例文の一部"]}
         rows={[
@@ -117,9 +117,10 @@ export default function Page() {
         「じゃ」は、「じゃま」「ほいじゃあ」のように語の一部になっている文と、「では」が縮まった「じゃ」（「暑さじゃやれん」「チャラ書きじゃ読めん」など）は数えていません。
         この除外で、「じゃ」の文は、岡山弁が22文から20文、広島弁が18文から17文、山口弁が5文から4文になりました。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="中国5方言の例文で、断定の「だ」と「じゃ」を数えた結果（2026年12月3日・自社集計）"
         heads={["方言", "例文数", "「だ」が入る文（実測）", "「じゃ」が入る文（実測）"]}
+        short={["", "例文", "「だ」文", "「じゃ」文"]}
         rows={[
           ["鳥取弁", "91", "31文（34％）", "0文"],
           ["出雲弁", "92", "24文（26％）", "0文"],
@@ -162,7 +163,7 @@ export default function Page() {
         同じ形が、辞典の鳥取弁の例文に何文あるかを、数えました。
         この表には、「独自研究」の注意書きが付いています。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="Wikipedia が挙げる形と、辞典の例文の数（Wikipedia は2026年12月3日に読んだ）"
         heads={["形", "Wikipedia の説明", "辞典の例文"]}
         rows={[
@@ -198,9 +199,10 @@ export default function Page() {
         辞典の見出し語を、ほかの34方言と照らしました。
         実測で、鳥取弁91語のうち、同じ見出しがほかの方言にもある語は、35語（38.5％）です。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="辞典の鳥取弁と、同じ見出しがある方言の語数（2026年12月3日・自社集計。1語が複数の方言に入ることがある）"
         heads={["方言・地方", "方言の数", "同じ見出しの語数", "語の例"]}
+        short={["", "方言", "同じ見出し", "語の例"]}
         rows={[
           ["中国の他の4方言", "4", "16", "ようけ・えらい・かばち・かやす・いけん・たいぎい"],
           ["四国", "4", "13", "たいぎい・えっと・だんだん・よんべ・じげ"],
@@ -231,7 +233,7 @@ export default function Page() {
       <P>
         方言ラボの変換ツールで、この記事の語と文を入れました（2026年12月3日・ツールと同じ関数で実行）。
       </P>
-      <ArticleTable
+      <CompactTable
         caption="入れた語・文と、変換ツールの出力（2026年12月3日・方言ラボ自社実測）"
         heads={["向き", "入れた語・文", "出力"]}
         rows={[

@@ -369,6 +369,15 @@ export default function Page() {
         </ul>
       </Note>
 
+      <P>
+        診断フレーズ4つ（別れ・久しぶり・おいで・何してるの）の言い方は、
+        <Link href="/blog/jaane-hogen-hona-shitakke-aba" className="text-primary-text underline underline-offset-2">「じゃあね」</Link>、
+        <Link href="/blog/hisashiburi-hogen-yattokame-shibaraku" className="text-primary-text underline underline-offset-2">「久しぶり」</Link>、
+        <Link href="/blog/oide-hogen-kinsai-kinshai-nasai" className="text-primary-text underline underline-offset-2">「おいで」</Link>、
+        <Link href="/blog/nani-shiteru-hogen-shiyoru-shitoru" className="text-primary-text underline underline-offset-2">「何してるの？」</Link>
+        を35方言で数えた記事で読めます。
+      </P>
+
       <Sources
         items={[
           {
