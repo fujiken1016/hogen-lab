@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Header from "@/components/Header";
 import JaPhrase from "@/components/JaPhrase";
+import CtaRescan from "@/components/CtaRescan";
 import "./globals.css";
 
 // next/font/google はTurbopackの内部モジュール解決不具合でビルドが壊れるため、
@@ -51,6 +52,8 @@ export default function RootLayout({
             next/script(afterInteractive) なら従来のインライン版と同じ経路なのでCPUは増えない。
             全数検査は marker "/oc.js" をHTML本文＋Nextチャンクから探す inline モードで見る。 */}
         <Script src="/oc.js" strategy="afterInteractive" />
+        <Script src="/cta.js?v=20261204" strategy="afterInteractive" />
+        <CtaRescan />
         {/* Google AdSense（ca-pub-8289616283786904・mainichi-lab共通）
             next/script(afterInteractive)だとSSRのHTMLに出ないため、
             React 19のhead自動ホイストを使う素の<script>で入れる */}
@@ -61,6 +64,13 @@ export default function RootLayout({
         />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={FONTS_URL} />
+        {/* 外部送客(CTA)部品の共有CSS/JS（WP-3 2026-12-04・仕様 memory/cta_design_spec_2026-12-04.md）。
+            cta-* の部品を使っていない面の見た目は変わらない（セレクタは全部 cta- 接頭辞）。
+            ロールバック＝この3行（link×2・Script）と <CtaRescan /> を外すだけ。
+            🔴 cta.js は /oc.js と同じく next/script(afterInteractive)。素の <script src> は React 19 のホイストで CPU 上限(503)を踏む。
+            link は precedence を付けない（付けるとホイスト処理が走る）。 */}
+        <link rel="stylesheet" href="/cta.css?v=20261204" />
+        <link rel="stylesheet" href="/cta-tokens.css?v=20261204" />
         <Header />
         <JaPhrase />
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6">{children}</main>

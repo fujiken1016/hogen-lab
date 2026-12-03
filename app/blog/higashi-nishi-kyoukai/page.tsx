@@ -210,6 +210,7 @@ export default function Page() {
       </P>
 
       <AmazonBooks
+        slot="AMAZON_HOGEN_HIGASHINISHI"
         lead="県境をまたぐ方言の分布を、全国の地図で眺めたい人に。"
         books={[
           { name: "方言の地図帳", meta: "佐藤亮一／講談社学術文庫", asin: "4065166799" },

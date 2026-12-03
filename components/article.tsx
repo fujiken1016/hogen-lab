@@ -6,6 +6,9 @@ import { dialectLinksForArticle } from "@/lib/article_dialects";
 import { SITE, jpDate, pageDates } from "@/lib/page_dates";
 import { eyeFor } from "@/lib/eye";
 import { isJudgedBlog } from "@/lib/judged_pages";
+import AFF_SLUGS_JSON from "@/lib/aff_slugs.json";
+
+const AFF_SLUGS: string[] = AFF_SLUGS_JSON;
 
 /** 楽天アフィリエイトID（2026-08-12 取得・全記事共通） */
 const RAKUTEN_ID = "5684fd12.0952a564.5684fd13.520271a6";
@@ -195,10 +198,42 @@ export function PrBox({
 export function AmazonBooks({
   lead,
   books,
+  slot,
 }: {
   lead: string;
   books: { name: string; meta: string; asin: string }[];
+  /** 指定すると CTA 共有部品（cta-card／cta-btn・仕様 cta_design_spec_2026-12-04）で描く。未指定は従来表示（J1118 判定中の面を変えないため） */
+  slot?: string;
 }) {
+  const note = "Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。";
+  const href = (asin: string) => `https://www.amazon.co.jp/dp/${asin}?tag=mainichilab01-22`;
+  if (slot) {
+    // 画像・価格は出さない（Amazon規約）。主ボタンは先頭の1冊だけ、2冊目以降は副ボタン（1画面に主ボタン1本）
+    return (
+      <aside data-aff={slot} className="cta-card" aria-label="関連する本（PR）">
+        <p className="cta-card__hd">
+          <span className="cta-pr">PR</span>この記事に関連する本
+        </p>
+        <p className="cta-card__why" style={{ marginTop: 0 }}>{lead}</p>
+        {books.map((b, i) => (
+          <div key={b.asin} className={i === 0 ? "mt-4" : "mt-4 border-t border-line pt-4"}>
+            <p className="cta-card__tt">『{b.name}』</p>
+            <p className="cta-card__by">{b.meta}</p>
+            <a
+              className={i === 0 ? "cta-btn" : "cta-btn cta-btn--sub"}
+              href={href(b.asin)}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              data-aff={`${slot}_${i + 1}`}
+            >
+              <span className="l1">Amazonで詳細を見る</span>
+            </a>
+          </div>
+        ))}
+        <p className="cta-card__nt">{note}価格・在庫はAmazonの商品ページで確認できます。</p>
+      </aside>
+    );
+  }
   return (
     <section className="my-7 rounded-xl border border-line bg-paper/60 px-4 py-4">
       <p className="text-base leading-[1.9] mb-1.5">{lead}</p>
@@ -206,7 +241,7 @@ export function AmazonBooks({
         {books.map((b) => (
           <li key={b.asin}>
             <a
-              href={`https://www.amazon.co.jp/dp/${b.asin}?tag=mainichilab01-22`}
+              href={href(b.asin)}
               target="_blank"
               rel="sponsored noopener"
               className="flex min-h-[48px] items-center gap-2 py-1.5 text-base text-primary-text"
@@ -220,9 +255,7 @@ export function AmazonBooks({
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 text-sm leading-[1.7] text-sub">
-        Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。
-      </p>
+      <p className="mt-1.5 text-sm leading-[1.7] text-sub">{note}</p>
     </section>
   );
 }
@@ -357,7 +390,7 @@ export function ArticleShell({ article, children }: { article: Article; children
       </nav>
 
       <header className="mb-7">
-        <p className="text-sm text-sub mb-3">※本ページはプロモーションが含まれています。画像はイメージ（AI生成のイラスト）です</p>
+        <p className="text-sm text-sub mb-3">※{AFF_SLUGS.includes(article.slug) ? "本ページはプロモーションが含まれています。" : ""}画像はイメージ（AI生成のイラスト）です</p>
         {(() => {
           const e = eyeFor(article.slug);
           return (

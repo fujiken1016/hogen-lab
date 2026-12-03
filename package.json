@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node scripts/gen_page_dates.mjs",
+    "prebuild": "node scripts/gen_page_dates.mjs && node scripts/gen_aff_slugs.mjs",
     "dates": "node scripts/gen_page_dates.mjs"
   },
   "dependencies": {

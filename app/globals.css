@@ -929,3 +929,12 @@ html.ja-phrase .typo-ja div.line-clamp-2.font-bold {
   /* 札の名前も BudouX＋語の境目（短いブロックは 4 字以上の塊に折り目を足す）で折る。J918 は auto-phrase が「コ|ン吉」と割るので normal にしていた */
   word-break: keep-all;
 }
+
+/* ── CTA 共有部品（public/cta.css）をこのサイトの既存トークンに寄せる（WP-3 2026-12-04）──
+   cta.css は共有（全サイト同一 md5）なので、ここでサイト側を合わせる。cta- 接頭辞の部品にしか効かない。
+   ① 補助文字色＝サイトの --sub に揃える（cta.css の既定 #53536b を足すと「文字色の種類」が1つ増える）
+   ② PR チップの角丸＝このサイトで使っている 6px（4px を足すと「角丸の種類」が 5→6 になり design_sweep の上限 5 を超える） */
+:root { --muted: var(--sub); }
+html .cta-pr { border-radius: 6px; }
+/* ③ .typo-ja p + p { margin-top:1em } が cta-card 内の「題名→著者」の間に入る（特異性で cta.css に勝つ）ので、部品側の 2px に戻す */
+html .typo-ja .cta-card .cta-card__by { margin-top: 2px; }

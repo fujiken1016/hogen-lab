@@ -218,6 +218,7 @@ export default function Page() {
       </P>
 
       <AmazonBooks
+        slot="AMAZON_HOGEN_CHIZU"
         lead="方言の分布を地図で見たい人、方言の調べ方の基本を押さえたい人には、次の2冊が手に取りやすい入門です。"
         books={[
           { name: "方言の地図帳", meta: "佐藤亮一／講談社学術文庫", asin: "4065166799" },

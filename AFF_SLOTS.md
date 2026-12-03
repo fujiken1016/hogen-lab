@@ -168,3 +168,17 @@ https://hb.afl.rakuten.co.jp/ichiba/{アフィリID}/_RTLink143603?pc={URLエン
 
 - 2026-10-15｜実数 0grep+PrBox4件／表 4｜差分なし（前週と同一）
 - 2026-10-28｜実数 4／表 4｜差分なし（data-aff 直書き0・<PrBox 呼び出し4＝全4枠）
+
+
+## 2026-12-04 追記（WP-3・CTA 共有部品 cta-* への切り替え）
+
+- `public/cta.css`・`public/cta-tokens.css`（スキン B）・`public/cta.js` を配布（正本＝`~/Desktop/claude/tools/cta/`・md5 は全サイト同一）。`app/layout.tsx` に link×2・`<Script>`・`<CtaRescan/>`。ロールバック＝この4行を外す。
+- **Amazon の本の枠**（`AmazonBooks` に `slot` を渡した面だけ cta-card で描く。未指定＝従来表示）：
+  | slot（コンテナ） | 記事 | ボタンの slot |
+  |---|---|---|
+  | AMAZON_HOGEN_HYOUJUNGO | hyoujungo-dato-omotteta | …_1 |
+  | AMAZON_HOGEN_HIGASHINISHI | higashi-nishi-kyoukai | …_1 |
+  | AMAZON_HOGEN_CHIZU | hogen-chizu-chousa | …_1／…_2（2冊目は副ボタン） |
+- **J1118 判定中（12/15〜16）の面は触らない**：kawaii-hogen-ranking・tohoku-kansai-hakata（対照）・naze-hogen-umareru・media-to-hogen（`AffBookCard`／`PrBox`／slot なしの `AmazonBooks` は従来表示のまま）。判定後（P2）に `AffBookCard`／`PrBox` を cta-card／cta-btn に置換する。
+- J1209：冒頭の「本ページはプロモーションが含まれています。」は `lib/aff_slugs.json`（`scripts/gen_aff_slugs.mjs` が prebuild で生成）に載る記事だけに出す。画像の AI 生成の注記は全記事に残す。
+- 診断・翻訳・クイズ等のツール面には置かない（裁定10を維持）。

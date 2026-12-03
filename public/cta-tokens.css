@@ -1,0 +1,4 @@
+/* cta-tokens B — 暖色基調（方言ラボ）：主ボタン＝本文色（濃色）。仕様 §3-2。実装時に --ink on 白が 7:1 以上か必ず検算 */
+:root{--cta-act:var(--ink,#1c1b29);--cta-act-on:#ffffff;--cta-edge:#000000;--cta-act-text:var(--ink,#1c1b29);--cta-r:8px;--cta-h:52px;
+  --cta-deal-bg:#FFF3E6;--cta-deal-fg:#7C2D12;--cta-deal-line:#7C2D12;
+  --cta-g:#F2B50D;--cta-s:#D5D8DE;--cta-b:#E0A878;--cta-rank-fg:#1c1b29;--cta-star:#B07A00}

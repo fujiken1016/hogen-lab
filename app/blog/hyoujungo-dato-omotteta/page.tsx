@@ -192,6 +192,7 @@ export default function Page() {
       </P>
 
       <AmazonBooks
+        slot="AMAZON_HOGEN_HYOUJUNGO"
         lead="標準語だと思っていた言葉に出会ったあと、ほかの地域の言い回しものぞいてみたい人に。"
         books={[
           { name: "ちょっと使ってみたくなる！ニッポンの方言", meta: "ニッポンの方言を楽しむ会／池田書店", asin: "4262155544" },
