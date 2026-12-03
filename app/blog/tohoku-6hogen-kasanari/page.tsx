@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -36,6 +37,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の東北6方言を、見出し語で15組突き合わせると、いちばん重なるのは仙台弁と福島弁の9語でした。津軽弁と仙台弁は0語で、1語も重なりません。</strong>

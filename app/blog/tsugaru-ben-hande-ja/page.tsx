@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -37,6 +38,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の津軽弁は、例文84文のうち23文が「〜じゃ」で終わり、11文に理由を言う「はんで」が出ていました。</strong>

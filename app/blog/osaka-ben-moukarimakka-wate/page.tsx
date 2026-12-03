@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -36,6 +37,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の大阪弁96語には、「もうかりまっか」「まいど」「わて」が載っています。ただ、Wikipedia「大阪弁」は、「もうかりまっか」を使う大阪の商人はほとんどいなかったと書いています。</strong>

@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -78,6 +79,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>河北新報の特集によると、仙台弁の「だから」は、「だから何？」と問い詰める言葉ではなく、「そうだよね」という同意の言葉として使われます。</strong>

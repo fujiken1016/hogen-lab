@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -36,6 +37,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の四国4方言を、見出し語で6組突き合わせると、阿波弁と讃岐弁は12語、讃岐弁と伊予弁は8語重なります。土佐弁と、ほかの3方言との重なりは、合わせて5語でした。</strong>

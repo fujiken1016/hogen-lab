@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -64,6 +65,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>北海道弁の語のうち、辞典の中で東北の方言と重なるものは19語で、北陸の方言と重なる5語より多くなりました。ただし、半数を超える54語は、辞典の他のどの方言にも載っていません。</strong>

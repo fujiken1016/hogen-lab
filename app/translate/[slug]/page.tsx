@@ -41,6 +41,18 @@ const CROSS_SITE_SLUGS = new Set(["tosa", "shizuoka", "niigata"]);
 //    （`memory/customer_voice.md` の「2026-09-07 声を取りに行く導線」）。
 const VOICE_SLUGS = new Set(["tosa", "shizuoka", "niigata"]);
 
+// 個別面 → 地方まとめ面（/translate/tohoku・/translate/kyushu）へ戻るリンク（J668 の積み・2026-12-04 解禁）。
+// 🔴 判定中・対照の面（hakata・oita・iwate・kumamoto・kagoshima＝J667/J687・外部流入再判定の12/08〜09）には出さない。
+//    判定後（12/09 以降）に残り5面へ足す。ここにある6面は判定の対象外。
+const REGION_HUB: Record<string, { href: string; label: string }> = {
+  tsugaru: { href: "/translate/tohoku", label: "東北弁の変換まとめ" },
+  akita: { href: "/translate/tohoku", label: "東北弁の変換まとめ" },
+  sendai: { href: "/translate/tohoku", label: "東北弁の変換まとめ" },
+  yamagata: { href: "/translate/tohoku", label: "東北弁の変換まとめ" },
+  fukushima: { href: "/translate/tohoku", label: "東北弁の変換まとめ" },
+  nagasaki: { href: "/translate/kyushu", label: "九州弁の変換まとめ" },
+};
+
 // 方言ごとに1URL。「○○弁 変換」「○○弁 翻訳」は方言ごとに検索され、
 // 変換の中身も方言ごとに全く違う（＝分割の2条件を満たす）。/translate は全方言の索引として残す。
 //
@@ -350,6 +362,14 @@ export default async function TranslateDialectPage({ params }: Props) {
                 {d} 変換
               </Link>
             ))}
+            {REGION_HUB[slug] && (
+              <Link
+                href={REGION_HUB[slug].href}
+                className="btn-secondary text-sm min-h-[48px] inline-flex items-center"
+              >
+                {REGION_HUB[slug].label} →
+              </Link>
+            )}
           </div>
         </section>
       )}

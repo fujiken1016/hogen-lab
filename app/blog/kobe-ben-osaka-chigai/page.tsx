@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -86,6 +87,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>神戸弁と大阪弁を分ける代表的な違いは、動作の「最中」と「済んだ結果」を言い分けるかどうかです。神戸は進行を「〜よう」、完了を「〜とう」と分け、大阪は進行も完了も「〜てる」か「〜とる」で言います。</strong>

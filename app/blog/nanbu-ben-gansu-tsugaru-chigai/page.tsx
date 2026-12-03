@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -36,6 +37,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の南部弁95語のうち、東北のほかの5方言のどれかと同じ見出しを持つ語は28語でした。いちばん多く重なる相手は、東北では仙台弁の8語です。</strong>

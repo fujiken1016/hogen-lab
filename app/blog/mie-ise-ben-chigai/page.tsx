@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -64,6 +65,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>三重弁は三重県の方言の総称で、伊勢弁はその一部（北・中伊勢）です。進行や完了を言う形も地域で違い、伊勢は「〜とる」、伊賀は「〜てる」、志摩・南伊勢は進行に「〜よる」を使います。</strong>

@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -64,6 +65,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>方言ラボの長崎弁辞典の例文103文を数えると、いちばん多かったのは対格の「ば」（18文）で、次が「ばい」「たい」の出る文（17文・うち文末15文）、「〜とる」（14文）、理由の「けん」（13文）でした。</strong>

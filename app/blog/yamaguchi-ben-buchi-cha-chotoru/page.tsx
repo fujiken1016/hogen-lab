@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -36,6 +37,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>辞典の例文では、文末が「〜ちゃ」の文が山口弁96文のうち10文、広島弁87文のうち0文でした。「〜ちょる」も山口弁8文に対し、広島弁は0文です。</strong>

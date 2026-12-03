@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -77,6 +78,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>Wikipedia「岡山弁」の語彙の節のおよそ115項目のうち、およそ35項目に「美作では使われない（使用しない）」という注記があります。方言ラボの岡山弁辞典87語のうち、この注記つきの語は9語でした。</strong>

@@ -1,3 +1,4 @@
+import FaqLd from "@/components/FaqLd";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
@@ -75,6 +76,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <FaqLd faq={FAQ} />
       <P>
         <strong>先に結論です。</strong>
         <strong>方言ラボの辞典の例文85文でいちばん多いのは、下町言葉の「〜がや」「〜がね」の17文でした。上町言葉の上品な「〜なも」は3文です。</strong>
