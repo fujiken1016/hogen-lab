@@ -285,6 +285,12 @@ export default function Page() {
         そのため、「この形の境目は、ここ」と線を引く形では書いていません。
       </Note>
 
+      <P>
+        「怖い」と近い場面の「びっくりした」の言い方は、
+        <Link href="/blog/odoroku-hogen-tamagaru-obukeru-wai" className="text-primary-text underline underline-offset-2">「びっくりした」の方言を辞典28語で数えた記事</Link>
+        で数えています。
+      </P>
+
       <Sources
         items={[
           {

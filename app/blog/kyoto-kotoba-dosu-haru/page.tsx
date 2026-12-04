@@ -306,6 +306,12 @@ export default function Page() {
         <Link href="/blog/gomen-hogen-kannin-kani-kinodoku" className="text-primary-text underline underline-offset-2">「ごめん」の方言</Link>で辞典の語を数えて並べています。
       </P>
 
+      <P>
+        京都の「おいしい」と「もみない」は、
+        <Link href="/blog/oishii-hogen-umai-ume-maasan" className="text-primary-text underline underline-offset-2">「おいしい」の方言を35方言で数えた記事</Link>
+        で、ほかの方言と並べて数えています。
+      </P>
+
       <Sources
         items={[
           {

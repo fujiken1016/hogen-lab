@@ -276,6 +276,12 @@ export default function Page() {
         そのため、「山形ではこう呼ぶ」と地域を決める書き方は、していません。
       </Note>
 
+      <P>
+        山形の「めじょけね」（かわいそう）は、
+        <Link href="/blog/kawaisou-hogen-mejoke-mogose-gurashika" className="text-primary-text underline underline-offset-2">「かわいそう」の方言を辞典12語で数えた記事</Link>
+        で、ほかの方言と並べて数えています。
+      </P>
+
       <Sources
         items={[
           {

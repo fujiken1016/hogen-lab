@@ -220,6 +220,12 @@ export default function Page() {
         そのため、「この地域は〇〇と言う」とは書かず、辞典の見出し語の分かれ方として書いています。
       </Note>
 
+      <P>
+        「きのどきい」「うたてー」は、「かわいそう」「気の毒」の意味でも使われます。辞典の12語を、
+        <Link href="/blog/kawaisou-hogen-mejoke-mogose-gurashika" className="text-primary-text underline underline-offset-2">「かわいそう」の方言を辞典12語で数えた記事</Link>
+        にまとめました。
+      </P>
+
       <Sources
         items={[
           {

@@ -326,6 +326,12 @@ export default function Page() {
         そのため、「大分弁は四国の方言に近い」とは言い切らず、見出し語の重なりとして書いています。
       </Note>
 
+      <P>
+        「めんどしい」が出雲・伊予にもあることは、
+        <Link href="/blog/hazukashii-hogen-shoshi-mendoshii-megose" className="text-primary-text underline underline-offset-2">「恥ずかしい」の方言を辞典19語で数えた記事</Link>
+        で数えています。
+      </P>
+
       <Sources
         items={[
           {

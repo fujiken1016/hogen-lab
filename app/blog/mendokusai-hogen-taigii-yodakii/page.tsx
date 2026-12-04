@@ -280,6 +280,12 @@ export default function Page() {
         そのため、「たいぎいの地域はここまで」と線を引く形では書いていません。
       </Note>
 
+      <P>
+        面倒ではなく「恥ずかしい」の意味の「めんどしい」は、
+        <Link href="/blog/hazukashii-hogen-shoshi-mendoshii-megose" className="text-primary-text underline underline-offset-2">「恥ずかしい」の方言を辞典19語で数えた記事</Link>
+        にあります。
+      </P>
+
       <Sources
         items={[
           {

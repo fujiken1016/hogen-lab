@@ -323,6 +323,12 @@ export default function Page() {
         の記事で数えています。
       </P>
 
+      <P>
+        同じ診断フレーズ「とてもおいしい」で、「おいしい」の部分の形を数えた記事もあります。
+        <Link href="/blog/oishii-hogen-umai-ume-maasan" className="text-primary-text underline underline-offset-2">「おいしい」の方言を35方言で数えた記事</Link>
+        では、35方言の答えを「うまい」「うめ」「んめ」などの形で分けています。
+      </P>
+
       <Sources
         items={[
           {

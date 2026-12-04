@@ -350,6 +350,12 @@ export default function Page() {
         <Link href="/blog/urusai-hogen-shaashii-sekarashika-sashine" className="text-primary-text underline underline-offset-2">「うるさい」の方言</Link>で辞典の語を数えて並べています。
       </P>
 
+      <P>
+        博多の「たまがる」（びっくりする）は、
+        <Link href="/blog/odoroku-hogen-tamagaru-obukeru-wai" className="text-primary-text underline underline-offset-2">「びっくりした」の方言を辞典28語で数えた記事</Link>
+        で、ほかの方言と並べて数えています。
+      </P>
+
       <Sources
         items={[
           {
