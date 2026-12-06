@@ -323,6 +323,8 @@ export function ShindanCta({
 }
 
 /** 記事の外枠（ヘッダー・本文・関連記事） */
+const FROZEN_SLUGS = ["kawaii-hogen-ranking", "tohoku-kansai-hakata", "naze-hogen-umareru", "media-to-hogen"];
+
 export function ArticleShell({ article, children }: { article: Article; children: ReactNode }) {
   const related = otherArticles(article.slug, 3);
   // この記事が実際に扱っている方言のツール面（lib/article_dialects.ts＝tool_reads の逆引き）。
@@ -351,7 +353,10 @@ export function ArticleShell({ article, children }: { article: Article; children
       // 公開プロフィール（本名なし）。AI検索のエンティティ照合用（J437・2026-11-11）
       sameAs: ["https://note.com/fujiken818", "https://qiita.com/fujiken818", "https://github.com/fujiken1016"],
     },
-    publisher: { "@type": "Organization", name: "方言ラボ", url: SITE + "/" },
+    // J1303: publisher は親ブランド「毎日ラボ」に統一（表記ゆれ監査の正本案）。A/B 凍結の4記事は旧表記のまま（判定 12/08・解けたら FROZEN_SLUGS ごと消す）。
+    publisher: FROZEN_SLUGS.includes(article.slug)
+      ? { "@type": "Organization", name: "方言ラボ", url: SITE + "/" }
+      : { "@type": "Organization", name: "毎日ラボ", url: "https://mainichi-lab.com/" },
     mainEntityOfPage: { "@type": "WebPage", "@id": SITE + route },
     isAccessibleForFree: true,
   };

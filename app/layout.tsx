@@ -3,6 +3,7 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import JaPhrase from "@/components/JaPhrase";
 import CtaRescan from "@/components/CtaRescan";
+import FooterOperator from "@/components/FooterOperator";
 import "./globals.css";
 
 // next/font/google はTurbopackの内部モジュール解決不具合でビルドが壊れるため、
@@ -92,9 +93,7 @@ export default function RootLayout({
             </nav>
             <p className="text-sm text-sub">
               © 2026 方言ラボ ・ 運営：
-              <a href="https://mainichi-lab.com/" className="inline-flex min-h-[48px] items-center hover:text-primary underline underline-offset-2">
-                フジケン（毎日ラボ）
-              </a>
+              <FooterOperator />
             </p>
           </div>
         </footer>
