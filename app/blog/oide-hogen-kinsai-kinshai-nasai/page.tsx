@@ -220,6 +220,12 @@ export default function Page() {
         そのため、「この地域は〇〇と言う」とは書かず、診断フレーズと辞典の分かれ方として書いています。
       </Note>
 
+      <P>
+        旅先や帰省先で最初に聞く「いらっしゃい」「帰る」「ごちそう」の方言は、
+        <Link href="/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou" className="text-primary-text underline underline-offset-2">辞典の語を地方ごとに数えた記事</Link>
+        にまとめています。
+      </P>
+
       <Sources
         items={[
           {

@@ -918,6 +918,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-05",
     readMin: 8,
   },
+  {
+    slug: "tabisaki-kisei-hogen-irasshai-inu-gochisou",
+    title: "旅先・帰省で聞く方言｜「いらっしゃい」「帰る」「ごちそう」を辞典で数えた",
+    description:
+      "迎える「いらっしゃい」は14方言に17語、「帰る」を言う「いぬ」系は近畿・中国・四国と伊勢弁の13方言に15語、「ごちそう」は離れた8方言に10語。辞典3,368語を数え、山口県の観光サイトと琉球新報の記述で、看板の「おいでませ」「めんそーれ」の使われ方も確かめました。",
+    lead: "旅先や帰省先で耳にする、迎える言葉・帰る言葉・ごちそうの言葉を、辞典の語釈と例文から地方ごとに数えました。",
+    emoji: "🧳",
+    category: "解説",
+    date: "2026-12-06",
+    readMin: 7,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

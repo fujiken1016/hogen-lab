@@ -49,11 +49,11 @@
  },
  "/blog/gomen-hogen-kannin-kani-kinodoku": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/hakata-ben-bai-tai-to-tchan": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/hazukashii-hogen-shoshi-mendoshii-megose": {
   "published": "2026-12-05",
@@ -157,7 +157,7 @@
  },
  "/blog/kowai-hogen-kyoutee-ezui": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/kumamoto-ben-bai-tai-ken": {
   "published": "2026-12-01",
@@ -169,7 +169,7 @@
  },
  "/blog/kyoto-kotoba-dosu-haru": {
   "published": "2026-11-23",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/kyushu-hogen-gradation": {
   "published": "2026-08-13",
@@ -181,7 +181,7 @@
  },
  "/blog/mendokusai-hogen-taigii-yodakii": {
   "published": "2026-11-30",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/mie-ise-ben-chigai": {
   "published": "2026-11-23",
@@ -229,7 +229,7 @@
  },
  "/blog/oita-ben-bai-tai-nai-shikoku": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/okayama-bizen-bitchu-mimasaka": {
   "published": "2026-11-23",
@@ -283,6 +283,10 @@
   "published": "2026-11-29",
   "modified": "2026-12-04"
  },
+ "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou": {
+  "published": "2026-12-06",
+  "modified": "2026-12-06"
+ },
  "/blog/takusan-hogen-yoke-ippe-etto": {
   "published": "2026-11-30",
   "modified": "2026-12-04"
@@ -301,7 +305,7 @@
  },
  "/blog/tottemo-hogen-henkan": {
   "published": "2026-11-11",
-  "modified": "2026-12-03"
+  "modified": "2026-12-05"
  },
  "/blog/tottori-ben-da-ja-sanin-sanyo": {
   "published": "2026-12-03",
@@ -329,7 +333,7 @@
  },
  "/blog/yamagata-ben-basama-zuntsa-yaroko": {
   "published": "2026-12-01",
-  "modified": "2026-12-04"
+  "modified": "2026-12-05"
  },
  "/blog/yamagata-udaru-kamasu": {
   "published": "2026-11-04",
