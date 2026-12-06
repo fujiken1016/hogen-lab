@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: `${article.title} | 方言ラボ`,
   description: article.description,
   alternates: { canonical: "https://hogen.mainichi-lab.com/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou" },
-  ...ogMeta({ title: `${article.title} | 方言ラボ`, description: article.description, path: "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou", type: "article" }),
+  ...ogMeta({ title: `${article.title} | 方言ラボ`, description: article.description, path: "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou", type: "article", image: { path: "/og/blog-tabisaki-kisei-hogen-irasshai-inu-gochisou.jpg", alt: "旅先・帰省で聞く方言" } }),
 };
 
 const LINK = "text-primary-text underline underline-offset-2";
