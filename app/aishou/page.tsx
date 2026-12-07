@@ -2,6 +2,7 @@
 
 // 相性チェッカー — 診断し直さずに、相性コード2つで多角相性を鑑定するページ
 import Link from "next/link";
+import { ToolHero } from "@/components/ToolHero";
 import { useEffect, useRef, useState } from "react";
 import CompatCard, { CompatPerson } from "@/components/CompatCard";
 import { CLUSTERS, decodeCode, loadMyResult } from "@/lib/compat";
@@ -134,6 +135,7 @@ export default function AishouPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-5 typo-ja">
+      <ToolHero k="aishou" alt="ふたつの吹き出しが重なる切り絵風イラスト" />
       <div className="text-center space-y-2">
         <p className="text-primary-text font-bold tracking-widest text-sm">AISHOU CHECKER</p>
         <h1 className="text-3xl font-bold font-display">相性チェッカー</h1>

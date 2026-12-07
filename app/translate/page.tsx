@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolHero } from "@/components/ToolHero";
 import { OG_IMAGES } from "@/lib/og";
 import Link from "next/link";
 import TranslateTool from "@/components/TranslateTool";
@@ -53,6 +54,7 @@ export default function TranslatePage() {
 
   return (
     <div className="space-y-6 max-w-2xl mx-auto typo-ja">
+      <ToolHero k="translate" alt="紙飛行機が行き交う切り絵風イラスト" />
       <div className="text-center space-y-2">
         <h1 className="section-title">🗣️ 方言変換</h1>
         <p className="text-sub text-sm">

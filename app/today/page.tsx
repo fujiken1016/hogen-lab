@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ToolHero } from "@/components/ToolHero";
 import ShareBar from "@/components/ShareBar";
 import { TodayWord, allWords, epochDay, speak, todayWord } from "@/lib/data";
 import { charLen, maskWord, shareBlock } from "@/lib/share_text";
@@ -215,6 +216,7 @@ function TodayPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      <ToolHero k="today" alt="朝日と重なる山並みの切り絵風イラスト" />
       <h1 className="section-title text-center">📅 今日の方言</h1>
 
       {today ? <TodayHero today={today} /> : <p className="text-center text-sub py-16">読み込み中…</p>}

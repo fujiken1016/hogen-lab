@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ToolHero } from "@/components/ToolHero";
 import { useState } from "react";
 import ShareBar from "@/components/ShareBar";
 import TypeAvatar from "@/components/TypeAvatar";
@@ -129,7 +130,8 @@ function KurabePage() {
   if (!phraseKey) {
     return (
       <div className="max-w-2xl mx-auto space-y-6 typo-ja">
-        <div className="text-center space-y-2">
+        <ToolHero k="kurabe" alt="いろいろな色の吹き出しが並ぶ切り絵風イラスト" />
+      <div className="text-center space-y-2">
           <h1 className="section-title">🗾 全国方言くらべ</h1>
           <p className="text-sub text-sm leading-relaxed">
             同じひとことが、全国35の方言でどう変わるか。まず、くらべたいひとことを選んでください。
