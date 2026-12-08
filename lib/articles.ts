@@ -929,6 +929,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-06",
     readMin: 7,
   },
+  {
+    slug: "hayaku-sugu-hogen-chatto-shanshan-zanji",
+    title: "「急いで」「すぐに」の方言｜ちゃっと・しゃんしゃん・ざんじを辞典11語で数えた",
+    description:
+      "辞典で語釈が「急いで」「さっさと」「すぐに」「急ぐ」の語は11語・17項目・12方言。「ちゃっと」は名古屋・和歌山・信州、「しゃんしゃん」は讃岐・鳥取・新潟と、離れた3方言に同じ形が載っていました。山形弁だけで3語並ぶ点も数えました。",
+    lead: "「ちゃっと支度しやあ」「しゃんしゃん歩きまい」「ざんじ行くき」。急ぐ言葉を辞典から拾って、型と地方で分けました。",
+    emoji: "⏩",
+    category: "解説",
+    date: "2026-12-09",
+    readMin: 5,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {
