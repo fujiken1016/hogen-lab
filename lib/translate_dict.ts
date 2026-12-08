@@ -12,6 +12,7 @@
 // - 「これが正しい○○弁です」とは言わない。辞典に収録された言い方の提示にとどめる
 
 import {
+  DIALECTS,
   SHINDAN_PHRASES,
   SHINDAN_QUESTIONS,
   STANDARD,
@@ -56,6 +57,8 @@ type IndexEntry = {
   origin: "辞典" | "定型句";
   dict: string;
   alts: string[];
+  /** 見出しが「変換元の方言自身の語」のとき true（標準語の見出し語から作った見出しは付けない）。J760 */
+  own?: boolean;
 };
 
 /** 見出し語として扱わない汎用語（何にでも当たってしまい、置換が雑になる） */
@@ -161,6 +164,7 @@ function buildIndex(from: string, to: string): Map<string, IndexEntry> {
         origin: "辞典",
         dict: from,
         alts: g.slice(1, 3),
+        own: true,
       });
     }
     return map;
@@ -204,7 +208,7 @@ function buildIndex(from: string, to: string): Map<string, IndexEntry> {
       for (const g of glossesOf(w.meaning)) {
         const hit = byGloss.get(g);
         if (hit) {
-          addKey(map, w.word, { ...hit, meaning: `${g}（${from}「${w.word}」と同じ意味）` });
+          addKey(map, w.word, { ...hit, meaning: `${g}（${from}「${w.word}」と同じ意味）`, own: true });
           break;
         }
       }
@@ -241,6 +245,35 @@ function wholeIndexFor(to: string): Map<string, IndexEntry> {
 
 const HIRA_RE = /[ぁ-ゖー]/;
 const KANA_RE = /[ぁ-ゖァ-ヺー]/;
+/** 語の途中に当てない短い見出し（ひらがなのみ・この字数以下）。J760 */
+const SHORT_KEY_MAX = 2;
+const SHORT_HIRA_RE = /^[ぁ-ゖ]+$/;
+
+/** 辞典の「意味」欄に出てくる標準語の見出し語（3字以上）。「かわいい」「おいしい」のような、途中で割ってはいけない語 */
+let STD_WORDS: Set<string> | null = null;
+function stdWords(): Set<string> {
+  if (STD_WORDS) return STD_WORDS;
+  const set = new Set<string>();
+  for (const dl of DIALECTS) {
+    for (const w of wordsOf(dl)) {
+      for (const g of glossesOf(w.meaning)) if (g.length >= 3) set.add(g);
+    }
+  }
+  STD_WORDS = set;
+  return set;
+}
+
+/** text の [i, i+len) が、標準語の見出し語の「途中（先頭でも末尾でもない位置から始まる／終わる）」に含まれているか */
+function insideStandardWord(text: string, i: number, len: number): boolean {
+  const std = stdWords();
+  for (let L = 3; L <= 8; L++) {
+    for (let j = Math.max(0, i + len - L); j <= i && j + L <= text.length; j++) {
+      if (j === i && j + L === i + len) continue;
+      if (std.has(text.slice(j, j + L)) && (j < i || j + L > i + len)) return true;
+    }
+  }
+  return false;
+}
 
 /**
  * 文の途中でも当ててよい定型句（その方言の言い方が「語ひとつ」に収まっているものだけ）。
@@ -345,6 +378,10 @@ export function convert(text: string, from: string, to: string): ConvertResult {
     for (let len = max; len >= MIN_KEY; len--) {
       const sub = text.slice(i, i + len);
       const entry = idx.get(sub);
+      // 方言→標準語/他方言のとき、ひらがな1〜2字だけの見出し（阿波弁「わい」＝わたし 等）が、
+      // 辞典に載っている標準語の語の“途中”に当たって語を壊す（「か|わい|い」→「かわたしい」・J760）のを防ぐ。
+      // 「取ってけろ」のような語尾の変換は、標準語の語の途中ではないので従来どおり当てる。
+      if (entry?.own && len <= SHORT_KEY_MAX && SHORT_HIRA_RE.test(sub) && insideStandardWord(text, i, len)) continue;
       if (entry) {
         matched = { key: sub, entry };
         break;
