@@ -951,6 +951,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-09",
     readMin: 5,
   },
+  {
+    slug: "iiyo-kamawan-hogen-kamamin-daijinai-sasukene",
+    title: "「いいよ」「大丈夫」の方言｜かまん・だいじない・さすけねを辞典25語で数えた",
+    description:
+      "辞典で語釈が「いいよ」「かまわない」「気にしないで」「大丈夫」の語は25語・33項目・21方言。「〜ない」で終わる大丈夫型が9語・12方言で最多でした。「さすけね」は山形・福島、「べっちょない」は神戸・阿波に載っています。",
+    lead: "「先に食べてかまんよ」「そのくらいの傷ならさすけね」。許す言葉・気にしない言葉を辞典から拾って、型と地方で分けました。",
+    emoji: "🙆",
+    category: "解説",
+    date: "2026-12-09",
+    readMin: 5,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {
