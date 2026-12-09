@@ -940,6 +940,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-09",
     readMin: 5,
   },
+  {
+    slug: "sugoi-totemo-hogen-gaina-gaini-dera-namara",
+    title: "「とても」「すごく」の方言｜がいな・でら・なまらを辞典30語で数えた",
+    description:
+      "辞典で語釈が「とても」「すごく」「すごい」の語は30語・38項目・26方言。「がいな」は伊勢・出雲・鳥取、「がいに」は讃岐・伊予と、「がい」で始まる語が5方言に載っていました。熊本弁と新潟弁は3語ずつ並びます。",
+    lead: "「でら暑い」「なまらうまい」「ぶち疲れた」。強調の言葉を辞典から拾って、型と地方で分けました。",
+    emoji: "💪",
+    category: "解説",
+    date: "2026-12-09",
+    readMin: 5,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {
