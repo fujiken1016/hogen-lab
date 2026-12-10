@@ -962,6 +962,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-09",
     readMin: 5,
   },
+  {
+    slug: "suteru-hogen-hokasu-nageru-uccharu",
+    title: "「捨てる」の方言｜ほかす・なげる・うっちゃるを辞典14語で数えた",
+    description:
+      "辞典で語釈が「捨てる」の語は14語・26項目・21方言。「ほかす・ほかる・ほる」の「ほ」型が5語・12項目・10方言で最多、「なげる」は北海道・東北の4方言に載っています。",
+    lead: "「そのゴミ、ほかしといて」「このゴミ、なげといて」。捨てる言葉を辞典から拾って、型と地方で分けました。",
+    emoji: "🗑️",
+    category: "解説",
+    date: "2026-12-10",
+    readMin: 4,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {
