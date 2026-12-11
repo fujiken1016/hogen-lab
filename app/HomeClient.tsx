@@ -49,6 +49,7 @@ const STEPS = [
 ];
 
 export default function HomeClient() {
+  const [zukanOpen, setZukanOpen] = useState(false);
   const [badges, setBadges] = useState<string[]>([]);
   const [today, setToday] = useState<TodayWord | null>(null);
   const [secretsOpened, setSecretsOpened] = useState<string[]>([]);
@@ -251,6 +252,12 @@ export default function HomeClient() {
             自分のキャラを調べる →
           </Link>
         </div>
+        {/* J1396：図鑑は 37 枠で 375px だと約2,600px＝ホーム全体の4分の1。16Personalities の型（先頭だけ見せて展開）に寄せ、
+            スマホは最初 3 行まで。リンクは DOM に残す（クロール・到達性は変えない）。PC は全部表示 */}
+        <div
+          id="zukan-grid"
+          className={`relative ${zukanOpen ? "" : "max-sm:max-h-[600px] max-sm:overflow-hidden"}`}
+        >
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
           {TYPES.filter((t) => t.slug !== "std").map((t, i) => (
             <div key={t.slug} style={{ transform: `rotate(${[-1.6, 1.2, -0.8, 1.8, -1.2][i % 5]}deg)` }}>
@@ -302,6 +309,19 @@ export default function HomeClient() {
             );
           })}
         </div>
+          {!zukanOpen && (
+            <div aria-hidden className="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent" />
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setZukanOpen((v) => !v)}
+          aria-expanded={zukanOpen}
+          aria-controls="zukan-grid"
+          className="sm:hidden btn-secondary w-full min-h-[56px] font-bold"
+        >
+          {zukanOpen ? "図鑑をたたむ ▲" : `残り${TYPES.filter((t) => t.slug !== "std").length - 9}体＋シークレットも見る ▼`}
+        </button>
       </section>
 
       {/* 機能 ＋ 今日の方言 */}

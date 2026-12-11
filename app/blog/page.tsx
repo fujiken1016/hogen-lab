@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   return (
     <div className="max-w-2xl mx-auto">
-      <header className="text-center mb-8">
+      <header className="text-center mb-6 sm:mb-8">
         <img
           src="/eye/column-1280.webp"
           srcSet="/eye/column-640.webp 640w, /eye/column-1280.webp 1280w"
@@ -30,7 +30,7 @@ export default function BlogIndex() {
           alt="山のふもとの町並みのイラスト"
           fetchPriority="high"
           decoding="async"
-          className="block w-full h-auto aspect-video object-cover rounded-2xl mb-5"
+          className="block w-full h-auto aspect-video max-sm:aspect-[21/8] object-cover rounded-2xl mb-3 sm:mb-5"
         />
         <h1 className="font-display text-3xl font-bold tracking-wide">読みもの</h1>
         <p className="text-sm text-sub leading-relaxed mt-3">
@@ -46,7 +46,7 @@ export default function BlogIndex() {
           <Link
             key={a.slug}
             href={`/blog/${a.slug}`}
-            className="card overflow-hidden flex flex-row max-sm:h-[136px] sm:h-[184px] hover:-translate-y-0.5 transition-transform"
+            className="card overflow-hidden flex flex-row max-sm:h-[120px] sm:h-[184px] hover:-translate-y-0.5 transition-transform"
           >
             <img
               src={eyeFor(a.slug).small}
@@ -55,15 +55,16 @@ export default function BlogIndex() {
               alt=""
               loading="lazy"
               decoding="async"
-              className="block w-[88px] sm:w-44 h-full sm:h-auto self-stretch object-cover shrink-0"
+              className="block w-[96px] sm:w-44 h-full sm:h-auto self-stretch object-cover shrink-0"
             />
-            <span className="min-w-0 flex-1 px-3 py-2.5 sm:p-5 sm:overflow-hidden">
-              <span className="flex items-center gap-2 mb-1.5">
-                <span className="chip bg-indigo/10 text-indigo">{a.category}</span>
-                <span className="text-sm text-sub">約{a.readMin}分</span>
+            <span className="min-w-0 flex-1 px-3 py-2.5 sm:p-5 sm:overflow-hidden flex flex-col max-sm:justify-between">
+              {/* Yahoo!ニュース・東洋経済の型（J1396）：題名を先に、メタ情報は下の1行 */}
+              <span className="block font-bold text-[15px] sm:text-base leading-[1.45] sm:leading-snug line-clamp-3 sm:line-clamp-2 sm:order-2">{a.title}</span>
+              <span className="flex items-center gap-2 text-sm text-sub max-sm:mt-1 sm:mb-1.5 sm:order-1">
+                <span className="chip bg-indigo/10 text-indigo max-sm:!py-0 max-sm:!px-2.5 max-sm:leading-6">{a.category}</span>
+                <span>約{a.readMin}分</span>
               </span>
-              <span className="block font-bold text-[15px] sm:text-base leading-snug line-clamp-4 sm:line-clamp-2">{a.title}</span>
-              <span className="block text-sm text-sub leading-[1.85] mt-1.5 max-sm:hidden sm:line-clamp-2">{a.lead}</span>
+              <span className="block text-sm text-sub leading-[1.85] mt-1.5 max-sm:hidden sm:line-clamp-2 sm:order-3">{a.lead}</span>
             </span>
           </Link>
         ))}

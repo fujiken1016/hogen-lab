@@ -10,7 +10,7 @@ export function ToolHero({ k, alt }: { k: "aishou" | "kurabe" | "today" | "trans
       height={576}
       alt={alt}
       decoding="async"
-      className="block w-full h-auto rounded-2xl mb-4 aspect-[16/9] object-cover"
+      className="block w-full h-auto rounded-2xl mb-3 sm:mb-4 aspect-[16/9] max-sm:aspect-[21/8] object-cover"
     />
   );
 }

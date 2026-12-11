@@ -55,18 +55,20 @@ export default function TranslatePage() {
   return (
     <div className="space-y-6 max-w-2xl mx-auto typo-ja">
       <ToolHero k="translate" alt="紙飛行機が行き交う切り絵風イラスト" />
-      <div className="text-center space-y-2">
+      {/* K86/J1396：ツールを先頭の画面に出す（DeepL・Google翻訳の型）。説明の長文はツールの下へ */}
+      <div className="text-center space-y-1.5">
         <h1 className="section-title">🗣️ 方言変換</h1>
         <p className="text-sub text-sm">
-          全{TRANSLATE_DIALECTS.length}方言に対応。<b>「⇄ 逆向き」で方言を標準語に変換</b>することもできます
-        </p>
-        <p className="text-sm text-sub leading-relaxed">
-          方言ラボの辞典（{dialectCount}方言・{totalWords.toLocaleString()}語）に収録されている語を置き換えるしくみです。
-          語尾や活用は変えず、置き換えられなかった部分はそのまま残します。
+          全{TRANSLATE_DIALECTS.length}方言に対応。<b>「⇄ 逆向き」で方言を標準語に変換</b>もできます
         </p>
       </div>
 
       <TranslateTool />
+
+      <p className="text-sm text-sub leading-relaxed text-center">
+        方言ラボの辞典（{dialectCount}方言・{totalWords.toLocaleString()}語）に収録されている語を置き換えるしくみです。
+        語尾や活用は変えず、置き換えられなかった部分はそのまま残します。
+      </p>
 
       <section className="space-y-3">
         <h2 className="font-bold text-2xl text-center">方言を選んで変換する（「○○弁 変換」の個別ページ）</h2>

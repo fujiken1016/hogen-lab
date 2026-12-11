@@ -420,7 +420,46 @@ export function ArticleShell({ article, children }: { article: Article; children
         <span className={isJudgedBlog(article.slug) ? "text-ink/70" : "text-ink/85"}>{article.category}</span>
       </nav>
 
-      <header className="mb-7">
+      {!isJudgedBlog(article.slug) ? (
+        /* J1396：Yahoo!ニュース・東洋経済の型（題名→メタ→画像→リード）。題名は 18px 級を参考に、
+           うちは明朝の見出しなので 26px/1.45（旧 34px/1.5 は 375px で4行・題名の途中で折れていた）。判定中の記事は旧表示 */
+        <header className="mb-7">
+          <h1 className="font-display text-[1.625rem] sm:text-3xl font-bold leading-[1.45] sm:leading-[1.5] sm:tracking-wide">
+            {article.title}
+          </h1>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sub mt-3">
+            <span className="chip bg-indigo/10 text-indigo max-sm:!py-0 max-sm:leading-7">{article.category}</span>
+            <span>
+              公開 <time dateTime={published} className="whitespace-nowrap">{jpDate(published)}</time>
+            </span>
+            {modified !== published && (
+              <span>
+                更新 <time dateTime={modified} className="whitespace-nowrap">{jpDate(modified)}</time>
+              </span>
+            )}
+            <span>読了 約{article.readMin}分</span>
+          </div>
+          {(() => {
+            const e = eyeFor(article.slug);
+            return (
+              <img
+                src={e.src}
+                srcSet={e.srcSet}
+                sizes="(min-width: 672px) 672px, 100vw"
+                width={1280}
+                height={720}
+                alt={e.alt}
+                fetchPriority="high"
+                decoding="async"
+                className="block w-full h-auto aspect-video object-cover rounded-2xl mt-4 mb-2"
+              />
+            );
+          })()}
+        <p className="text-sm text-sub mb-4">※{AFF_SLUGS.includes(article.slug) ? "本ページはプロモーションが含まれています。" : ""}画像はイメージ（AI生成のイラスト）です</p>
+          <p className="text-base text-sub leading-[1.9]">{article.lead}</p>
+        </header>
+      ) : (
+        <header className="mb-7">
         <p className="text-sm text-sub mb-3">※{AFF_SLUGS.includes(article.slug) ? "本ページはプロモーションが含まれています。" : ""}画像はイメージ（AI生成のイラスト）です</p>
         {(() => {
           const e = eyeFor(article.slug);
@@ -455,6 +494,7 @@ export function ArticleShell({ article, children }: { article: Article; children
           <span>読了 約{article.readMin}分</span>
         </div>
       </header>
+      )}
 
       <div>{children}</div>
 

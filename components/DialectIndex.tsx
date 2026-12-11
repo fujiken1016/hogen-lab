@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CollapseBox from "@/components/CollapseBox";
 import { QUIZ_DIALECTS, quizSlug } from "@/lib/quiz_meta";
 import { translateByRegion, translateSlug } from "@/lib/translate_meta";
 
@@ -40,6 +41,8 @@ export default function DialectIndex({
         地域ごとに「変換（標準語↔方言）」と「検定（8問）」のページがあります。気になる方言から直接どうぞ。
       </p>
 
+      <CollapseBox id="dialect-index-list" maxHeight={620} openLabel="全国35方言をすべて見る ▼">
+      <div className="space-y-3">
       {groups.map((g) => (
         <div key={g.region} className="space-y-2">
           <h3 className="text-xl font-bold text-sub tracking-wide">{g.region}</h3>
@@ -78,6 +81,8 @@ export default function DialectIndex({
           </div>
         </div>
       ))}
+      </div>
+      </CollapseBox>
 
       <p className="flex flex-wrap justify-center gap-2 pt-1">
         <Link href="/translate" className="btn-ghost text-sm min-h-[48px] inline-flex items-center">
