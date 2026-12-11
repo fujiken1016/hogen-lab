@@ -135,7 +135,7 @@ export default function DictPage() {
       </div>
 
       {shown.length === 0 ? (
-        <p className="text-center text-sub py-8">まだ投稿がありません。最初のことばを投稿しよう！</p>
+        <p className="text-center text-sub py-8 text-balance">まだ投稿がありません。最初のことばを投稿しよう！</p>
       ) : (
         <div className="grid gap-2">
           {shown.map((e) => (

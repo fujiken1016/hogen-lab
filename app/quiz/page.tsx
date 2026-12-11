@@ -39,20 +39,23 @@ export default function QuizIndexPage() {
         return (
           <section key={r.name} className="space-y-2">
             <h2 className="font-bold text-2xl text-sub border-b border-line pb-1">{r.name}</h2>
-            <div className="grid sm:grid-cols-2 gap-3">
+            {/* J1454: スマホは Duolingo のコース選択と同じ2列タイル（35行の縦積み 6,800px → 約半分）。
+                語例（なまら・したっけ など）は広い画面だけに出す。 */}
+            <div className="grid grid-cols-2 gap-3">
               {list.map((d) => {
                 const t = typeByDialect(d);
                 return (
                   <Link
                     key={d}
                     href={`/quiz/${quizSlug(d)}`}
-                    className="card p-4 text-left hover:-translate-y-0.5 hover:shadow-lg transition-all flex items-center gap-3 min-h-[72px] min-w-0"
+                    className="card flex min-h-[112px] min-w-0 flex-col items-center justify-start gap-1 p-3 text-center transition-all hover:-translate-y-0.5 hover:shadow-lg sm:min-h-[72px] sm:flex-row sm:justify-start sm:gap-3 sm:p-4 sm:text-left"
                   >
-                    {t && <TypeAvatar type={t} size={52} />}
+                    {t && <TypeAvatar type={t} size={48} />}
                     <div className="min-w-0">
                       <div className="font-bold">{d} 検定</div>
-                      <div className="text-sm text-sub mt-0.5 leading-relaxed">
-                        {AREA_OF[d]}・全8問（{quizSampleWords(d, 2).join("・")} など）
+                      <div className="mt-0.5 text-sm leading-snug text-sub">
+                        {AREA_OF[d]}
+                        <span className="hidden sm:inline">・全8問（{quizSampleWords(d, 2).join("・")} など）</span>
                       </div>
                     </div>
                   </Link>

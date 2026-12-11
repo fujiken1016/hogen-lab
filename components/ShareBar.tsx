@@ -50,7 +50,10 @@ export default function ShareBar({
       {block && (
         // 何がコピーされるかを先に見せる。答えは入っていないことが目で分かるようにする
         <div className="w-full max-w-sm bg-paper border border-line rounded-xl px-3 py-2.5 text-left">
-          <p className="text-sm text-sub font-bold mb-1">📋 コピーされる文（答えは入りません）</p>
+          <p className="text-sm text-sub font-bold mb-1">
+            <span className="whitespace-nowrap">📋 コピーされる文</span>
+            <span className="font-normal whitespace-nowrap">　（答えは入りません）</span>
+          </p>
           <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{block}</p>
           <p className="text-sm text-sub break-all mt-0.5">{url}</p>
         </div>

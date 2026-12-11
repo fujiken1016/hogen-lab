@@ -938,3 +938,8 @@ html.ja-phrase .typo-ja div.line-clamp-2.font-bold {
 html .cta-pr { border-radius: 6px; }
 /* ③ .typo-ja p + p { margin-top:1em } が cta-card 内の「題名→著者」の間に入る（特異性で cta.css に勝つ）ので、部品側の 2px に戻す */
 html .typo-ja .cta-card .cta-card__by { margin-top: 2px; }
+
+/* ---------- J1454（2026-12-12）出題中は紹介部を畳む ----------
+   QuizRunner が html[data-quiz-phase="play|done"] を立てる。問題と選択肢が最初の画面に収まる
+   （Lichess は問題が y=62、Duolingo もレッスン中は見出しなし）。離脱時は JS が外す。 */
+html[data-quiz-phase] .quiz-hero { display: none; }

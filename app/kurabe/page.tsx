@@ -250,7 +250,7 @@ function KurabePage() {
 
       {REGIONS.map((r) => (
         <section key={r.name} className="space-y-2">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
+          <h2 className="section-head !gap-2 text-2xl font-bold">
             <span className="hanko-sq !w-6 !h-6 !text-sm">地</span>
             {r.name}
           </h2>

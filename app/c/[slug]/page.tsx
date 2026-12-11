@@ -141,11 +141,11 @@ export default function CharPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-5">
-      {/* 前後ナビ */}
+      {/* 前後ナビ。J1454: スマホは「図鑑にもどる」だけを上に置き、前後のキャラは末尾に2列で（3つ並べて各2行に折れていた） */}
       <div className="flex items-center justify-between text-sm font-bold">
-        <Link href={`/c/${prev.slug}`} className="btn-ghost">← {MASCOT_NAMES[prev.slug]}</Link>
-        <Link href="/#zukan" className="inline-flex min-h-[48px] items-center text-primary-text hover:underline">図鑑にもどる</Link>
-        <Link href={`/c/${next.slug}`} className="btn-ghost">{MASCOT_NAMES[next.slug]} →</Link>
+        <Link href="/#zukan" className="inline-flex min-h-[48px] items-center text-primary-text hover:underline">← 図鑑にもどる</Link>
+        <Link href={`/c/${prev.slug}`} className="btn-ghost max-sm:hidden">← {MASCOT_NAMES[prev.slug]}</Link>
+        <Link href={`/c/${next.slug}`} className="btn-ghost max-sm:hidden">{MASCOT_NAMES[next.slug]} →</Link>
       </div>
 
       {/* ヒーロー（ご当地背景つき） */}
@@ -179,10 +179,10 @@ export default function CharPage() {
               <Link
                 href={`/translate/${tSlug}`}
                 onClick={toTool("translate", "hero", tSlug)}
-                className="btn-primary min-h-[48px] w-full inline-flex items-center justify-center text-sm"
+                className="btn-primary min-h-[48px] w-full inline-flex items-center justify-center text-center text-sm"
               >
                 🔤 {type.dialect}
-                {alias} 変換ツールを開く
+                {alias}を変換する
               </Link>
             </div>
           )}
@@ -251,7 +251,7 @@ export default function CharPage() {
                 {bestTypes.map((t) => (
                   <Link key={t!.slug} href={`/c/${t!.slug}`} className="text-center hover:-translate-y-0.5 transition-transform">
                     <TypeAvatar type={t!} size={56} />
-                    <div className="text-sm font-bold text-primary-text truncate w-16">{MASCOT_NAMES[t!.slug]}</div>
+                    <div className="text-sm font-bold text-primary-text w-[6.5rem] text-balance leading-snug">{MASCOT_NAMES[t!.slug]}</div>
                   </Link>
                 ))}
               </div>
@@ -262,7 +262,7 @@ export default function CharPage() {
                 {trickyTypes.map((t) => (
                   <Link key={t!.slug} href={`/c/${t!.slug}`} className="text-center hover:-translate-y-0.5 transition-transform">
                     <TypeAvatar type={t!} size={56} />
-                    <div className="text-sm font-bold text-indigo truncate w-16">{MASCOT_NAMES[t!.slug]}</div>
+                    <div className="text-sm font-bold text-indigo w-[6.5rem] text-balance leading-snug">{MASCOT_NAMES[t!.slug]}</div>
                   </Link>
                 ))}
               </div>
@@ -313,7 +313,7 @@ export default function CharPage() {
           <Link
             href={`/quiz/${type.slug}`}
             onClick={toTool("quiz", "cruise", type.slug)}
-            className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-sm"
+            className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-center text-sm text-balance"
           >
             🏅 {type.dialect}検定に挑戦（全8問・約1分）
           </Link>
@@ -362,6 +362,15 @@ export default function CharPage() {
           {myDecoded ? "友達に診断を送る" : "2分で診断する（無料）"}
         </Link>
       </div>
+
+      <nav aria-label="となりのキャラ" className="grid grid-cols-2 gap-3 sm:hidden">
+        <Link href={`/c/${prev.slug}`} className="card flex min-h-[64px] items-center justify-start p-3 text-sm font-bold text-balance">
+          ← {MASCOT_NAMES[prev.slug]}
+        </Link>
+        <Link href={`/c/${next.slug}`} className="card flex min-h-[64px] items-center justify-end p-3 text-right text-sm font-bold text-balance">
+          {MASCOT_NAMES[next.slug]} →
+        </Link>
+      </nav>
     </div>
   );
 }

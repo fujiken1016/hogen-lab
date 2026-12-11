@@ -497,7 +497,7 @@ function ShindanPage() {
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">
-          <button onClick={start} className="btn-primary cta-glow text-lg px-10 py-4">
+          <button onClick={start} className="btn-primary cta-glow whitespace-nowrap text-lg px-6 py-4 sm:px-10">
             <span>診断をはじめる<span className="whitespace-nowrap">（約2分）</span></span>
           </button>
           <p className="text-sm text-sub">全10問・245通り以上・登録不要・無料</p>
@@ -578,35 +578,43 @@ function ShindanPage() {
     const HEART_COLORS = ["#F2B8B5", "#EE9DB6", "#E75B7B", "#D9564F", "#C73E3A"];
     return (
       <div className="max-w-2xl mx-auto space-y-4">
-        {/* 応援キャラの帯 */}
-        <div className="flex justify-center gap-1 opacity-75">
+        {/* J1454: 応援キャラの帯はスマホでは出さない（問題を最初の画面に収める）。進捗と「やり直す」は1行に統合 */}
+        <div className="hidden justify-center gap-1 opacity-75 sm:flex">
           {[2, 7, 13, 19, 25, 31].map((idx, i) => (
             <div key={idx} className="avatar-float" style={{ animationDelay: `${i * 0.3}s` }}>
               <TypeAvatar type={TYPES[idx]} size={34} />
             </div>
           ))}
         </div>
-        <div className="space-y-2">
-          <div className="flex justify-between items-baseline text-sm text-sub">
-            <span>{q.kind === "phrase" ? "ふだんの言葉に一番近いものを選んでください" : "深く考えず、直感で選んでください"}</span>
-            <span className="shrink-0 pl-2">
-              残りの質問 <b className="font-display text-xl text-primary-text">{TOTAL_Q - index}</b>
-            </span>
-          </div>
-          <div className="h-2 bg-line rounded-full overflow-hidden">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={start}
+            aria-label="最初からやり直す"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub transition-colors hover:text-primary-text"
+          >
+            ↻
+          </button>
+          <div
+            className="h-3 flex-1 overflow-hidden rounded-full bg-line"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={TOTAL_Q}
+            aria-valuenow={index}
+          >
             <div
               className="h-full bg-primary bar-shimmer rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="text-right">
-            <button onClick={start} className="inline-flex min-h-[48px] items-center text-sm text-sub hover:text-primary-text transition-colors">
-              ↻ 最初からやり直す
-            </button>
-          </div>
+          <span className="shrink-0 min-w-[4rem] text-right text-sm font-bold text-sub tabular-nums">
+            {index + 1} / {TOTAL_Q}
+          </span>
         </div>
         <div className="card p-6 space-y-4">
-          <h2 className="text-2xl font-bold">{q.label}</h2>
+          <p className="text-sm font-bold text-sub">
+            {q.kind === "phrase" ? "ふだんの言い方に近いものを選んでください" : "深く考えず、直感で選んでください"}
+          </p>
+          <h2 className="text-2xl font-bold !mt-1">{q.label}</h2>
           <div className="grid gap-2">
             {q.kind === "phrase"
               ? q.choices.map((c, i) => (
@@ -879,6 +887,11 @@ function ShindanPage() {
           </p>
         </div>
         <div className="p-6 space-y-5 -mt-4 bg-white rounded-t-2xl relative">
+          {/* J1454: シェアが約6,000px 下にしか無かったので、結果の直下にも置く（16Personalities・診断メーカーは結果の直下に共有）。下の詳しい版もそのまま残す */}
+          <div className="flex flex-col items-center gap-2 border-b border-line pb-5">
+            <p className="text-sm font-bold text-sub">結果を友達に送って、相性を見る</p>
+            <ShareBar text={shareText} url={inviteUrl} />
+          </div>
           {/* 詳細レポート（ラブ診断級のボリューム） */}
           <div className="space-y-1.5">
             <h3 className="font-bold text-xl flex items-center gap-1.5">

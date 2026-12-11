@@ -9,7 +9,7 @@
 //   辞典が他の方言にも同じ語を収録していれば、その場で併記する。
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Confetti from "@/components/Confetti";
 import ShareBar from "@/components/ShareBar";
 import { shuffle, unlockBadge } from "@/lib/data";
@@ -31,6 +31,21 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
 
   const correct = logs.filter((l) => l.picked === l.q.answer).length;
   const q = questions[index];
+
+  // J1454: 出題中・結果表示中はページ上部の紹介（キャラ・見出し・説明）を畳み、
+  // 問題と選択肢が最初の画面に収まるようにする（Lichess・Duolingo と同じく「やることが先頭」）。
+  // 畳み方は globals.css の html[data-quiz-phase] 規則。離脱時は必ず外す。
+  useEffect(() => {
+    const el = document.documentElement;
+    if (phase === "intro") delete el.dataset.quizPhase;
+    else {
+      el.dataset.quizPhase = phase;
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    return () => {
+      delete el.dataset.quizPhase;
+    };
+  }, [phase]);
 
   function start() {
     track("quiz_start", { dialect, dialect_slug: slug });
@@ -132,6 +147,15 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
               🏅 「{dialect} 検定合格」バッジを獲得しました
             </p>
           )}
+          {/* J1454: 結果の直後に「もう一度」を置く（Duolingo の結果画面は次の行動が1つ目）。シェアはその下 */}
+          <div className="flex flex-wrap justify-center gap-2">
+            <button onClick={start} className="btn-primary min-h-[52px] px-8">
+              もう一度
+            </button>
+            <Link href="/quiz" className="btn-secondary min-h-[52px] inline-flex items-center">
+              ほかの方言の検定
+            </Link>
+          </div>
           <ShareBar text={shareText} url={url} block={shareBlockText} />
         </div>
 
@@ -188,26 +212,31 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
   const isLast = index + 1 >= questions.length;
 
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm text-sub">
-          <span>{dialect}検定</span>
-          <span>
-            Q{index + 1} / {questions.length}・一致 {correct}
-          </span>
-        </div>
-        <div className="h-2 bg-line rounded-full overflow-hidden">
+    <div className="space-y-3">
+      {/* Duolingo 型：左に「やめる」・中央に進捗バー・右に「いま何問目か」。1行で済ませて問題を上に上げる */}
+      <div className="flex items-center gap-2" role="group" aria-label={`${dialect}検定 ${index + 1}問目（全${questions.length}問）`}>
+        <Link
+          href="/quiz"
+          aria-label="検定をやめて一覧にもどる"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub hover:text-primary-text"
+        >
+          ✕
+        </Link>
+        <div className="h-3 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index}>
           <div
             className="h-full bg-primary bar-shimmer rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
+        <span className="shrink-0 min-w-[3.5rem] text-right text-sm font-bold text-sub tabular-nums">
+          {index + 1} / {questions.length}
+        </span>
       </div>
 
       <div className="card p-5 sm:p-6 space-y-4">
         <h2 className="text-2xl font-bold break-words">{q.q}</h2>
         {q.verified && (
-          <p className="text-sm text-sub">📚 出典照合済みの語です（DICT_AUDIT の照合リスト）</p>
+          <p className="text-sm text-sub">📚 辞典の出典を照合ずみの語です</p>
         )}
         <div className="grid gap-2">
           {q.order.map((originalIdx) => {
@@ -225,6 +254,9 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
                 className={`border rounded-xl px-4 py-3.5 min-h-[60px] text-base text-left bg-white transition-colors break-words ${cls}`}
               >
                 {q.choices[originalIdx]}
+                {picked !== null && originalIdx === q.answer && (
+                  <span className="block text-sm font-bold text-green-800 mt-0.5">✓ 辞典の語釈</span>
+                )}
                 {picked !== null && originalIdx === picked && originalIdx !== q.answer && (
                   <span className="block text-sm text-indigo mt-0.5">あなたの回答</span>
                 )}
@@ -253,7 +285,8 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
                 </p>
               )}
             </div>
-            <button onClick={next} className="btn-primary w-full min-h-[48px]">
+            {/* J1454: 回答後は「次へ」を画面の下端に寄せて、スクロールしなくても押せるようにする（Duolingo の「続ける」型・固定は1本だけ） */}
+            <button onClick={next} className="btn-primary sticky bottom-3 z-10 w-full min-h-[52px]">
               {isLast ? "結果を見る" : "次の問題へ"}
             </button>
           </div>

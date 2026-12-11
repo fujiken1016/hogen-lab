@@ -165,7 +165,7 @@ function DokoPage() {
           <div className="flex justify-center gap-1 flex-wrap">
             {["北海道弁", "京都弁", "土佐弁", "博多弁", "沖縄方言"].map((d) => {
               const t = typeByDialect(d);
-              return t ? <TypeAvatar key={d} type={t} size={56} /> : null;
+              return t ? <TypeAvatar key={d} type={t} size={52} /> : null;
             })}
           </div>
           <div className="flex items-center justify-center gap-3 text-sm font-bold text-indigo">
@@ -176,12 +176,21 @@ function DokoPage() {
           <button onClick={start} className="btn-primary text-lg px-10 py-4 w-full sm:w-auto">
             クイズをはじめる
           </button>
+          {/* J1454: 7行の注意書きを1行＋「くわしく」の開閉に（全文は残す。開くのは本人の操作だけ） */}
           <p className="text-sm text-sub leading-relaxed text-left">
-            出題語は<strong>出典を1語ずつ照合したリスト</strong>だけを使い、
-            ダミーの選択肢は<strong>正解の地方と隣り合わない地方</strong>から選んでいます。
-            それでも方言には地域差・世代差があり、同じ言葉を別の土地で使うことはあります。
-            ここでの「答え」は<strong>方言ラボ辞典の収録地域</strong>であって、あなたの言葉が間違いという意味ではありません。
+            答えは<strong>方言ラボ辞典の収録地域</strong>です。あなたの言葉が間違いという意味ではありません。
           </p>
+          <details className="text-left text-sm text-sub leading-relaxed">
+            <summary className="inline-flex min-h-[48px] cursor-pointer items-center font-bold text-primary-text underline underline-offset-2">
+              出題のしかたをくわしく見る
+            </summary>
+            <p className="pb-2">
+              出題語は<strong>出典を1語ずつ照合したリスト</strong>だけを使い、
+              ダミーの選択肢は<strong>正解の地方と隣り合わない地方</strong>から選んでいます。
+              それでも方言には地域差・世代差があり、同じ言葉を別の土地で使うことはあります。
+              ここでの「答え」は<strong>方言ラボ辞典の収録地域</strong>であって、あなたの言葉が間違いという意味ではありません。
+            </p>
+          </details>
         </div>
         <div className="flex flex-wrap justify-center gap-2 text-sm">
           <Link href="/quiz" className="btn-ghost">🏅 方言クイズ検定へ</Link>
@@ -285,20 +294,26 @@ function DokoPage() {
   const isLast = index + 1 >= questions.length;
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5">
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm text-sub">
-          <span>この方言どこの言葉？</span>
-          <span>
-            Q{index + 1} / {questions.length}・一致 {correct}
-          </span>
-        </div>
-        <div className="h-2 bg-line rounded-full overflow-hidden">
+    <div className="max-w-2xl mx-auto space-y-3">
+      {/* J1454: /quiz/<方言> と同じ進捗の作り（✕・バー・n / 8）。部品を揃える */}
+      <div className="flex items-center gap-2" role="group" aria-label={`この方言どこの言葉？ ${index + 1}問目（全${questions.length}問）`}>
+        <button
+          type="button"
+          onClick={() => setPhase("intro")}
+          aria-label="クイズをやめて最初の画面にもどる"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub hover:text-primary-text"
+        >
+          ✕
+        </button>
+        <div className="h-3 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index}>
           <div
             className="h-full bg-primary bar-shimmer rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
+        <span className="shrink-0 min-w-[3.5rem] text-right text-sm font-bold text-sub tabular-nums">
+          {index + 1} / {questions.length}
+        </span>
       </div>
 
       <div className="card p-5 sm:p-6 space-y-4">
@@ -320,7 +335,7 @@ function DokoPage() {
                 key={c}
                 onClick={() => choose(c)}
                 disabled={answered}
-                className={`border rounded-xl px-4 py-3.5 min-h-[52px] text-left bg-white transition-colors ${cls}`}
+                className={`border rounded-xl px-4 py-3.5 min-h-[60px] text-left bg-white transition-colors ${cls}`}
               >
                 <span className="font-bold">{c}</span>
                 <span className="text-sm text-sub ml-2">{REGION_OF[c]}</span>
@@ -352,7 +367,7 @@ function DokoPage() {
               )}
             </div>
             {/* 自動では進めない。読み終えてから自分で次へ */}
-            <button onClick={next} className="btn-primary w-full min-h-[52px]">
+            <button onClick={next} className="btn-primary sticky bottom-3 z-10 w-full min-h-[52px]">
               {isLast ? "結果を見る" : "次の問題へ"}
             </button>
           </div>

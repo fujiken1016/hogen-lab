@@ -251,7 +251,7 @@ export default async function QuizDialectPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quizLd) }} />
       )}
 
-      <div className="text-center space-y-2">
+      <div className="text-center space-y-2 quiz-hero">
         <Link href="/quiz" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
           ← 方言クイズ検定の一覧
         </Link>
@@ -273,7 +273,7 @@ export default async function QuizDialectPage({ params }: Props) {
 
       {/* 目次。検定を遊んだあとに「どこに何が書いてあるか」を1画面で示す。
           タップ標的は48px以上（design_guidelines §5-2）。 */}
-      <nav aria-label="目次" className="card p-5">
+      <nav aria-label="目次" className="card p-5 quiz-hero">
         <h2 className="font-bold text-2xl">🧭 このページの目次</h2>
         <ol className="pt-1 list-decimal pl-5 marker:text-sub marker:text-sm">
           {toc.map((s) => (
@@ -575,14 +575,14 @@ export default async function QuizDialectPage({ params }: Props) {
           {/* 2つの語釈を左右に並べて見比べる中身なので表にする（§3-2「比べるものは表」）。
               375px では3列が入りきらないので、表だけを横スクロールさせる（本文は動かさない）。 */}
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[440px] text-sm border-collapse">
+            <table className="w-full min-w-[520px] text-sm border-collapse">
               <caption className="text-left text-sm text-sub leading-relaxed pb-2">
                 {dialect}と他の方言で語釈が食い違う{homos.length}語
               </caption>
               <thead>
                 <tr className="border-b border-line text-left align-bottom">
                   <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">語</th>
-                  <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">{dialect}での意味</th>
+                  <th scope="col" className="min-w-[9.5rem] py-2 pr-3 font-bold whitespace-nowrap">{dialect}での意味</th>
                   <th scope="col" className="py-2 font-bold whitespace-nowrap">他の方言での意味</th>
                 </tr>
               </thead>
@@ -592,7 +592,7 @@ export default async function QuizDialectPage({ params }: Props) {
                     <th scope="row" className="py-2 pr-3 text-left font-bold text-primary-text break-words">
                       {h.word}
                     </th>
-                    <td className="py-2 pr-3 leading-relaxed break-words">{h.meaning}</td>
+                    <td className="min-w-[9.5rem] py-2 pr-3 leading-relaxed break-words text-balance">{h.meaning}</td>
                     <td className="py-2 text-sub leading-relaxed break-words">
                       {h.others.map((o) => `${o.dialect}では「${o.meaning}」`).join("／")}
                     </td>
