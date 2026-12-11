@@ -276,6 +276,10 @@ export default function Page() {
         <li>辞典の語・文の数（102語・35文・16語・27.5％など）と、文末の分類：方言ラボの辞典を2026年12月1日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        熊本の「もっこす」「にくじ」は<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」「意地悪」の方言の記事</Link>で、「わるごろ」「のぼす」は<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言の記事</Link>で数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

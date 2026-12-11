@@ -271,6 +271,10 @@ export default function Page() {
         <li>辞典の例文の数（28文・9文・8文・7文など）と、他の方言との重なり（19語・5語など）：方言ラボの辞典を2026年11月29日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        金沢の「やくちゃもない」「ちゃがちゃが」「むさんこ」は、<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言の記事</Link>で、いちがいもんは<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」の方言の記事</Link>で数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

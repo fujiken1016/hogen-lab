@@ -252,6 +252,10 @@ export default function Page() {
         <li>語の重なり（12語・8語・5語・21語など）：方言ラボの辞典を2026年11月29日に数えた自社集計です。見出しの文字が完全に同じ語だけを数えています。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        四国4方言の「ふざける」の言い方（ほたえる・ばぶれる・ぞえる・あばさかる）は<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言の記事</Link>で、頑固者の言い方（いごっそう・へんこつ・がい）は<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」「意地悪」の方言の記事</Link>で数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

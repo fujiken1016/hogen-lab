@@ -285,6 +285,10 @@ export default function Page() {
         <li>辞典の例文の数（14文・6文・42文など）：方言ラボの辞典を2026年11月23日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        京都の「いちびる」「ほたえる」「てんご」は、<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言の記事</Link>で、「いけず」は<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」「意地悪」の方言の記事</Link>で、ほかの方言と並べて数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

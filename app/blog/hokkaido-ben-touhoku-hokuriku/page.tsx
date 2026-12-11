@@ -294,6 +294,10 @@ export default function Page() {
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-2">
         <li>北陸の富山弁の文末は、<Link href="/blog/toyama-ben-cha-nene-bayaku" className="text-primary-text underline underline-offset-2">富山弁の「ちゃ」を数えた記事</Link>で読めます。</li>
       </ul>
+      <P>
+        北海道の「わや」は<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言の記事</Link>で、「なして」は<Link href="/blog/doushite-naze-hogen-nashite-naigote-nandeyanen" className="text-primary-text underline underline-offset-2">「どうして」「なぜ」の方言の記事</Link>で、「おだつ」は<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

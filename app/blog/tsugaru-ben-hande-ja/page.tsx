@@ -303,6 +303,10 @@ export default function Page() {
       <P>
         東北6方言の語が、辞典の見出しでどこまで重なるかは、<Link href="/blog/tohoku-6hogen-kasanari" className="text-primary-text underline underline-offset-2">東北6方言の語の重なりを15組数えた記事</Link>にまとめています。南部弁との違いは、<Link href="/blog/nanbu-ben-gansu-tsugaru-chigai" className="text-primary-text underline underline-offset-2">南部弁の「がんす」「べ」と文末「じゃ」を数えた記事</Link>で読めます。
       </P>
+      <P>
+        津軽の「じょっぱり」は、<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」「意地悪」の方言の記事</Link>で、熊本のもっこす・土佐のいごっそうと並べています。「かちゃましい」は<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言の記事</Link>にあります。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

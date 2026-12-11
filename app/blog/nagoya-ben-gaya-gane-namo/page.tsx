@@ -339,6 +339,10 @@ export default function Page() {
         <li>辞典の例文の数（17文・9文・8文など）と、他の方言との重なり：方言ラボの辞典を2026年11月25日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        名古屋の「わや」（めちゃくちゃ、台無し）は、<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言の記事</Link>で、北海道・神戸・山口の「わや」と並べて数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

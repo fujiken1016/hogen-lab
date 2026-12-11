@@ -267,6 +267,10 @@ export default function Page() {
         <li>例文の形の数（16文・15文・6文・12文・8文など）：方言ラボの辞典を2026年11月29日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        土佐の「いごっそう」は、<Link href="/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu" className="text-primary-text underline underline-offset-2">「頑固者」「意地悪」の方言の記事</Link>で、津軽のじょっぱり・熊本のもっこすと並べています。「ほたえる」「ばぶれる」は<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」の方言の記事</Link>にあります。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

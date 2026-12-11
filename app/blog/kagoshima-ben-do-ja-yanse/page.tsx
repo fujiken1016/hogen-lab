@@ -295,6 +295,10 @@ export default function Page() {
         <li>辞典の語・文の数（107語・32文・8語・7.5％など）と、文末の分類：方言ラボの辞典を2026年12月1日に数えた自社集計です。</li>
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
+      <P>
+        鹿児島の「ないごて」は、<Link href="/blog/doushite-naze-hogen-nashite-naigote-nandeyanen" className="text-primary-text underline underline-offset-2">「どうして」「なぜ」の方言の記事</Link>で、出典の台帳の記録と並べて数えています。「ちんがら」は<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言の記事</Link>にあります。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

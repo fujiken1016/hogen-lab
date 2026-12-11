@@ -329,6 +329,10 @@ export default function Page() {
           → 岡山弁検定
         </Link>
       </P>
+      <P>
+        岡山の「ちばける」（ふざける）は、<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言を辞典54語で数えた記事</Link>で、ほかの方言と並べています。「ばんこしゅえー」や「むさんこ」は、<Link href="/blog/mechakucha-hogen-waya-gocha-bayaku" className="text-primary-text underline underline-offset-2">「めちゃくちゃ」の方言を辞典34語で数えた記事</Link>にあります。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

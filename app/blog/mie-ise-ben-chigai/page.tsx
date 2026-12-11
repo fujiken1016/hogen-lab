@@ -300,6 +300,10 @@ export default function Page() {
         <Link href="/blog/wakayama-ben-ise-chikai" className={LINK}>和歌山弁と伊勢弁の重なりを数えた記事</Link>
         で読めます。
       </P>
+      <P>
+        伊勢の「おだつ」「ごんた」「おちょける」は、<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">

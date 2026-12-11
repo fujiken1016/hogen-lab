@@ -375,6 +375,10 @@ export default function Page() {
       <P>
         大阪弁の古い言い回しが今も使われているかは、<Link href="/blog/osaka-ben-moukarimakka-wate" className="text-primary-text underline underline-offset-2">「もうかりまっか」「わて」を辞典の大阪弁96語とWikipediaの説明で照らした記事</Link>で読めます。
       </P>
+      <P>
+        神戸の「ごんた」「ちょける」、大阪の「いちびる」は、<Link href="/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru" className="text-primary-text underline underline-offset-2">「ふざける」「いたずらっ子」の方言の記事</Link>にあります。「なんでやねん」は、<Link href="/blog/doushite-naze-hogen-nashite-naigote-nandeyanen" className="text-primary-text underline underline-offset-2">「どうして」「なぜ」の方言の記事</Link>で数えています。
+      </P>
+
 
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
