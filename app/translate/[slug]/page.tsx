@@ -391,6 +391,24 @@ export default async function TranslateDialectPage({ params }: Props) {
         </section>
       )}
 
+      <section className="space-y-2">
+        <h2 className="font-bold text-2xl text-center">方言の読みもの</h2>
+        <ul className="mx-auto max-w-md divide-y divide-line text-sm">
+          {[
+            ["/blog/sugoi-totemo-hogen-gaina-gaini-dera-namara", "「とても・すごく」は地方でどう変わる？"],
+            ["/blog/hayaku-sugu-hogen-chatto-shanshan-zanji", "「急いで」「すぐに」の方言いろいろ"],
+            ["/blog/iiyo-kamawan-hogen-kamamin-daijinai-sasukene", "「いいよ」「大丈夫」の方言いろいろ"],
+            ["/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou", "旅行・帰省で出会う方言（迎える・帰る・ごちそう）"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-[48px] items-center font-bold text-primary-text hover:underline">
+                {label} →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {CROSS_SITE_SLUGS.has(slug) && <CrossSite content={`translate_${slug}`} />}
 
       <div className="flex flex-wrap justify-center gap-2 text-sm">
