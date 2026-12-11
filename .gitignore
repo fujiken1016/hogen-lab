@@ -9,3 +9,9 @@ node_modules/
 tsconfig.tsbuildinfo
 scripts/ndl/verified_set.json
 scripts/ndl/*.zip
+# NDL 取得の中間出力（2026-12-11 J1384 で除外。取得スクリプト本体 *.py/*.mjs は追跡のまま）
+scripts/ndl/[qstu]_*.json
+scripts/ndl/[kr]_*.txt
+scripts/ndl/allq*.jsonl
+# 作業用バックアップ（退避先＝副業/hogen-app_退避_2026-12-11/）
+*.bak-*

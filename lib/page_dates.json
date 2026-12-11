@@ -9,7 +9,7 @@
  },
  "/aishou": {
   "published": "2026-08-02",
-  "modified": "2026-11-30"
+  "modified": "2026-12-07"
  },
  "/blog": {
   "published": "2026-08-12",
@@ -54,6 +54,10 @@
  "/blog/hakata-ben-bai-tai-to-tchan": {
   "published": "2026-12-03",
   "modified": "2026-12-05"
+ },
+ "/blog/hayaku-sugu-hogen-chatto-shanshan-zanji": {
+  "published": "2026-12-09",
+  "modified": "2026-12-09"
  },
  "/blog/hazukashii-hogen-shoshi-mendoshii-megose": {
   "published": "2026-12-05",
@@ -119,6 +123,10 @@
   "published": "2026-11-25",
   "modified": "2026-12-04"
  },
+ "/blog/iiyo-kamawan-hogen-kamamin-daijinai-sasukene": {
+  "published": "2026-12-09",
+  "modified": "2026-12-09"
+ },
  "/blog/iyo-ben-zonamoshi": {
   "published": "2026-11-23",
   "modified": "2026-12-04"
@@ -169,7 +177,7 @@
  },
  "/blog/kyoto-kotoba-dosu-haru": {
   "published": "2026-11-23",
-  "modified": "2026-12-05"
+  "modified": "2026-12-06"
  },
  "/blog/kyushu-hogen-gradation": {
   "published": "2026-08-13",
@@ -221,7 +229,7 @@
  },
  "/blog/oide-hogen-kinsai-kinshai-nasai": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-06"
  },
  "/blog/oishii-hogen-umai-ume-maasan": {
   "published": "2026-12-05",
@@ -237,7 +245,7 @@
  },
  "/blog/okinawa-ryukyu-kotoba": {
   "published": "2026-08-13",
-  "modified": "2026-11-16"
+  "modified": "2026-12-06"
  },
  "/blog/onaji-kotoba-imi-chigau": {
   "published": "2026-11-11",
@@ -279,9 +287,17 @@
   "published": "2026-11-04",
   "modified": "2026-12-01"
  },
+ "/blog/sugoi-totemo-hogen-gaina-gaini-dera-namara": {
+  "published": "2026-12-09",
+  "modified": "2026-12-09"
+ },
  "/blog/suteru-hogen-hokasu-nageru": {
   "published": "2026-11-29",
   "modified": "2026-12-04"
+ },
+ "/blog/suteru-hogen-hokasu-nageru-uccharu": {
+  "published": "2026-12-10",
+  "modified": "2026-12-10"
  },
  "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou": {
   "published": "2026-12-06",
@@ -369,7 +385,7 @@
  },
  "/kurabe": {
   "published": "2026-08-14",
-  "modified": "2026-11-30"
+  "modified": "2026-12-07"
  },
  "/privacy": {
   "published": "2026-08-02",
@@ -469,7 +485,7 @@
  },
  "/quiz/oita": {
   "published": "2026-08-14",
-  "modified": "2026-09-10"
+  "modified": "2026-12-09"
  },
  "/quiz/okayama": {
   "published": "2026-08-14",
@@ -529,11 +545,11 @@
  },
  "/today": {
   "published": "2026-08-02",
-  "modified": "2026-11-20"
+  "modified": "2026-12-07"
  },
  "/translate": {
   "published": "2026-08-02",
-  "modified": "2026-11-30"
+  "modified": "2026-12-07"
  },
  "/translate/akita": {
   "published": "2026-08-14",
@@ -625,7 +641,7 @@
  },
  "/translate/oita": {
   "published": "2026-08-14",
-  "modified": "2026-09-10"
+  "modified": "2026-12-09"
  },
  "/translate/okayama": {
   "published": "2026-08-14",
