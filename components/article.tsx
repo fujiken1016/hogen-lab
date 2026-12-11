@@ -325,6 +325,32 @@ export function ShindanCta({
 /** 記事の外枠（ヘッダー・本文・関連記事） */
 const FROZEN_SLUGS = ["kawaii-hogen-ranking", "tohoku-kansai-hakata", "naze-hogen-umareru", "media-to-hogen"];
 
+/**
+ * 信頼表示（J1388・2026-12-12）：確かめ方・運営者・制作検証ポリシーへの導線。手本＝my-best.com の「検証方法を前面に」の型だけ。
+ * A/B 凍結の4記事（FROZEN_SLUGS）には出さない。凍結が解けたら FROZEN_SLUGS 側の分岐ごと消してよい。
+ */
+export function TrustBox() {
+  return (
+    <aside
+      aria-label="この記事の確かめ方と運営者"
+      className="mt-10 rounded-xl border border-line px-4 py-3.5 text-[15px] leading-[1.8] text-ink/90"
+    >
+      <p className="font-bold mb-1.5">この記事の確かめ方と運営者</p>
+      <p className="mb-1.5">
+        <b>確かめ方：</b>方言の意味・語源・分布は、辞典類・研究機関の公開資料・自治体や企業の調査データなどにあたり、出典を記事末尾の「参考・出典」に載せています。運営者が数えた数字は、そう分かるように書いています。諸説あることや確認できなかった点は断定しません。
+      </p>
+      <p className="mb-1">
+        <b>運営者：</b>フジケン（個人事業主）
+      </p>
+      <p>
+        <Link href="/about#policy" className="inline-flex min-h-[48px] items-center underline underline-offset-2 hover:text-primary-text">
+          制作・検証ポリシーを見る
+        </Link>
+      </p>
+    </aside>
+  );
+}
+
 export function ArticleShell({ article, children }: { article: Article; children: ReactNode }) {
   const related = otherArticles(article.slug, 3);
   // この記事が実際に扱っている方言のツール面（lib/article_dialects.ts＝tool_reads の逆引き）。
@@ -434,6 +460,8 @@ export function ArticleShell({ article, children }: { article: Article; children
 
       {/* AdSense ART_END（本文末・関連リンク群の手前40px）。CLIENT未設定時はnull＝審査中は何も出ない */}
       <AdSlot name="ART_END" />
+
+      {!FROZEN_SLUGS.includes(article.slug) && <TrustBox />}
 
       <footer className="mt-12 pt-7 border-t border-line">
         {/* この記事に出てくる方言の「変換」「検定」へ直接送る。

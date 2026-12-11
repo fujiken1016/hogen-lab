@@ -71,7 +71,7 @@ export default function AboutPage() {
         </p>
       </section>
       <section className="space-y-2">
-        <h2 className="text-2xl font-bold">記事の編集方針</h2>
+        <h2 id="policy" className="text-2xl font-bold">記事の編集方針（制作・検証ポリシー）</h2>
         <p>
           「読みもの」の記事は、運営者が自分で調べ、自分で書いています。方言の意味・語源・分布については、
           辞典類・研究機関の公開資料・自治体や企業が公表した調査データなどにあたり、
