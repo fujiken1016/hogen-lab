@@ -26,7 +26,7 @@ export default function QuizIndexPage() {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       <div className="text-center space-y-2">
-        <h1 className="section-title">🏅 方言検定（方言クイズ）</h1>
+        <h1 className="section-title">🏅 方言検定<span className="whitespace-nowrap">（方言クイズ）</span></h1>
         <p className="text-sub text-sm leading-relaxed">
           全{QUIZ_DIALECTS.length}方言の検定を用意しています。方言を選ぶとその検定ページへ。
           各8問・約1分、8割正解で合格バッジがもらえます。

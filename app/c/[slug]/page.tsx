@@ -247,22 +247,22 @@ export default function CharPage() {
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
             <div className="bg-paper rounded-xl p-4 space-y-2">
               <div className="font-bold">💞 相性のいいキャラ</div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-x-4 gap-y-3">
                 {bestTypes.map((t) => (
                   <Link key={t!.slug} href={`/c/${t!.slug}`} className="text-center hover:-translate-y-0.5 transition-transform">
                     <TypeAvatar type={t!} size={56} />
-                    <div className="text-sm font-bold text-primary-text w-[6.5rem] text-balance leading-snug">{MASCOT_NAMES[t!.slug]}</div>
+                    <div className="text-sm font-bold text-primary-text whitespace-nowrap">{MASCOT_NAMES[t!.slug]}</div>
                   </Link>
                 ))}
               </div>
             </div>
             <div className="bg-paper rounded-xl p-4 space-y-2">
               <div className="font-bold">⚡ 火花が散る相手</div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-x-4 gap-y-3">
                 {trickyTypes.map((t) => (
                   <Link key={t!.slug} href={`/c/${t!.slug}`} className="text-center hover:-translate-y-0.5 transition-transform">
                     <TypeAvatar type={t!} size={56} />
-                    <div className="text-sm font-bold text-indigo w-[6.5rem] text-balance leading-snug">{MASCOT_NAMES[t!.slug]}</div>
+                    <div className="text-sm font-bold text-indigo whitespace-nowrap">{MASCOT_NAMES[t!.slug]}</div>
                   </Link>
                 ))}
               </div>
@@ -364,11 +364,13 @@ export default function CharPage() {
       </div>
 
       <nav aria-label="となりのキャラ" className="grid grid-cols-2 gap-3 sm:hidden">
-        <Link href={`/c/${prev.slug}`} className="card flex min-h-[64px] items-center justify-start p-3 text-sm font-bold text-balance">
-          ← {MASCOT_NAMES[prev.slug]}
+        <Link href={`/c/${prev.slug}`} className="card flex min-h-[64px] flex-col justify-center p-3 text-left">
+          <span className="text-sm text-sub">← まえのキャラ</span>
+          <span className="whitespace-nowrap text-sm font-bold">{MASCOT_NAMES[prev.slug]}</span>
         </Link>
-        <Link href={`/c/${next.slug}`} className="card flex min-h-[64px] items-center justify-end p-3 text-right text-sm font-bold text-balance">
-          {MASCOT_NAMES[next.slug]} →
+        <Link href={`/c/${next.slug}`} className="card flex min-h-[64px] flex-col items-end justify-center p-3 text-right">
+          <span className="text-sm text-sub">つぎのキャラ →</span>
+          <span className="whitespace-nowrap text-sm font-bold">{MASCOT_NAMES[next.slug]}</span>
         </Link>
       </nav>
     </div>
