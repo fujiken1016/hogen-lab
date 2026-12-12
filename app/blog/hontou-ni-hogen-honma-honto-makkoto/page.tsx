@@ -193,7 +193,7 @@ export default function Page() {
         次にやることは、自分の地元の「本当に？」を、「ほんと」「ほんま」「ほんなこつ」のどれに近いか、並べてみることです。
       </P>
       <P>
-        <Link href="/translate/osaka" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
+        <Link href="/translate/kansai" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
           → 大阪弁変換と、言葉一覧（意味・例文つき）
         </Link>
       </P>
@@ -262,7 +262,7 @@ export default function Page() {
           },
           {
             label: "方言ラボ 変換ツールの実行結果・診断フレーズと辞典の集計（2026年12月3日・自社実測）",
-            url: "https://hogen.mainichi-lab.com/translate/osaka",
+            url: "https://hogen.mainichi-lab.com/translate/kansai",
           },
         ]}
       />
