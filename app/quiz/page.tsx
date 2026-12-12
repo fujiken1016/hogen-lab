@@ -41,7 +41,7 @@ export default function QuizIndexPage() {
             <h2 className="font-bold text-2xl text-sub border-b border-line pb-1">{r.name}</h2>
             {/* J1454: スマホは Duolingo のコース選択と同じ2列タイル（35行の縦積み 6,800px → 約半分）。
                 語例（なまら・したっけ など）は広い画面だけに出す。 */}
-            <div className="grid grid-cols-2 gap-3 [&>a:last-child:nth-child(odd)]:col-span-2 [&>a:last-child:nth-child(odd)]:w-[calc(50%-0.375rem)] [&>a:last-child:nth-child(odd)]:justify-self-center">
+            <div className="grid grid-cols-2 gap-3">
               {list.map((d) => {
                 const t = typeByDialect(d);
                 return (
