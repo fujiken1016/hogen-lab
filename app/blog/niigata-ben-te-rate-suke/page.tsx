@@ -337,6 +337,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        文末の「て」を、他の方言の語尾と並べた数え方は、<Link href="/blog/gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni" className="text-primary-text underline underline-offset-2">方言の語尾を辞典の例文3,368文で数えた記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

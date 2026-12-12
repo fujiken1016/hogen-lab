@@ -266,6 +266,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        隣の兵庫県の、播州・但馬・淡路・丹波と神戸の言葉は、<Link href="/blog/hyogo-ben-banshu-tajima-awaji-tanba" className="text-primary-text underline underline-offset-2">「兵庫弁」は一つじゃないという記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

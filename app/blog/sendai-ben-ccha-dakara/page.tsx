@@ -349,6 +349,10 @@ export default function Page() {
         東北6方言の語が、辞典の見出しでどこまで重なるかは、<Link href="/blog/tohoku-6hogen-kasanari" className="text-primary-text underline underline-offset-2">東北6方言の語の重なりを15組数えた記事</Link>にまとめています。
       </P>
 
+      <P>
+        「けさいん」（〜してください）は、<Link href="/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse" className="text-primary-text underline underline-offset-2">「〜してください」の方言の記事</Link>で、他の地方の言い方と並べています。文末の語尾は、<Link href="/blog/gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni" className="text-primary-text underline underline-offset-2">方言の語尾を辞典の例文3,368文で数えた記事</Link>でも数えています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

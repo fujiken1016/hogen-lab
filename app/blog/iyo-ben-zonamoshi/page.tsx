@@ -318,6 +318,10 @@ export default function Page() {
         四国4方言の語が、辞典の見出しでどこまで重なるかは、<Link href="/blog/shikoku-4hogen-tosa-dake-chigau" className="text-primary-text underline underline-offset-2">四国4方言の語の重なりを6組数えた記事</Link>にまとめています。
       </P>
 
+      <P>
+        「ぞなもし」を、他の方言の語尾と並べた数え方は、<Link href="/blog/gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni" className="text-primary-text underline underline-offset-2">方言の語尾を辞典の例文3,368文で数えた記事</Link>にあります。「つかーさい」（ください）は、<Link href="/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse" className="text-primary-text underline underline-offset-2">「〜してください」の方言の記事</Link>で他の地方と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

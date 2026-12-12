@@ -308,6 +308,10 @@ export default function Page() {
       </P>
 
 
+      <P>
+        津軽弁で落花生（ピーナッツ）を指す「かんとまめ」「かんとめ」は、<Link href="/blog/kantomame-tsugaru-ben-rakkasei-peanuts" className="text-primary-text underline underline-offset-2">津軽弁の資料4つで書き方を確かめた記事</Link>で、ほかの地方の呼び名と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

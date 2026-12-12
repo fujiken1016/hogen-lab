@@ -334,6 +334,10 @@ export default function Page() {
       </P>
 
 
+      <P>
+        「ばい」「たい」が熊本・博多・長崎でどう違うかは、<Link href="/blog/gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni" className="text-primary-text underline underline-offset-2">方言の語尾を辞典の例文3,368文で数えた記事</Link>で、他の方言の語尾とあわせて数えています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

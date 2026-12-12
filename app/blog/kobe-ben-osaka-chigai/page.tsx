@@ -380,6 +380,10 @@ export default function Page() {
       </P>
 
 
+      <P>
+        兵庫県の旧5国（播磨・但馬・丹波・淡路・摂津）の言葉と、神戸弁の語を並べたものは、<Link href="/blog/hyogo-ben-banshu-tajima-awaji-tanba" className="text-primary-text underline underline-offset-2">「兵庫弁」は一つじゃないという記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -222,6 +222,30 @@ const SPECIFIC_SECOND: Record<string, { slug: string; reason: string }> = {
     slug: "ainugo-chimei",
     reason: "「〜内」「〜別」が多い理由。北海道の地名の多くはアイヌ語に漢字を当てたものです。",
   },
+  神戸弁: {
+    slug: "hyogo-ben-banshu-tajima-awaji-tanba",
+    reason: "「兵庫弁」は一つじゃない。播州・但馬・淡路・丹波と神戸の言葉を、Wikipedia と辞典の17語で並べました。",
+  },
+  津軽弁: {
+    slug: "kantomame-tsugaru-ben-rakkasei-peanuts",
+    reason: "「かんとまめ」「かんとめ」は落花生（ピーナッツ）の意味。津軽弁の資料4つと、ほかの地方の呼び名を並べました。",
+  },
+  福島弁: {
+    slug: "kudasai-hogen-kero-nanshou-tsukaasai-yanse",
+    reason: "「くなんしょ」は「ください」の意味。「〜してください」の方言を、辞典36語で形ごとに数えました。",
+  },
+  鹿児島弁: {
+    slug: "kudasai-hogen-kero-nanshou-tsukaasai-yanse",
+    reason: "「きやんせ」「たもいやんせ」は「ください」の意味。「〜してください」の方言を、辞典36語で数えました。",
+  },
+  鳥取弁: {
+    slug: "kudasai-hogen-kero-nanshou-tsukaasai-yanse",
+    reason: "「つかーさい」「ごしなれ」は「ください」の意味。「〜してください」の方言を、辞典36語で数えました。",
+  },
+  熊本弁: {
+    slug: "gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni",
+    reason: "文末の「ばい」「たい」は熊本が最多。辞典の例文3,368文で、各地の語尾を数えました。",
+  },
 };
 
 /** 地方ごとの受け皿（DIALECT_SPECIFIC が無いとき／2枠目に使う） */
