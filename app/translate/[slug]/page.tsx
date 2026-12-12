@@ -65,6 +65,9 @@ const REGION_HUB: Record<string, { href: string; label: string }> = {
 //   （outcome:"exceededCpu"）になっていた。プリレンダすれば Worker はレンダリングしない。
 //   ⚠️ この1点以外の既存判断（CROSS_SITE_SLUGS / VOICE_SLUGS を広げない等）は変えていない。
 
+/** J1488：Q&A を出さない面＝A/B 効果判定中の対照面（EXPERIMENTS.md）。判定が終わるまで従来の出力のまま */
+const AI_FAQ_EXCLUDE: ReadonlySet<string> = new Set(["kyoto", "kansai"]);
+
 type Props = { params: Promise<{ slug: string }> };
 
 /** 変換の収録がある方言ぶんだけビルド時にHTMLを作る（＝本番でレンダリングしない） */
@@ -195,9 +198,37 @@ export default async function TranslateDialectPage({ params }: Props) {
     ],
   };
 
+  // J1488（LLMO）：AI検索が引用しやすいよう、このページの機能そのものを Q&A で明示する（画面とJSON-LDは同じ文字列）。
+  // 🔴 効果判定中の対照面（kyoto・kansai）には出さない＝出力は従来どおりのまま。
+  const showFaq = !AI_FAQ_EXCLUDE.has(slug);
+  const faqItems = [
+    {
+      q: `標準語を${dialect}に変換できますか？`,
+      a: `できます。上の変換ツールに標準語の文を入れると、方言ラボの辞典に収録された${dialect}（${area}）の語に置き換えて表示します。`,
+    },
+    {
+      q: `${dialect}を標準語に戻せますか？`,
+      a: `戻せます。ツール中央の「⇄ 逆向き」を押すと向きが「${dialect}→標準語」に変わり、辞典に収録している語を標準語に置き換えます。`,
+    },
+    {
+      q: `語尾や活用も${dialect}になりますか？`,
+      a: `語尾や活用は変えません。置き換えられなかった部分はそのまま残ります。収録している${dialect}は${wordCount}語で、このページの言葉一覧で全部確認できます。`,
+    },
+  ];
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className={isJudgedTranslate(slug) ? "max-w-2xl mx-auto space-y-6" : "max-w-2xl mx-auto space-y-6 typo-ja"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {showFaq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
 
       <div className="text-center space-y-2">
         <Link href="/translate" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
@@ -408,6 +439,18 @@ export default async function TranslateDialectPage({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {showFaq && (
+        <section className="card p-5 space-y-3">
+          <h2 className="font-bold text-2xl">❓ {dialect}変換のよくある質問</h2>
+          {faqItems.map((f) => (
+            <div key={f.q} className="space-y-1">
+              <h3 className="font-bold text-base leading-snug">{f.q}</h3>
+              <p className="text-sm leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       {CROSS_SITE_SLUGS.has(slug) && <CrossSite content={`translate_${slug}`} />}
 
