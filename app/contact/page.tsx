@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { PageDates } from "@/components/PageDates";
+import ContactMail from "@/components/ContactMail";
 
 export const metadata: Metadata = {
   title: "お問い合わせ | 方言ラボ",
@@ -20,21 +21,16 @@ export default function ContactPage() {
       </p>
       <section className="card p-6 space-y-4">
         <div>
-          <h2 className="text-2xl font-bold mb-1">📮 メールでのお問い合わせ</h2>
+          <h2 className="text-xl font-bold mb-3">📮 メールでのお問い合わせ</h2>
+          <ContactMail />
           <p>
-            <a
-              href="mailto:contact@mainichi-lab.com?subject=%E3%80%90%E6%96%B9%E8%A8%80%E3%83%A9%E3%83%9C%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B"
-              className="inline-flex min-h-[48px] items-center text-primary-text font-bold underline break-all"
-            >
-              contact@mainichi-lab.com
-            </a>
-            <span className="block text-sm text-sub mt-1">
+            <span className="block text-sm text-sub mt-2">
               ※ 通常3営業日以内に返信いたします。返信が必要なお問い合わせには、受信可能なメールアドレスからご連絡ください。
             </span>
           </p>
         </div>
         <div>
-          <h2 className="text-2xl font-bold mb-1">📖 方言データの誤りについて</h2>
+          <h2 className="text-xl font-bold mb-1">📖 方言データの誤りについて</h2>
           <p className="text-sub">
             「この言い方はうちの地域では違う」などのご指摘は大歓迎です。みんなの方言辞書からの投稿でも受け付けています。
           </p>

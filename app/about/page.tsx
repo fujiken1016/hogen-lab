@@ -26,7 +26,7 @@ export default function AboutPage() {
             <td className="py-3">フジケン（個人事業主）</td>
           </tr>
           <tr className="border-b border-line">
-            <th className="py-3 pr-4 align-top font-bold">運営サイト</th>
+            <th className="pt-[25px] pb-3 pr-4 align-top font-bold">運営サイト</th>
             <td className="py-3">
               <a
                 href="https://mainichi-lab.com/"
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <td className="py-3">方言をテーマにした診断・学習コンテンツの企画・開発・運営</td>
           </tr>
           <tr className="border-b border-line">
-            <th className="py-3 pr-4 align-top font-bold">連絡先</th>
+            <th className="pt-[25px] pb-3 pr-4 align-top font-bold">連絡先</th>
             <td className="py-3">
               <a href="mailto:contact@mainichi-lab.com" className="inline-flex min-h-[48px] items-center text-primary-text font-bold hover:underline break-all">
                 contact@mainichi-lab.com

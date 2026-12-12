@@ -187,9 +187,9 @@ export default function CharPage() {
             </div>
           )}
           <div className="space-y-1.5">
-            <h3 className="font-bold text-xl flex items-center gap-1.5">
+            <h2 className="font-bold text-xl !font-sans flex items-center gap-1.5">
               <span className="hanko !w-5 !h-5 !text-sm !rounded">紹</span>どんなキャラ？
-            </h3>
+            </h2>
             <p className="leading-relaxed text-sm">{type.desc}</p>
           </div>
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
@@ -205,10 +205,10 @@ export default function CharPage() {
 
           {/* あいさつ集 */}
           <div className="space-y-2">
-            <h3 className="font-bold text-xl flex items-center gap-1.5">
+            <h2 className="font-bold text-xl !font-sans flex items-center gap-1.5">
               <span className="hanko !w-5 !h-5 !text-sm !rounded !bg-indigo">言</span>
               {type.dialect}のあいさつ
-            </h3>
+            </h2>
             <div className="grid sm:grid-cols-2 gap-2 text-sm">
               {GREETING_KEYS.filter((k) => phrases[k]).map((k) => (
                 <div key={k} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-2 bg-paper rounded-xl px-3.5 py-2.5">
@@ -222,10 +222,10 @@ export default function CharPage() {
 
           {/* 方言サンプル */}
           <div className="space-y-2">
-            <h3 className="font-bold text-xl flex items-center gap-1.5">
+            <h2 className="font-bold text-xl !font-sans flex items-center gap-1.5">
               <span className="hanko !w-5 !h-5 !text-sm !rounded !bg-indigo">辞</span>
               代表的な{type.dialect}
-            </h3>
+            </h2>
             <div className="flex flex-wrap gap-1.5">
               {words.map((w) => (
                 <span key={w.word} className="chip bg-indigo/10 text-indigo" title={w.example}>

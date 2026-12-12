@@ -272,10 +272,10 @@ export default function HomeClient() {
                 <div className="flex justify-center">
                   <TypeAvatar uniq type={t} size={92} bg />
                 </div>
-                <div className="text-sm font-bold text-primary-text leading-tight mt-1 line-clamp-2 min-h-[2.5em] [word-break:auto-phrase]">
+                <div className="text-sm font-bold text-primary-text leading-tight mt-1 -mx-1 line-clamp-2 min-h-[2.5em] [word-break:auto-phrase]">
                   {MASCOT_NAMES[t.slug]}
                 </div>
-                <div className="text-sm text-sub">{t.dialect}</div>
+                <div className="text-sm text-sub -mx-1">{t.dialect}</div>
               </Link>
             </div>
           ))}

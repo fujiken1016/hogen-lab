@@ -1,3 +1,4 @@
+import { isFrozenTranslate } from "@/lib/ab_frozen";
 import type { Metadata } from "next";
 import { OG_IMAGES } from "@/lib/og";
 import Link from "next/link";
@@ -225,11 +226,31 @@ export default async function TranslateDialectPage({ params }: Props) {
     })),
   };
 
+  const frozen = isFrozenTranslate(slug);
+  const introRest = (
+    <>
+      {alias && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
+      <p className="text-sm text-sub leading-relaxed">
+        方言ラボの辞典に収録された{dialect}の語（{wordCount}語）を置き換えるしくみです。
+        語尾や活用は変えないので、置き換えられなかった部分はそのまま残ります。
+      </p>
+      <a
+        href="#words"
+        className="btn-ghost min-h-[48px] inline-flex items-center justify-center text-sm font-bold"
+      >
+        ↓ {dialect}の言葉一覧（{wordCount}語・意味と例文つき）
+      </a>
+    </>
+  );
+
   return (
     <div className={isJudgedTranslate(slug) ? "max-w-2xl mx-auto space-y-6" : "max-w-2xl mx-auto space-y-6 typo-ja"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       {showFaq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
 
+      {/* J1508（K86）：スマホで入力欄が最初の画面の下（y≈820）にあった。DeepL・Google 翻訳は入力欄が y≈155〜173。
+          見出し＋1段落の次にすぐツールを置き、別名・辞典の説明・言葉一覧へのリンクはツールの下へ移す（文面は同じ・順序だけ）。
+          🔴 A/B 凍結面（kyoto・kansai）は従来の並びのまま。 */}
       <div className="text-center space-y-2">
         <Link href="/translate" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
           ← 方言変換（全{TRANSLATE_DIALECTS.length}方言）の一覧
@@ -240,22 +261,14 @@ export default async function TranslateDialectPage({ params }: Props) {
           標準語の文を入れれば{area}のことば「{dialect}」に、
           「⇄ 逆向き」を押せば<b>{dialect}を標準語に</b>変換します。
         </p>
-        {alias && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
-        <p className="text-sm text-sub leading-relaxed">
-          方言ラボの辞典に収録された{dialect}の語（{wordCount}語）を置き換えるしくみです。
-          語尾や活用は変えないので、置き換えられなかった部分はそのまま残ります。
-        </p>
-        <a
-          href="#words"
-          className="btn-ghost min-h-[48px] inline-flex items-center justify-center text-sm font-bold"
-        >
-          ↓ {dialect}の言葉一覧（{wordCount}語・意味と例文つき）
-        </a>
+        {frozen && introRest}
       </div>
 
       {ANSWER_SECTIONS[slug]?.position === "top" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
 
-      <TranslateTool dialect={dialect} slug={slug} quizSlug={qSlug ?? undefined} voice={VOICE_SLUGS.has(slug)} />
+      <TranslateTool dialect={dialect} slug={slug} quizSlug={qSlug ?? undefined} voice={VOICE_SLUGS.has(slug)} frozen={frozen} />
+
+      {!frozen && <div className="text-center space-y-2">{introRest}</div>}
 
       {ANSWER_SECTIONS[slug]?.position === "after" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
 

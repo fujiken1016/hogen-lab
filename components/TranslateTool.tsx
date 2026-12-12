@@ -14,6 +14,7 @@ import VoiceBox from "@/components/VoiceBox";
 import { DIALECTS, STANDARD, speak, unlockBadge } from "@/lib/data";
 import { isJudgedTranslate } from "@/lib/judged_pages";
 import { shake } from "@/lib/shake";
+import { COPY_FAIL_MS, COPY_OK_MS, useCopy } from "@/lib/clipboard";
 import { track } from "@/lib/ga";
 import { shareBlock } from "@/lib/share_text";
 import { convert, type ConvertResult } from "@/lib/translate_dict";
@@ -25,6 +26,7 @@ export default function TranslateTool({
   slug,
   quizSlug,
   voice = false,
+  frozen = false,
 }: {
   dialect?: string;
   slug?: string;
@@ -32,7 +34,10 @@ export default function TranslateTool({
   /** 変換後に「一言」ボックスを出すか。既定 false ＝呼び出し側で明示した面だけに出る
    *  （AdSense審査中は共通テンプレート経由の全面波及をしない運用。CROSS_SITE_SLUGS と同じ考え方） */
   voice?: boolean;
+  /** A/B 凍結面（lib/ab_frozen.ts）。true の面は結果カードの並びを従来のまま出す（J1508） */
+  frozen?: boolean;
 }) {
+  const { status: outCopy, copy: runOutCopy } = useCopy();
   const [text, setText] = useState("");
   const [from, setFrom] = useState(STANDARD);
   const [to, setTo] = useState(dialect ?? "大阪弁");
@@ -185,7 +190,102 @@ export default function TranslateTool({
         )}
       </div>
 
-      {result && result.hits.length > 0 && (
+      {result && result.hits.length > 0 && !frozen && (
+        <div key={runId} className="card p-5 space-y-3 anim-pop">
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="chip bg-indigo/10 text-indigo">{shownPair.to}</div>
+            <span className="text-sm text-sub">{result.hits.length}語を置き換えました</span>
+          </div>
+
+          <div className="text-xl font-bold break-words leading-relaxed">
+            {result.segments.map((s, i) =>
+              s.hit ? (
+                <mark key={i} className="bg-gold/40 text-ink rounded px-0.5">
+                  {s.text}
+                </mark>
+              ) : (
+                <span key={i}>{s.text}</span>
+              ),
+            )}
+          </div>
+
+          {/* J1508：DeepL・Google 翻訳は、訳文のすぐ下にコピーと読み上げを置く。ここは結果の下に長い説明が続いて、
+              コピーが最下部（シェアの中）にしか無く、しかも「結果だけ」をコピーする手段が無かった。 */}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={async () => {
+                track("translate_copy_output", { dialect: dialect ?? shownPair.to });
+                await runOutCopy(result.output);
+              }}
+              className="btn-secondary text-sm min-h-[48px] px-2 inline-flex items-center justify-center gap-1.5"
+            >
+              {outCopy === "ok" ? "✓ コピー済み" : outCopy === "fail" ? "⚠️ 失敗" : "📋 コピー"}
+            </button>
+            <button onClick={() => speak(result.output)} className="btn-secondary text-sm min-h-[48px] px-2">
+              🔊 読み上げ
+            </button>
+          </div>
+          {outCopy !== "idle" && (
+            <div
+              key={outCopy}
+              aria-hidden="true"
+              className="toast"
+              style={{ ["--toast-ms" as string]: `${outCopy === "ok" ? COPY_OK_MS : COPY_FAIL_MS}ms` }}
+            >
+              {outCopy === "ok" ? "✓ 変換結果をコピーしました" : "コピーできませんでした。結果の文字を長押しして選んでください"}
+            </div>
+          )}
+          <p aria-live="polite" className="sr-only">
+            {outCopy === "ok" ? "変換結果をコピーしました" : outCopy === "fail" ? "コピーできませんでした" : ""}
+          </p>
+
+          <div className="space-y-2">
+            <h3 className="text-xl font-bold">置き換えた語（{result.hits.length}）</h3>
+            <ul className="space-y-2">
+              {result.hits.map((h, i) => (
+                <li key={`${h.source}-${i}`} className="bg-paper border border-line rounded-xl px-3 py-2 text-sm">
+                  <div className="break-words">
+                    <span className="text-sub">{h.source}</span>
+                    <span className="text-sub mx-1.5">→</span>
+                    <b className="text-primary-text">{h.target}</b>
+                  </div>
+                  <div className="text-sm text-sub break-words mt-0.5">
+                    意味：{h.meaning}
+                    {h.alts.length > 0 && <>／別の言い方：{h.alts.join("・")}</>}
+                  </div>
+                  {h.example && <div className="text-sm text-sub break-words mt-0.5">用例：{h.example}</div>}
+                  <div className="text-sm text-sub mt-0.5">
+                    出典：方言ラボの{h.origin}データ（{h.dict}）
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="text-sm text-sub leading-relaxed bg-paper border border-line rounded-xl p-3">
+            ※ 辞典に収録されている語だけを置き換えています。語尾や活用は変換していないため、
+            実際の話し方とは異なる場合があります。「これが正しい{shownPair.to}」というものではなく、
+            方言ラボの辞典に載っている言い方の提示です。
+          </p>
+
+          <ShareBar text={shareBlockText ?? ""} url={url} block={shareBlockText} toast={enhanced} compact />
+
+          {dialect && quizSlug && (
+            <div className="border-t border-line pt-3 text-center space-y-2">
+              <p className="text-sm text-sub">変換できたら、次は腕試し。</p>
+              <Link
+                href={`/quiz/${quizSlug}`}
+                onClick={() => track("translate_to_quiz", { dialect })}
+                className="btn-primary w-full min-h-[48px] inline-flex items-center justify-center"
+              >
+                🏅 {dialect}検定に挑戦する（無料）
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
+
+      {result && result.hits.length > 0 && frozen && (
         <div key={runId} className="card p-5 space-y-3 anim-pop">
           <div className="flex items-center gap-2 flex-wrap">
             <div className="chip bg-indigo/10 text-indigo">{shownPair.to}</div>

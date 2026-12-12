@@ -85,6 +85,14 @@ export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {
         <p className="text-sub text-sm">標準語⇄{n}方言（{names}）を一度に変換</p>
       </div>
 
+      {/* J1508（K86）：スマホで入力欄が y≈950（最初の画面の下）にあった。説明の枠はツールの下へ（文面は同じ・順序だけ）。 */}
+      <RegionTranslateTool
+        region={cfg.slug}
+        label={cfg.label}
+        dialects={cfg.dialects.map((x) => ({ name: x.name, short: x.short, slug: x.slug }))}
+        samples={SAMPLES[cfg.slug]}
+      />
+
       <section className="card p-5 space-y-2">
         <p className="text-sm leading-relaxed">
           「{cfg.label}」という1つの方言があるわけではなく、辞典では<b>{names}の{n}方言</b>に分けています。
@@ -113,13 +121,6 @@ export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {
           )}
         </p>
       </section>
-
-      <RegionTranslateTool
-        region={cfg.slug}
-        label={cfg.label}
-        dialects={cfg.dialects.map((x) => ({ name: x.name, short: x.short, slug: x.slug }))}
-        samples={SAMPLES[cfg.slug]}
-      />
 
       <section className="space-y-3">
         <h2 className="font-bold text-2xl text-center">方言ごとの変換ページ</h2>

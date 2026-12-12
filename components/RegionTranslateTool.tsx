@@ -76,12 +76,12 @@ export default function RegionTranslateTool({
   return (
     <div className="space-y-4">
       <div className="card p-5 space-y-4">
-        <div role="group" aria-label="変換の向き" className="grid grid-cols-1 gap-2">
+        <div role="group" aria-label="変換の向き" className="grid grid-cols-2 gap-2">
           <button
             type="button"
             aria-pressed={mode === "to"}
             onClick={() => changeMode("to")}
-            className={`btn-secondary min-h-[48px] text-sm font-bold ${mode === "to" ? btnOn : ""}`}
+            className={`btn-secondary min-h-[48px] px-2 text-sm font-bold ${mode === "to" ? btnOn : ""}`}
           >
             標準語 → {label}
           </button>
@@ -89,7 +89,7 @@ export default function RegionTranslateTool({
             type="button"
             aria-pressed={mode === "from"}
             onClick={() => changeMode("from")}
-            className={`btn-secondary min-h-[48px] text-sm font-bold ${mode === "from" ? btnOn : ""}`}
+            className={`btn-secondary min-h-[48px] px-2 text-sm font-bold ${mode === "from" ? btnOn : ""}`}
           >
             {label} → 標準語
           </button>
