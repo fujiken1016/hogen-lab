@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ogMeta } from "@/lib/og";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
@@ -8,13 +9,19 @@ const article = getArticle("suteru-hogen-hokasu-nageru-uccharu")!;
 export const metadata: Metadata = {
   title: `${article.title} | 方言ラボ`,
   description: article.description,
-  alternates: { canonical: "https://hogen.mainichi-lab.com/blog/suteru-hogen-hokasu-nageru-uccharu" },
-  ...ogMeta({ title: `${article.title} | 方言ラボ`, description: article.description, path: "/blog/suteru-hogen-hokasu-nageru-uccharu", type: "article" }),
+  // J1506: 同じ主題の「suteru-hogen-hokasu-nageru」に評価をまとめる（canonical のみ。URL は残す・可逆）
+  alternates: { canonical: "https://hogen.mainichi-lab.com/blog/suteru-hogen-hokasu-nageru" },
+  ...ogMeta({ title: `${article.title} | 方言ラボ`, description: article.description, path: "/blog/suteru-hogen-hokasu-nageru", type: "article" }),
 };
 
 export default function Page() {
   return (
     <ArticleShell article={article}>
+      <Note title="この記事の詳しい版があります">
+        この記事の数え方と語は、
+        <Link href="/blog/suteru-hogen-hokasu-nageru" className="text-primary-text underline underline-offset-2">「捨てる」の方言を辞典26語と診断35方言で数えた記事</Link>
+        にまとめました。診断フレーズ35方言の分類、Wikipedia との照合、変換ツールの結果もそちらにあります。
+      </Note>
       <P>
         「そのゴミ、ほかしといて」「このゴミ、なげといて」。どちらも「捨てておいて」の意味ですが、関西と東北では言い方がまったく違います。
       </P>

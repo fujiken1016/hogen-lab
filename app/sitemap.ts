@@ -33,7 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`, lastModified: lastmod("/contact"), changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const articles: MetadataRoute.Sitemap = ARTICLES.map((a) => ({
+  // canonical を別記事に向けた記事（J1506: suteru-hogen-hokasu-nageru-uccharu → suteru-hogen-hokasu-nageru）。
+  // URL は生きたまま。sitemap には正の記事だけを載せる（戻すときはこの1行を外す）。
+  const CANONICALIZED = new Set(["suteru-hogen-hokasu-nageru-uccharu"]);
+  const articles: MetadataRoute.Sitemap = ARTICLES.filter((a) => !CANONICALIZED.has(a.slug)).map((a) => ({
     url: `${BASE}/blog/${a.slug}`,
     lastModified: lastmod(`/blog/${a.slug}`) ?? new Date(a.date),
     changeFrequency: "monthly",
