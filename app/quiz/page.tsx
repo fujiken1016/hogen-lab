@@ -53,7 +53,7 @@ export default function QuizIndexPage() {
                     {t && <TypeAvatar type={t} size={48} />}
                     <div className="min-w-0">
                       <div className="font-bold">{d} 検定</div>
-                      <div className="mt-0.5 text-sm leading-snug text-sub">
+                      <div className="mt-0.5 text-sm leading-snug text-sub text-balance">
                         {AREA_OF[d]}
                         {/* J1467：地域と語例を2行に分け、「など）」だけが次の行へ落ちる孤立をなくす（全8問は上の説明にある） */}
                         <span className="hidden sm:block">例：{quizSampleWords(d, 2).join("・")}</span>
