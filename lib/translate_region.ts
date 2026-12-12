@@ -98,14 +98,12 @@ export function regionNames(cfg: RegionConfig): string {
   return cfg.dialects.map((x) => x.short).join("・");
 }
 
-const TITLE_EXAMPLES: Record<string, string> = {
-  tohoku: "津軽弁・秋田弁・仙台弁",
-  kyushu: "博多弁・熊本弁・鹿児島弁",
-};
-
+// J1490（2026-12-12）：以前の title は「津軽弁・秋田弁・仙台弁」「博多弁・熊本弁・鹿児島弁」と個別方言名を並べていたため、
+// GSC 28日で「博多弁変換」「熊本弁変換」「秋田弁変換」等に地方まとめ面が割り込み（順位7〜10・クリック0〜1）、
+// 本命の個別面（順位3〜6）と分け合っていた。title から個別方言名を外し、地方名＋方言数だけにする（本文・description は不変）。
 export function regionTitle(cfg: RegionConfig): string {
   const n = cfg.dialects.length;
-  return `${cfg.label}変換・翻訳ツール｜標準語⇄${TITLE_EXAMPLES[cfg.slug]}など${n}方言を一度に変換 | 方言ラボ`;
+  return `${cfg.label}変換・翻訳ツール｜標準語⇄${cfg.label.replace(/弁$/, "")}の${n}方言を一度に変換 | 方言ラボ`;
 }
 
 export function regionDescription(cfg: RegionConfig): string {
