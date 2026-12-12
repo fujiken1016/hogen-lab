@@ -228,6 +228,7 @@ function ShindanIntro() {
       ]}
       related={[
         { href: "/aishou", label: "💞 友だちとの相性診断" },
+        { href: "/blog/shindan-guide", label: "📖 診断の使い方と結果の読み解き方" },
         { href: "/dict", label: "📖 みんなの方言辞書" },
         { href: "/translate", label: "🗣️ 方言変換" },
         { href: "/quiz", label: "🏅 方言クイズ検定" },

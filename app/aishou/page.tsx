@@ -87,6 +87,7 @@ function AishouIntro() {
       ]}
       related={[
         { href: "/shindan", label: "🔮 まず自分のタイプを診断" },
+        { href: "/blog/shindan-guide", label: "📖 相性コードの仕組みと使い方" },
         { href: "/kawaii", label: "💗 かわいい方言対決" },
         { href: "/doko", label: "🗾 どこの言葉か当てる" },
         { href: "/kurabe", label: "🔤 同じ意味を全国でくらべる" },

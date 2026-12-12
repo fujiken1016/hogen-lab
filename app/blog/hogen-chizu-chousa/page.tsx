@@ -44,6 +44,9 @@ export default function Page() {
         どの地域でどんな語形が使われているかを1項目1枚の地図に落としていきます。
         たとえば「かまきり」だけで全国に驚くほど多くの呼び名があり、
         その分布が一目で分かる——というのが言語地図の威力です。
+        身近な物でも呼び名は分かれます。ばんそうこう・今川焼き・ものもらいの分布は、
+        <Link href="/blog/yobina-chiiki-sa" className="text-primary-text underline underline-offset-2">呼び名が地域で変わるもの図鑑</Link>
+        にまとめました。
       </P>
       <Note title="「臨地調査」の意味">
         アンケートを郵送したのではありません。

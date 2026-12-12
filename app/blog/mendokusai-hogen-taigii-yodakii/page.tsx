@@ -184,7 +184,9 @@ export default function Page() {
         宮崎弁の「よだきい」は、この記事の集計（35方言）には入っていません。
         九州の方言の区画は、
         <Link href="/blog/kyushu-hogen-gradation" className={LINK}>九州弁を3区画で読んだ記事</Link>
-        にあります。
+        にあります。宮崎の言葉を標準語の文に当てはめて見るなら、
+        <Link href="/translate/miyazaki" className={LINK}>宮崎弁 変換</Link>
+        が使えます。
       </P>
 
       <H2 id="s5">変換ツールに入れると、どう変わるか</H2>

@@ -318,6 +318,11 @@ export default function Page() {
         </Link>
       </P>
       <P>
+        <Link href="/translate/kyushu" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
+          → 九州弁変換（九州の6方言を1回で見比べる）
+        </Link>
+      </P>
+      <P>
         <Link href="/blog/kawaii-hogen-ranking" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
           → かわいい方言ランキング（博多弁を第1位に選んだ理由）
         </Link>

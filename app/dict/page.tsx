@@ -267,6 +267,7 @@ export default function DictPage() {
           { href: "/translate", label: "🗣️ 方言変換" },
           { href: "/doko", label: "🗾 この方言どこの言葉？" },
           { href: "/kurabe", label: "⚖️ 方言くらべ" },
+          { href: "/today", label: "📅 今日の方言" },
           { href: "/shindan", label: "🎯 方言タイプ診断" },
         ]}
       />

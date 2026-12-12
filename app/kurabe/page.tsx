@@ -123,6 +123,7 @@ function KurabeIntro() {
         { href: "/translate", label: "🗣️ 自由な文を方言に変換" },
         { href: "/doko", label: "🗾 どこの言葉か当てる" },
         { href: "/dict", label: "📚 方言辞典" },
+        { href: "/today", label: "📅 今日の方言" },
         { href: "/shindan", label: "🔮 方言タイプ診断" },
       ]}
     />

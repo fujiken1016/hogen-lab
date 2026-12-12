@@ -184,6 +184,7 @@ export default function Page() {
       <P>
         実際、福岡県は県内で肥筑と豊日に分かれます。
         宮崎県も、北部と南西部で属する区画が違う。
+        区画の上で豊日に含まれる宮崎県の言葉は、<Link href="/translate/miyazaki" className="text-primary-text underline underline-offset-2">宮崎弁 変換</Link>で語の置き換えを見られます。
         <strong>県境と方言の境目は一致しない</strong>のが原則です。
         東西の境界でも同じことが起きているのは
         糸魚川‐浜名湖線の記事
