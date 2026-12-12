@@ -298,6 +298,11 @@ export default async function QuizDialectPage({ params }: Props) {
         <p className="text-sm text-sub leading-relaxed">
           辞典には{dialect}を{wordCount}語収録。{questions.length}問中{verified}問が出典照合済みの語です。
         </p>
+        <div className="stats">
+          <div className="stat"><b>{wordCount}語</b><span>辞典に収録</span></div>
+          <div className="stat"><b>{questions.length}問</b><span>検定の出題</span></div>
+          <div className="stat"><b>{verified}問</b><span>出典照合済みの語</span></div>
+        </div>
 
         <figure className="overflow-x-auto pt-1">
           <BarChart
@@ -675,6 +680,12 @@ export default async function QuizDialectPage({ params }: Props) {
           最後に「次の1アクション」を1つだけ置く（article_quality_playbook M2）。 */}
       <section id="matome" className="card p-5 space-y-2">
         <h2 className="font-bold text-2xl">📝 {dialect}検定のまとめ</h2>
+        <div className="stats">
+          <div className="stat"><b>{onlyHereAll.length}語</b><span>{dialect}にしか立項がない語</span></div>
+          {homos.length > 0 && (
+            <div className="stat"><b>{homos.length}語</b><span>同じ語形で意味が違う語</span></div>
+          )}
+        </div>
         <ul className="list-disc pl-5 space-y-1.5">
           <li className="text-sm leading-relaxed">
             辞典の{dialect}は{wordCount}語。うち{onlyHereAll.length}語は{dialect}にしか立項がありません。

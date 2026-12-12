@@ -14,6 +14,7 @@ import Link from "next/link";
 export function ToolIntro({
   heading,
   paragraphs,
+  stats,
   steps,
   facts,
   faq,
@@ -21,10 +22,12 @@ export function ToolIntro({
 }: {
   heading: string;
   paragraphs: string[];
+  /** 本文にすでに出てくる数だけを大きく見せる数字ボックス（任意・J1501） */
+  stats?: { n: string; l: string }[];
   /** 使い方の手順。画面に実際に出ている言葉で書く */
   steps?: { t: string; d: string }[];
   /** そのツール固有の中身（データの出どころ・判定の材料など） */
-  facts?: { h: string; body: string[] }[];
+  facts?: { h: string; body: string[]; table?: { caption: string; head: string[]; rows: string[][] } }[];
   /** よくある質問。実際に来そうなものだけ。捏造しない */
   faq?: { q: string; a: string }[];
   related: { href: string; label: string }[];
@@ -37,6 +40,17 @@ export function ToolIntro({
           {t}
         </p>
       ))}
+
+      {stats && stats.length > 0 && (
+        <div className="stats">
+          {stats.map((x, i) => (
+            <div key={i} className="stat">
+              <b>{x.n}</b>
+              <span>{x.l}</span>
+            </div>
+          ))}
+        </div>
+      )}
 
       {steps && steps.length > 0 && (
         <>
@@ -61,6 +75,36 @@ export function ToolIntro({
                 {t}
               </p>
             ))}
+            {f.table && (
+              <div className="overflow-x-auto mb-4">
+                <table className="w-full text-sm border-collapse">
+                  <caption className="text-left text-sm text-sub leading-relaxed pb-2">{f.table.caption}</caption>
+                  <thead>
+                    <tr className="border-b border-line text-left align-bottom">
+                      {f.table.head.map((h) => (
+                        <th key={h} scope="col" className="py-2 pr-3 font-bold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {f.table.rows.map((r) => (
+                      <tr key={r[0]} className="border-b border-line align-top">
+                        <th scope="row" className="py-2 pr-3 text-left font-bold">
+                          {r[0]}
+                        </th>
+                        {r.slice(1).map((c, k) => (
+                          <td key={k} className="py-2 pr-3 leading-relaxed">
+                            {c}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         ))}
 
