@@ -9,7 +9,7 @@
  },
  "/aishou": {
   "published": "2026-08-02",
-  "modified": "2026-12-07"
+  "modified": "2026-12-12"
  },
  "/blog": {
   "published": "2026-08-12",
@@ -29,7 +29,7 @@
  },
  "/blog/awa-ben-jo-deyo-ken": {
   "published": "2026-11-28",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/baka-hogen-dara-tawake-ango": {
   "published": "2026-11-29",
@@ -149,7 +149,7 @@
  },
  "/blog/iyo-ben-zonamoshi": {
   "published": "2026-11-23",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/izumo-ben-zuzu-tohoku": {
   "published": "2026-11-29",
@@ -237,7 +237,7 @@
  },
  "/blog/nanbu-ben-gansu-tsugaru-chigai": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/nani-shiteru-hogen-shiyoru-shitoru": {
   "published": "2026-12-03",
@@ -249,7 +249,7 @@
  },
  "/blog/niigata-ben-te-rate-suke": {
   "published": "2026-11-25",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/ninshou-kotoba-chiiki": {
   "published": "2026-08-13",
@@ -285,7 +285,7 @@
  },
  "/blog/osaka-ben-moukarimakka-wate": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/samui-hogen-shibareru-sabui-hiisan": {
   "published": "2026-12-03",
@@ -297,7 +297,7 @@
  },
  "/blog/sendai-ben-ccha-dakara": {
   "published": "2026-11-25",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/shikoku-4hogen-tosa-dake-chigau": {
   "published": "2026-11-29",
@@ -309,7 +309,7 @@
  },
  "/blog/shinshu-ben-kowai-zura-ni": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/shizuoka-ben-ra-dani-jan": {
   "published": "2026-12-01",
@@ -341,7 +341,7 @@
  },
  "/blog/tohoku-6hogen-kasanari": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/tohoku-kansai-hakata": {
   "published": "2026-08-12",
@@ -357,7 +357,7 @@
  },
  "/blog/tottori-ben-da-ja-sanin-sanyo": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-12"
  },
  "/blog/toyama-ben-cha-nene-bayaku": {
   "published": "2026-11-28",
@@ -413,7 +413,7 @@
  },
  "/kawaii": {
   "published": "2026-08-14",
-  "modified": "2026-11-20"
+  "modified": "2026-12-12"
  },
  "/kurabe": {
   "published": "2026-08-14",
@@ -577,7 +577,7 @@
  },
  "/today": {
   "published": "2026-08-02",
-  "modified": "2026-12-07"
+  "modified": "2026-12-12"
  },
  "/translate": {
   "published": "2026-08-02",
@@ -657,7 +657,7 @@
  },
  "/translate/kyushu": {
   "published": "2026-11-24",
-  "modified": "2026-11-30"
+  "modified": "2026-12-12"
  },
  "/translate/nagasaki": {
   "published": "2026-08-14",
@@ -701,7 +701,7 @@
  },
  "/translate/tohoku": {
   "published": "2026-11-24",
-  "modified": "2026-11-30"
+  "modified": "2026-12-12"
  },
  "/translate/tosa": {
   "published": "2026-08-14",
