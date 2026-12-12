@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DIALECTS, DICT_COUNTS, FREE_INPUT_KEY, STANDARD, speak, unlockBadge, safeParseArray, lsSet } from "@/lib/data";
 import { PageDates } from "@/components/PageDates";
 import { ToolIntro } from "@/components/ToolIntro";
+import { shake } from "@/lib/shake";
 
 type Seed = { q: string; text: string; matched: string | null };
 
@@ -27,6 +28,19 @@ export default function DictPage() {
 
   const [seeds, setSeeds] = useState<Seed[]>([]);
 
+  // J888(K83) トースト通知＝追加・削除の結果を画面下に3.5秒。シェイク＝必須欄が空のまま「投稿する」を押した時（0.4秒・左右6px）
+  const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
+  const [bad, setBad] = useState<"word" | "meaning" | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wordRef = useRef<HTMLInputElement>(null);
+  const meaningRef = useRef<HTMLInputElement>(null);
+  function say(msg: string) {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast((t) => ({ msg, n: (t?.n ?? 0) + 1 }));
+    toastTimer.current = setTimeout(() => setToast(null), 3500);
+  }
+  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
+
   useEffect(() => {
     setEntries(safeParseArray(localStorage.getItem(STORAGE_KEY)));
     setSeeds(safeParseArray(localStorage.getItem(FREE_INPUT_KEY)));
@@ -44,7 +58,15 @@ export default function DictPage() {
   }
 
   function add() {
-    if (!word.trim() || !meaning.trim()) return;
+    if (!word.trim() || !meaning.trim()) {
+      const missing = !word.trim() ? "word" : "meaning";
+      setBad(missing);
+      shake(missing === "word" ? wordRef.current : meaningRef.current);
+      (missing === "word" ? wordRef.current : meaningRef.current)?.focus();
+      say(missing === "word" ? "方言のことばを入れてから投稿してください" : "意味を入れてから投稿してください");
+      return;
+    }
+    setBad(null);
     const entry: Entry = {
       id: `${Date.now()}`,
       dialect,
@@ -57,10 +79,13 @@ export default function DictPage() {
     setWord("");
     setMeaning("");
     setExample("");
+    say(`「${entry.word}」を${entry.dialect}として辞書に追加しました`);
   }
 
   function remove(id: string) {
+    const gone = entries.find((e) => e.id === id);
     save(entries.filter((e) => e.id !== id));
+    if (gone) say(`「${gone.word}」を削除しました`);
   }
 
   const options = DIALECTS.filter((d) => d !== STANDARD);
@@ -100,17 +125,21 @@ export default function DictPage() {
             <option>その他</option>
           </select>
           <input
+            ref={wordRef}
             value={word}
-            onChange={(e) => setWord(e.target.value)}
+            onChange={(e) => { setWord(e.target.value); if (bad === "word") setBad(null); }}
             placeholder="方言（例：なおす）"
-            className="input-base flex-1"
+            aria-invalid={bad === "word" || undefined}
+            className={`input-base flex-1${bad === "word" ? " field-bad" : ""}`}
           />
         </div>
         <input
+          ref={meaningRef}
           value={meaning}
-          onChange={(e) => setMeaning(e.target.value)}
+          onChange={(e) => { setMeaning(e.target.value); if (bad === "meaning") setBad(null); }}
           placeholder="意味（例：片付ける）"
-          className="input-base"
+          aria-invalid={bad === "meaning" || undefined}
+          className={`input-base${bad === "meaning" ? " field-bad" : ""}`}
         />
         <input
           value={example}
@@ -118,7 +147,7 @@ export default function DictPage() {
           placeholder="例文（任意）"
           className="input-base"
         />
-        <button onClick={add} disabled={!word.trim() || !meaning.trim()} className="btn-primary w-full">
+        <button onClick={add} className="btn-primary w-full">
           投稿する
         </button>
       </div>
@@ -241,6 +270,11 @@ export default function DictPage() {
           { href: "/shindan", label: "🎯 方言タイプ診断" },
         ]}
       />
+      {toast && (
+        <div key={toast.n} role="status" className="toast" style={{ ["--toast-ms" as string]: "3500ms" }}>
+          {toast.msg}
+        </div>
+      )}
       <PageDates route="/dict" type="WebApplication" name="方言辞典 | 方言ラボ" />
     </div>
   );
