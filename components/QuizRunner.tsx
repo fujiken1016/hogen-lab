@@ -156,7 +156,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
               ほかの方言の検定
             </Link>
           </div>
-          <ShareBar text={shareText} url={url} block={shareBlockText} />
+          <ShareBar text={shareText} url={url} block={shareBlockText} compact />
         </div>
 
         {/* 結果は自動で流さず、自分のペースで読み返せるように全問残す */}

@@ -243,7 +243,7 @@ function DokoPage() {
             <span className="text-sub text-sm font-normal">（{score}点）</span>
           </p>
           <p className="text-sm text-sub leading-relaxed">{rank.comment}</p>
-          <ShareBar text={shareText} url={url} block={shareBlockText} />
+          <ShareBar text={shareText} url={url} block={shareBlockText} compact />
         </div>
 
         {/* 間違えた問題は消さずに残す。結果画面で自分のペースで読み返せるようにする */}

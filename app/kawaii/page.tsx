@@ -304,7 +304,7 @@ function KawaiiPage() {
               準優勝：「{finalist.word}」（{finalist.dialect}／{finalist.meaning}）
             </p>
           )}
-          <ShareBar text={shareText} url={url} block={shareBlockText} />
+          <ShareBar text={shareText} url={url} block={shareBlockText} compact />
         </div>
 
         <div className="card p-5 space-y-2">

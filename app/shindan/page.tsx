@@ -1312,7 +1312,7 @@ function ShindanPage() {
         <p className="text-sm text-sub">
           このリンクから友達が診断すると、あなたとの相性が自動で表示されます
         </p>
-        <ShareBar text={shareText} url={inviteUrl} block={shareBlockText} />
+        <ShareBar text={shareText} url={inviteUrl} block={shareBlockText} compact />
         <button onClick={() => setPhase("intro")} className="btn-ghost">
           ↻ もう一度診断する
         </button>

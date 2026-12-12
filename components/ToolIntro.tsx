@@ -30,10 +30,10 @@ export function ToolIntro({
   related: { href: string; label: string }[];
 }) {
   return (
-    <section className="max-w-2xl mx-auto mt-14 pt-8 border-t border-line text-left">
+    <section className="typo-ja max-w-2xl mx-auto mt-14 pt-8 border-t border-line text-left">
       <h2 className="font-display text-2xl font-bold mb-3">{heading}</h2>
       {paragraphs.map((t, i) => (
-        <p key={i} className="text-base leading-[1.95] text-ink/80 mb-3">
+        <p key={i} className="text-base leading-[1.95] text-ink/80 mb-4">
           {t}
         </p>
       ))}
@@ -57,7 +57,7 @@ export function ToolIntro({
           <div key={i}>
             <h3 className="font-display text-xl font-bold mt-8 mb-3">{f.h}</h3>
             {f.body.map((t, j) => (
-              <p key={j} className="text-base leading-[1.95] text-ink/80 mb-3">
+              <p key={j} className="text-base leading-[1.95] text-ink/80 mb-4">
                 {t}
               </p>
             ))}
@@ -85,7 +85,7 @@ export function ToolIntro({
           <dl className="space-y-4">
             {faq.map((f, i) => (
               <div key={i}>
-                <dt className="text-base font-bold leading-[1.8]">{f.q}</dt>
+                <dt className="text-base font-bold leading-[1.8] text-balance">{f.q}</dt>
                 <dd className="text-base leading-[1.95] text-ink/80 mt-1">{f.a}</dd>
               </div>
             ))}

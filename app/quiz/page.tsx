@@ -55,7 +55,8 @@ export default function QuizIndexPage() {
                       <div className="font-bold">{d} 検定</div>
                       <div className="mt-0.5 text-sm leading-snug text-sub">
                         {AREA_OF[d]}
-                        <span className="hidden sm:inline">・全8問（{quizSampleWords(d, 2).join("・")} など）</span>
+                        {/* J1467：地域と語例を2行に分け、「など）」だけが次の行へ落ちる孤立をなくす（全8問は上の説明にある） */}
+                        <span className="hidden sm:block">例：{quizSampleWords(d, 2).join("・")}</span>
                       </div>
                     </div>
                   </Link>

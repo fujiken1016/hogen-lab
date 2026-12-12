@@ -130,7 +130,7 @@ function TodayHero({ today }: { today: TodayWord }) {
           🔊 例文を読み上げる
         </button>
       </div>
-      <ShareBar text={shareText} url={url} block={shareBlockText} />
+      <ShareBar text={shareText} url={url} block={shareBlockText} compact />
     </div>
   );
 }
@@ -216,7 +216,7 @@ function TodayPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <ToolHero k="today" alt="朝日と重なる山並みの切り絵風イラスト" />
+      <ToolHero k="today" hideOnMobile alt="朝日と重なる山並みの切り絵風イラスト" />
       <h1 className="section-title text-center">📅 今日の方言</h1>
 
       {today ? <TodayHero today={today} /> : <p className="text-center text-sub py-16">読み込み中…</p>}

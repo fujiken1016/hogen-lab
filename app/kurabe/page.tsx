@@ -130,7 +130,7 @@ function KurabePage() {
   if (!phraseKey) {
     return (
       <div className="max-w-2xl mx-auto space-y-6 typo-ja">
-        <ToolHero k="kurabe" alt="いろいろな色の吹き出しが並ぶ切り絵風イラスト" />
+        <ToolHero k="kurabe" slim alt="いろいろな色の吹き出しが並ぶ切り絵風イラスト" />
       <div className="text-center space-y-2">
           <h1 className="section-title">🗾 全国方言くらべ</h1>
           <p className="text-sub text-sm leading-relaxed">
@@ -213,7 +213,7 @@ function KurabePage() {
               </div>
             </div>
           )}
-          <ShareBar text={shareText} url={url} block={shareBlockText} />
+          <ShareBar text={shareText} url={url} block={shareBlockText} compact />
           {t && (
             <Link href={`/c/${t.slug}`} className="btn-secondary text-sm inline-block">
               {pick.dialect}のキャラを見る

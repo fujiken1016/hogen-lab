@@ -123,19 +123,29 @@ export default function DictPage() {
         </button>
       </div>
 
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-sub">絞り込み:</span>
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="select-base">
-          <option>すべて</option>
-          {options.map((d) => (
-            <option key={d}>{d}</option>
-          ))}
-          <option>その他</option>
-        </select>
-      </div>
+      {/* J1467：1件も無いうちは絞り込みを出さない（動かせない操作を先に見せない）。空状態は「次の一手」を1行で示す札に */}
+      {entries.length > 0 && (
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-sub">絞り込み:</span>
+          <select value={filter} onChange={(e) => setFilter(e.target.value)} className="select-base">
+            <option>すべて</option>
+            {options.map((d) => (
+              <option key={d}>{d}</option>
+            ))}
+            <option>その他</option>
+          </select>
+        </div>
+      )}
 
       {shown.length === 0 ? (
-        <p className="text-center text-sub py-8 text-balance">まだ投稿がありません。最初のことばを投稿しよう！</p>
+        entries.length === 0 ? (
+          <div className="card p-5 text-center space-y-1">
+            <p className="font-bold">まだ投稿はありません</p>
+            <p className="text-sm text-sub">上のフォームに、あなたの地元の言い方を1つ書くと、ここに並びます。</p>
+          </div>
+        ) : (
+          <p className="text-center text-sub py-6 text-balance">この方言の投稿はまだありません。</p>
+        )
       ) : (
         <div className="grid gap-2">
           {shown.map((e) => (

@@ -135,7 +135,7 @@ export default function AishouPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-5 typo-ja">
-      <ToolHero k="aishou" alt="ふたつの吹き出しが重なる切り絵風イラスト" />
+      <ToolHero k="aishou" slim alt="ふたつの吹き出しが重なる切り絵風イラスト" />
       <div className="text-center space-y-2">
         <p className="text-primary-text font-bold tracking-widest text-sm">AISHOU CHECKER</p>
         <h1 className="text-3xl font-bold font-display">相性チェッカー</h1>

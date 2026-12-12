@@ -211,8 +211,9 @@ export default function CharPage() {
             </h3>
             <div className="grid sm:grid-cols-2 gap-2 text-sm">
               {GREETING_KEYS.filter((k) => phrases[k]).map((k) => (
-                <div key={k} className="flex items-baseline gap-2 bg-paper rounded-xl px-3.5 py-2.5">
-                  <span className="text-sm text-sub shrink-0 w-16">{k}</span>
+                <div key={k} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-2 bg-paper rounded-xl px-3.5 py-2.5">
+                  {/* J1467：ラベル列を6.5remの固定幅に（w-16 だと「ありがと/う」「とても/おいしい」と割れていた） */}
+                  <span className="text-sm text-sub whitespace-nowrap">{k}</span>
                   <span className="font-bold">{phrases[k]}</span>
                 </div>
               ))}
@@ -289,47 +290,52 @@ export default function CharPage() {
         <h2 className="font-bold text-2xl">
           🧭 {area && `${area}の`}
           {type.dialect}
-          {alias}を、もう少し
+          を、もっと知る
         </h2>
         <div className="grid gap-2">
           {tSlug && (
             <Link
               href={`/translate/${tSlug}`}
               onClick={toTool("translate", "cruise", tSlug)}
-              className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-sm"
+              className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
             >
               🔤 {type.dialect} 変換（標準語⇔{type.dialect}）
+              <span aria-hidden className="text-sub shrink-0">›</span>
             </Link>
           )}
           {tSlug && (
             <Link
               href={`/translate/${tSlug}#words`}
               onClick={toTool("translate_words", "cruise", tSlug)}
-              className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-sm"
+              className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
             >
-              📖 {type.dialect}の言葉一覧（全{allWords.length}語・例文つき）
+              📖 {type.dialect}の言葉一覧（全{allWords.length}語）
+              <span aria-hidden className="text-sub shrink-0">›</span>
             </Link>
           )}
           <Link
             href={`/quiz/${type.slug}`}
             onClick={toTool("quiz", "cruise", type.slug)}
-            className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-center text-sm text-balance"
+            className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
           >
-            🏅 {type.dialect}検定に挑戦（全8問・約1分）
+            🏅 {type.dialect}検定（全8問・約1分）
+            <span aria-hidden className="text-sub shrink-0">›</span>
           </Link>
           <Link
             href="/doko"
             onClick={toTool("doko", "cruise")}
-            className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-sm"
+            className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
           >
             🗾 この方言、何弁？あてクイズ
+            <span aria-hidden className="text-sub shrink-0">›</span>
           </Link>
           <Link
             href="/dict"
             onClick={toTool("dict", "cruise")}
-            className="btn-secondary min-h-[48px] inline-flex items-center justify-center text-sm"
+            className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
           >
             📔 マイ方言辞典に登録する
+            <span aria-hidden className="text-sub shrink-0">›</span>
           </Link>
         </div>
         {siblings.length > 0 && (
