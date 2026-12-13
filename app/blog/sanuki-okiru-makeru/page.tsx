@@ -57,6 +57,10 @@ export default function Page() {
         また、器から今にもあふれそうな様子を「まけまけいっぱい」と言う、という記載もウィキペディアにあります。
       </WordCard>
 
+      <P>
+        「おきる」（満腹）と、怒るの意味の「おんかれる」「はがい」の違いは、<Link href="/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu" className="text-primary-text underline underline-offset-2">「腹が立つ・怒る」の方言の記事</Link>に書いています。
+      </P>
+
       <Note title="この表の出どころ">
         語彙表は、香川県高松市の讃岐天ぷらの店が包装紙に印刷したものです。
         三省堂のコラムによると、店は従業員や祖父母に昔から使っている讃岐弁を挙げてもらい、

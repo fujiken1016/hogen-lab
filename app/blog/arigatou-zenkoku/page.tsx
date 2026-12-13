@@ -31,6 +31,10 @@ export default function Page() {
         もっと実際の言い回しで見たいときは、方言ラボの<Link href="/translate/kansai" className="text-primary-text underline underline-offset-2">大阪弁 変換</Link>や<Link href="/translate/izumo" className="text-primary-text underline underline-offset-2">出雲弁 変換</Link>に標準語の文を入れると、それぞれの地域の言い方に置き換えて見られます。
       </P>
 
+      <P>
+        ありがとう以外の挨拶（おはよう・こんばんは・さようなら）は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、辞典の38語を場面ごとに並べています。
+      </P>
+
       <Note title="先に結論です">
         この記事では、各地の感謝のことばを3つの型に整理しました。「おおきに」「だんだん」「もっけだ」のように字面から感謝の意味が読み取れない語も、語源をたどるとそれぞれ理屈で説明できます。標準語の「ありがとう」自体、もとは「有り難し（めったにない）」で、感謝ではなく珍しさを表す語でした。
       </Note>

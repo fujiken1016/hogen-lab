@@ -341,6 +341,10 @@ export default function Page() {
         <li>観光での使われ方・成り立ち・「いぬ」が西日本方言であること：山口県の観光サイト、琉球新報の連載記事、Wiktionary の記述です。</li>
       </ul>
 
+      <P>
+        旅先で聞く挨拶の言葉は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>でも、場面ごとに並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

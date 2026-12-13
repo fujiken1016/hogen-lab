@@ -384,6 +384,10 @@ export default function Page() {
         兵庫県の旧5国（播磨・但馬・丹波・淡路・摂津）の言葉と、神戸弁の語を並べたものは、<Link href="/blog/hyogo-ben-banshu-tajima-awaji-tanba" className="text-primary-text underline underline-offset-2">「兵庫弁」は一つじゃないという記事</Link>にあります。
       </P>
 
+      <P>
+        「ごうわく」（腹が立つ）の仲間は、<Link href="/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu" className="text-primary-text underline underline-offset-2">「腹が立つ・怒る」の方言の記事</Link>で、名古屋・伊勢・大阪・鳥取と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

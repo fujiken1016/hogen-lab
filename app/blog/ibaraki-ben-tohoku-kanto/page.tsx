@@ -368,6 +368,10 @@ export default function Page() {
         にあります。
       </P>
 
+      <P>
+        茨城弁の「こきたねー」（汚い）は、<Link href="/blog/kitanai-hogen-kochanai-kokitanee-babachii" className="text-primary-text underline underline-offset-2">「汚い」の方言の記事</Link>で、南部弁の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -271,6 +271,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        体の感覚や状態の方言では、汚いも、<Link href="/blog/kitanai-hogen-kochanai-kokitanee-babachii" className="text-primary-text underline underline-offset-2">「汚い」の方言の記事</Link>で、辞典の14語を並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

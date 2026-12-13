@@ -342,6 +342,10 @@ export default function Page() {
         隣の山口県の言葉は、<Link href="/blog/yamaguchi-ben-buchi-cha-chotoru" className="text-primary-text underline underline-offset-2">山口弁の「ぶち」「〜ちゃ」「〜ちょる」を広島弁と並べて数えた記事</Link>で読めます。
       </P>
 
+      <P>
+        広島弁の「ねぶたい」（眠い）は、<Link href="/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru" className="text-primary-text underline underline-offset-2">「眠い・寝る」の方言の記事</Link>で、他の方言の語と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

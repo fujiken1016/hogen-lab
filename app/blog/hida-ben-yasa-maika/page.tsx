@@ -289,6 +289,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        飛騨弁の「あば」（さようなら）は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、新潟・信州の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

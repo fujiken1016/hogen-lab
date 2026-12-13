@@ -246,6 +246,38 @@ const SPECIFIC_SECOND: Record<string, { slug: string; reason: string }> = {
     slug: "gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni",
     reason: "文末の「ばい」「たい」は熊本が最多。辞典の例文3,368文で、各地の語尾を数えました。",
   },
+  伊勢弁: {
+    slug: "haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu",
+    reason: "「ごうがわく」は腹が立つの意味。腹が立つ・怒るの方言26語を、形ごとに分けました。",
+  },
+  阿波弁: {
+    slug: "haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu",
+    reason: "「きゃっきゃがくる」は腹が立つの意味。腹が立つ・怒るの方言26語を、形ごとに並べました。",
+  },
+  広島弁: {
+    slug: "nemui-hogen-nebutai-nebuttee-arigataku-naru",
+    reason: "「ねぶたい」は眠いの意味。眠い・寝るの方言17語を、意味と形で分けました。",
+  },
+  土佐弁: {
+    slug: "nemui-hogen-nebutai-nebuttee-arigataku-naru",
+    reason: "「ねぶたい」は眠いの意味。同じ形が和歌山・広島にもあります。辞典の17語を並べました。",
+  },
+  京都弁: {
+    slug: "aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara",
+    reason: "「ごめんやす」は、ごめんくださいの意味。挨拶の方言38語を、場面ごとに分けました。",
+  },
+  沖縄方言: {
+    slug: "aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara",
+    reason: "「はいさい」は男性、「はいたい」は女性のこんにちは。挨拶の方言38語を、場面ごとに並べました。",
+  },
+  大阪弁: {
+    slug: "aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara",
+    reason: "「まいど」「もうかりまっか」は商いの挨拶。挨拶の方言38語を、場面ごとに並べました。",
+  },
+  大分弁: {
+    slug: "kitanai-hogen-kochanai-kokitanee-babachii",
+    reason: "「うたちい」は汚い・気持ち悪いの意味。汚いの方言14語を、形ごとに分けました。",
+  },
 };
 
 /** 地方ごとの受け皿（DIALECT_SPECIFIC が無いとき／2枠目に使う） */

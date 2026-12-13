@@ -312,6 +312,10 @@ export default function Page() {
         津軽弁で落花生（ピーナッツ）を指す「かんとまめ」「かんとめ」は、<Link href="/blog/kantomame-tsugaru-ben-rakkasei-peanuts" className="text-primary-text underline underline-offset-2">津軽弁の資料4つで書き方を確かめた記事</Link>で、ほかの地方の呼び名と並べています。
       </P>
 
+      <P>
+        津軽弁の「ねぷて」（眠い）と「ありがたくなる」（眠くなる）は、<Link href="/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru" className="text-primary-text underline underline-offset-2">「眠い・寝る」の方言の記事</Link>で、他の方言と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

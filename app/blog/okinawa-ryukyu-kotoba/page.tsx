@@ -53,6 +53,10 @@ export default function Page() {
         私たちが「沖縄の方言」と呼んでいるものは、正確には
         <strong>沖縄本島中南部（首里・那覇）のことば</strong>を指していることが多いのです。
       </P>
+      <P>
+        「はいさい」「はいたい」などの挨拶は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、全国の38語と並べています。
+      </P>
+
       <Note title="方言か、言語か">
         言語と方言の線引きに、言語学的な絶対基準はありません。
         通じ合えるかどうかで見れば別言語に近く、歴史的な系統で見れば日本語と同じ祖先から分かれた姉妹です。

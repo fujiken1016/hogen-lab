@@ -19,13 +19,17 @@
   "published": "2026-08-13",
   "modified": "2026-11-23"
  },
+ "/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara": {
+  "published": "2026-12-14",
+  "modified": "2026-12-14"
+ },
  "/blog/akita-kadaru-tagu": {
   "published": "2026-11-04",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/arigatou-zenkoku": {
   "published": "2026-08-13",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/awa-ben-jo-deyo-ken": {
   "published": "2026-11-28",
@@ -71,6 +75,10 @@
   "published": "2026-12-03",
   "modified": "2026-12-13"
  },
+ "/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu": {
+  "published": "2026-12-14",
+  "modified": "2026-12-14"
+ },
  "/blog/hayaku-sugu-hogen-chatto-shanshan-zanji": {
   "published": "2026-12-09",
   "modified": "2026-12-09"
@@ -81,7 +89,7 @@
  },
  "/blog/hida-ben-yasa-maika": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/higashi-nishi-kyoukai": {
   "published": "2026-08-13",
@@ -89,7 +97,7 @@
  },
  "/blog/hiroshima-ben-ware-odore-ninshou": {
   "published": "2026-11-28",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/hisashiburi-hogen-yattokame-shibaraku": {
   "published": "2026-12-03",
@@ -141,7 +149,7 @@
  },
  "/blog/ibaraki-ben-tohoku-kanto": {
   "published": "2026-11-25",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/iiyo-kamawan-hogen-kamamin-daijinai-sasukene": {
   "published": "2026-12-09",
@@ -153,7 +161,7 @@
  },
  "/blog/izumo-ben-zuzu-tohoku": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/jaane-hogen-hona-shitakke-aba": {
   "published": "2026-12-03",
@@ -183,9 +191,13 @@
   "published": "2026-12-05",
   "modified": "2026-12-13"
  },
+ "/blog/kitanai-hogen-kochanai-kokitanee-babachii": {
+  "published": "2026-12-14",
+  "modified": "2026-12-14"
+ },
  "/blog/kobe-ben-osaka-chigai": {
   "published": "2026-11-23",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/kowai-hogen-kyoutee-ezui": {
   "published": "2026-11-29",
@@ -197,15 +209,15 @@
  },
  "/blog/kumamoto-ben-bai-tai-ken": {
   "published": "2026-12-01",
-  "modified": "2026-12-12"
+  "modified": "2026-12-14"
  },
  "/blog/kusuguttai-hogen-kosobai-kochoba": {
   "published": "2026-11-30",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/kyoto-kotoba-dosu-haru": {
   "published": "2026-11-23",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/kyushu-hogen-gradation": {
   "published": "2026-08-13",
@@ -233,7 +245,7 @@
  },
  "/blog/nagoya-ben-gaya-gane-namo": {
   "published": "2026-11-25",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/nanbu-ben-gansu-tsugaru-chigai": {
   "published": "2026-11-29",
@@ -246,6 +258,10 @@
  "/blog/naze-hogen-umareru": {
   "published": "2026-08-12",
   "modified": "2026-12-01"
+ },
+ "/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru": {
+  "published": "2026-12-14",
+  "modified": "2026-12-14"
  },
  "/blog/niigata-ben-te-rate-suke": {
   "published": "2026-11-25",
@@ -269,7 +285,7 @@
  },
  "/blog/oita-ben-bai-tai-nai-shikoku": {
   "published": "2026-12-03",
-  "modified": "2026-12-05"
+  "modified": "2026-12-14"
  },
  "/blog/okayama-bizen-bitchu-mimasaka": {
   "published": "2026-11-23",
@@ -277,7 +293,7 @@
  },
  "/blog/okinawa-ryukyu-kotoba": {
   "published": "2026-08-13",
-  "modified": "2026-12-06"
+  "modified": "2026-12-14"
  },
  "/blog/onaji-kotoba-imi-chigau": {
   "published": "2026-11-11",
@@ -289,15 +305,15 @@
  },
  "/blog/samui-hogen-shibareru-sabui-hiisan": {
   "published": "2026-12-03",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/sanuki-okiru-makeru": {
   "published": "2026-11-01",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/sendai-ben-ccha-dakara": {
   "published": "2026-11-25",
-  "modified": "2026-12-13"
+  "modified": "2026-12-14"
  },
  "/blog/shikoku-4hogen-tosa-dake-chigau": {
   "published": "2026-11-29",
@@ -333,7 +349,7 @@
  },
  "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou": {
   "published": "2026-12-06",
-  "modified": "2026-12-06"
+  "modified": "2026-12-14"
  },
  "/blog/takusan-hogen-yoke-ippe-etto": {
   "published": "2026-11-30",
@@ -349,7 +365,7 @@
  },
  "/blog/tosa-ben-zeyo-chiya-ki": {
   "published": "2026-11-29",
-  "modified": "2026-12-12"
+  "modified": "2026-12-14"
  },
  "/blog/tottemo-hogen-henkan": {
   "published": "2026-11-11",
@@ -365,7 +381,7 @@
  },
  "/blog/tsugaru-ben-hande-ja": {
   "published": "2026-11-28",
-  "modified": "2026-12-12"
+  "modified": "2026-12-14"
  },
  "/blog/tsukareta-hogen-erai-kowai": {
   "published": "2026-11-29",
@@ -389,7 +405,7 @@
  },
  "/blog/yamaguchi-ben-buchi-cha-chotoru": {
   "published": "2026-11-29",
-  "modified": "2026-12-04"
+  "modified": "2026-12-14"
  },
  "/blog/yobina-chiiki-sa": {
   "published": "2026-08-13",

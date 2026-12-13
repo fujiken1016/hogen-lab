@@ -290,6 +290,10 @@ export default function Page() {
       </P>
 
 
+      <P>
+        京都弁の「ごめんやす」「おやかまっさんどした」は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、他の地方の挨拶と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

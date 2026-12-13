@@ -64,6 +64,10 @@ export default function Page() {
         標準語の「効かない」「聞かない」と読むと、意味がずれます。
       </WordCard>
 
+      <P>
+        「ごしゃぐ」（怒る）や「きもやげる」（腹が立つ）は、<Link href="/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu" className="text-primary-text underline underline-offset-2">「腹が立つ・怒る」の方言の記事</Link>で、他の地方の言い方と並べています。
+      </P>
+
       <Note title="この資料について">
         『秋田方言』は、秋田県学務部学務課が編んで1929年（昭和4年）に出した方言集です。
         各項目に、使用する郡の略号（秋田市・南秋田・河辺・平鹿・仙北・雄勝・山本など）が付いています。
