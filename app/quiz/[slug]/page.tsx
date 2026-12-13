@@ -403,7 +403,7 @@ export default async function QuizDialectPage({ params }: Props) {
                   )}
                   {!src && doko && (
                     <p className="text-sm text-sub leading-relaxed">
-                      出典：「この方言どこの言葉？」の出題プールに収録（照合済み）。
+                      出典：資料で確認した語です（個別の出典の掲載は準備中です）。
                     </p>
                   )}
                   {!src && !doko && (
@@ -510,7 +510,7 @@ export default async function QuizDialectPage({ params }: Props) {
             🗝️ {dialect}だけの語で、言い換えが見つからないもの（{onlyNoSyn.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
-            {area}らしさがいちばん出るのはこの{onlyNoSyn.length}語です。
+            辞典に収録している他の方言の中に、同じ意味の語が見つからなかった{onlyNoSyn.length}語です（ほかの地方に無い、という意味ではありません）。
           </p>
           <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-1.5">
             {onlyNoSyn.map((w) => (
