@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <article className="max-w-2xl mx-auto space-y-6 text-sm leading-relaxed">
+    <article className="max-w-2xl mx-auto space-y-6 text-base leading-relaxed">
       <h1 className="text-3xl font-bold font-display">免責事項</h1>
       <section className="space-y-2">
         <h2 className="text-2xl font-bold">コンテンツについて</h2>
@@ -37,9 +37,9 @@ export default function DisclaimerPage() {
         <h2 className="text-2xl font-bold">方言データの確認のしかた</h2>
         <p>
           辞典の語は、辞典サイト・自治体や観光協会の公開資料・地方紙・大学の資料などの出典と1語ずつ照らし合わせる作業を続けています。
-          2026年11月12日時点で、出典との照合の記録（台帳）は一般語1,265語に達しており、内訳は
-          「その方言の語として出典で確認できた」611語、「確認できたが複数の地方でも使う」466語、「出典に合わせて直した」18語、
-          「出典が取れていない」170語です。
+          2026年12月13日時点で、出典との照合の記録（台帳）は一般語1,627語に達しており、内訳は
+          「その方言の語として出典で確認できた」940語、「確認できたが複数の地方でも使う」501語、「出典に合わせて直した」24語、
+          「出典が取れていない」162語です。
         </p>
         <ul className="list-disc pl-6 space-y-1">
           <li>出典が取れていない語は、辞典には残していても、検定や「この方言どこの言葉？」の正解としては使いません。</li>

@@ -77,7 +77,7 @@ export default function Page() {
       </P>
       <P>
         Wikipedia「播州弁」は、兵庫・岡山県境の船坂峠が西の端で、峠を越えると岡山弁です。岡山弁は、<Link href="/blog/okayama-bizen-bitchu-mimasaka" className={LINK}>岡山弁の記事</Link>で読めます。
-        神戸の言葉は、播州弁の一部とされていますが、大阪との違いは、<Link href="/blog/kobe-ben-osaka-chigai" className={LINK}>神戸弁と大阪弁を比べた記事</Link>で例文を数えています。
+        神戸の言葉は、播州弁のページでは東播方言の一変種として書かれていますが、大阪との違いは、<Link href="/blog/kobe-ben-osaka-chigai" className={LINK}>神戸弁と大阪弁を比べた記事</Link>で例文を数えています。
       </P>
 
       <H2 id="s2">断定とアクセントで比べると</H2>

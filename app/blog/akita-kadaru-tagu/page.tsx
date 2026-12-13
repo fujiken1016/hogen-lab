@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("akita-kadaru-tagu")!;
 
@@ -78,43 +79,20 @@ export default function Page() {
         このツールは、辞典に載っている語の「見出しの形」と一致した部分だけを置き換えます。
       </P>
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="sr-only">
-            入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">向き</th>
-              <th scope="col" className="py-2 pr-3 font-bold">入れた文</th>
-              <th scope="col" className="py-2 pr-3 font-bold">出力</th>
-              <th scope="col" className="py-2 font-bold whitespace-nowrap">置き換え</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["秋田弁→標準語", "おらもその遊びさかだる", "おれもその遊びさ仲間に入る", "あり"],
-              ["秋田弁→標準語", "かだって", "かだって", "なし"],
-              ["秋田弁→標準語", "袖たぐって手伝ってけれ", "袖たぐって手伝ってけれ", "なし"],
-              ["秋田弁→標準語", "たぐる", "めくりあげる", "あり"],
-              ["秋田弁→標準語", "このわらし、きかねくて大変だ", "このわらし、気が強いくて大変だ", "あり（不自然）"],
-              ["標準語→秋田弁", "仲間に入る", "かだる", "あり"],
-              ["標準語→秋田弁", "めくりあげる", "たぐる", "あり"],
-              ["標準語→秋田弁", "気が強い", "きかね", "あり"],
-            ].map(([dir, input, output, hit]) => (
-              <tr key={dir + input} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{dir}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{input}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{output}</td>
-                <td className="py-2 whitespace-nowrap">{hit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）"
+        heads={["入れた文", "出力", "向き", "置き換え"]}
+        rows={[
+          ["おらもその遊びさかだる", "おれもその遊びさ仲間に入る", "秋田弁→標準語", "あり"],
+          ["かだって", "かだって", "秋田弁→標準語", "なし"],
+          ["袖たぐって手伝ってけれ", "袖たぐって手伝ってけれ", "秋田弁→標準語", "なし"],
+          ["たぐる", "めくりあげる", "秋田弁→標準語", "あり"],
+          ["このわらし、きかねくて大変だ", "このわらし、気が強いくて大変だ", "秋田弁→標準語", "あり（不自然）"],
+          ["仲間に入る", "かだる", "標準語→秋田弁", "あり"],
+          ["めくりあげる", "たぐる", "標準語→秋田弁", "あり"],
+          ["気が強い", "きかね", "標準語→秋田弁", "あり"],
+        ]}
+      />
 
       <H2>表から分かる、ツールの弱いところ</H2>
       <P>

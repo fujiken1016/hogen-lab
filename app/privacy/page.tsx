@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 // AdSense審査要件: Cookie・広告・解析の利用を明記
 export default function PrivacyPage() {
   return (
-    <article className="max-w-2xl mx-auto space-y-6 text-sm leading-relaxed">
+    <article className="max-w-2xl mx-auto space-y-6 text-base leading-relaxed">
       <h1 className="text-3xl font-bold font-display">プライバシーポリシー</h1>
       <p>
         方言ラボ（以下「当サイト」）は、ユーザーの個人情報の保護を重要と考え、以下の方針に基づき運営します。

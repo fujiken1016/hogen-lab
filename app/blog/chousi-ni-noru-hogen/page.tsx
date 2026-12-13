@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { BarFig } from "@/components/BarFig";
 
 const article = getArticle("chousi-ni-noru-hogen")!;
@@ -124,34 +125,11 @@ export default function Page() {
         ]}
       />
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        「調子に乗る」にあたる辞典の語（方言ラボ辞典・2026年11月11日時点）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[560px] text-sm border-collapse">
-          <caption className="sr-only">
-            「調子に乗る」にあたる辞典の語（方言ラボ辞典・2026年11月11日時点）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">方言</th>
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">語</th>
-              <th scope="col" className="py-2 pr-3 font-bold">辞典の意味</th>
-              <th scope="col" className="py-2 font-bold">辞典の用例</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([d, w, m, ex]) => (
-              <tr key={d + w} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{d}</td>
-                <td className="py-2 pr-3 whitespace-nowrap">{w}</td>
-                <td className="py-2 pr-3 min-w-[9em]">{m}</td>
-                <td className="py-2 min-w-[14em]">{ex}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="「調子に乗る」にあたる辞典の語（方言ラボ辞典・2026年11月11日時点）"
+        heads={["方言と語", "辞典の意味", "辞典の用例"]}
+        rows={ROWS.map(([d, w, m, ex]) => [`${d}「${w}」`, m, ex])}
+      />
 
       <H2 id="s2">「おだつ」はどこで使われる？</H2>
       <P>
@@ -205,39 +183,18 @@ export default function Page() {
         max={28}
         unit="方言"
         ariaLabel="「あいつは調子に乗る」を35方言へ変換した結果。意味が通ったのは7方言、意味が壊れたのは0方言、置き換わらなかったのは28方言"
-        caption="図：「あいつは調子に乗る」の変換結果の内訳（35方言・2026年11月12日・自社実測）"
+        caption="図：「あいつは調子に乗る」の変換結果の内訳（35方言・2026年11月12日・自社実測。「置き換わらなかった」には、和歌山弁の「あいつ」だけが置き換わった1方言を含む）"
         items={[
           { label: "意味が通る形に置き換わった", value: 7 },
-          { label: "置き換わらなかった（和歌山の「あいつ」だけの置き換えを含む）", value: 28, dim: true },
+          { label: "置き換わらなかった", value: 28, dim: true },
         ]}
       />
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        「あいつは調子に乗る」の変換結果（2026年11月12日・方言ラボ自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[480px] text-sm border-collapse">
-          <caption className="sr-only">
-            「あいつは調子に乗る」の変換結果（2026年11月12日・方言ラボ自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold">方言</th>
-              <th scope="col" className="py-2 pr-3 font-bold">出力</th>
-              <th scope="col" className="py-2 font-bold whitespace-nowrap">読み</th>
-            </tr>
-          </thead>
-          <tbody>
-            {CONV.map(([d, out, r]) => (
-              <tr key={d} className="border-b border-line align-top">
-                <td className="py-2 pr-3 min-w-[8em]">{d}</td>
-                <td className="py-2 pr-3 min-w-[12em]">{out}</td>
-                <td className="py-2 whitespace-nowrap">{r}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="「あいつは調子に乗る」の変換結果（2026年11月12日・方言ラボ自社実測）"
+        heads={["方言", "出力", "読み"]}
+        rows={CONV.map((r) => [...r])}
+      />
 
       <P>
         2026年11月11日に測ったときは、津軽弁と新潟弁で「調子に乗る」の「調子」だけが、辞典の「あんべ（具合・調子）」に置き換わり、
