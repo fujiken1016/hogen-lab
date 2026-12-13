@@ -5,6 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("tottemo-hogen-henkan")!;
 
@@ -141,32 +142,11 @@ export default function Page() {
         ]}
       />
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        「とても」の置き換え先（2026年11月11日・方言ラボ変換ツールの実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[460px] text-sm border-collapse">
-          <caption className="sr-only">
-            「とても」の置き換え先（2026年11月11日・方言ラボ変換ツールの実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">置き換え先</th>
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">方言数</th>
-              <th scope="col" className="py-2 font-bold">方言</th>
-            </tr>
-          </thead>
-          <tbody>
-            {SAME.map(([w, n, ds]) => (
-              <tr key={w} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{w}</td>
-                <td className="py-2 pr-3 whitespace-nowrap">{n}</td>
-                <td className="py-2">{ds}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="「とても」の置き換え先（2026年11月11日・方言ラボ変換ツールの実測）"
+        heads={["置き換え先", "方言数", "方言"]}
+        rows={SAME}
+      />
 
       <P>
         「ばり」は神戸（兵庫）と福岡・長崎という離れた土地に並びます。
@@ -195,34 +175,12 @@ export default function Page() {
         ]}
       />
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        入れた語ごとの置き換わった方言数（35方言中・2026年11月11日・自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="sr-only">
-            入れた語ごとの置き換わった方言数（35方言中・2026年11月11日・自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">入れた語</th>
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">置き換わった方言数</th>
-              <th scope="col" className="py-2 pr-3 font-bold">置き換え先の例</th>
-              <th scope="col" className="py-2 font-bold">置き換わらない方言</th>
-            </tr>
-          </thead>
-          <tbody>
-            {WORDS.map(([w, n, ex, no]) => (
-              <tr key={w} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{w}</td>
-                <td className="py-2 pr-3 whitespace-nowrap">{n}</td>
-                <td className="py-2 pr-3 min-w-[12em]">{ex}</td>
-                <td className="py-2 min-w-[8em]">{no}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="入れた語ごとの置き換わった方言数（35方言中・2026年11月11日・自社実測）"
+        heads={["入れた語", "置き換わった方言数", "置き換え先の例", "置き換わらない方言"]}
+        short={["", "方言数", "置き換え先の例", "置き換わらない"]}
+        rows={WORDS}
+      />
 
       <P>
         このツールは、辞典の見出し語の意味（語釈）と入力の語が一致したときだけ置き換えます。

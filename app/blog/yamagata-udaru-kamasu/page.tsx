@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("yamagata-udaru-kamasu")!;
@@ -75,24 +76,10 @@ export default function Page() {
         このツールは、辞典に載っている語の「見出しの形」と一致した部分だけを置き換えます。
       </P>
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="sr-only">
-            入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">向き</th>
-              <th scope="col" className="py-2 pr-3 font-bold">入れた文</th>
-              <th scope="col" className="py-2 pr-3 font-bold">出力</th>
-              <th scope="col" className="py-2 font-bold whitespace-nowrap">置き換え</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
+      <CompactTable
+        caption="入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）"
+        heads={["向き", "入れた文", "出力", "置き換え"]}
+        rows={[
               ["山形弁→標準語", "ゴミをうだる", "ゴミを捨てる", "あり"],
               ["山形弁→標準語", "そのゴミ、うだってきてけろ", "そのゴミ、うだってきてください", "一部だけ"],
               ["山形弁→標準語", "おだる", "折る", "あり"],
@@ -101,17 +88,8 @@ export default function Page() {
               ["標準語→山形弁", "捨てる", "うだる", "あり"],
               ["標準語→山形弁", "混ぜる", "混ぜる", "なし"],
               ["標準語→山形弁", "かき混ぜる", "かます", "あり"],
-            ].map(([dir, input, output, hit]) => (
-              <tr key={dir + input} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{dir}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{input}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{output}</td>
-                <td className="py-2 whitespace-nowrap">{hit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            ]}
+      />
 
       <H2>表から分かる、ツールの弱いところ</H2>
       <P>
