@@ -476,7 +476,8 @@ function ShindanPage() {
   // ---------- イントロ ----------
   if (phase === "intro") {
     return (
-      <div className="max-w-3xl mx-auto text-center space-y-5 seigaiha rounded-3xl border border-line px-6 py-8 relative overflow-hidden">
+      <div className="max-w-3xl mx-auto space-y-8">
+      <div className="text-center space-y-5 seigaiha rounded-3xl border border-line px-6 pt-8 pb-12 relative overflow-hidden">
         {/* 背景あしらい: 空と緑 */}
         <Sun className="w-12 top-2 right-3 opacity-90" />
         <Cloud className="w-20 top-9 -left-3 cloud-drift opacity-80" />
@@ -529,7 +530,8 @@ function ShindanPage() {
           </video>
           <figcaption className="text-sm text-sub mt-2 text-center text-balance [word-break:auto-phrase]">診断の流れ（64秒・BGMつき）</figcaption>
         </figure>
-        <ShindanIntro />
+      </div>
+      <ShindanIntro />
       </div>
     );
   }
