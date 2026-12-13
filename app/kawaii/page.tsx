@@ -45,7 +45,7 @@ function KawaiiIntro({ pool }: { pool: number }) {
         },
         {
           t: "2語のうち好きな方をタップ",
-          d: "画面には方言・地方・意味・例文が両方に出ます。意味を読んでから選んでも、音だけで選んでもかまいません。1回戦4試合、準決勝2試合、決勝1試合の全7試合です。",
+          d: "画面には方言・地方・意味が両方に出ます（例文は、選んだあとに勝った語のぶんだけ出ます）。意味を読んでから選んでも、音だけで選んでもかまいません。1回戦4試合、準決勝2試合、決勝1試合の全7試合です。",
         },
         {
           t: "勝った語をひと呼吸おいて見る",
@@ -233,7 +233,7 @@ function KawaiiPage() {
           <div className="flex justify-center gap-1 flex-wrap">
             {["北海道弁", "京都弁", "広島弁", "博多弁", "沖縄方言"].map((d) => {
               const t = typeByDialect(d);
-              return t ? <TypeAvatar key={d} type={t} size={56} /> : null;
+              return t ? <TypeAvatar key={d} type={t} size={50} /> : null;
             })}
           </div>
           <div className="flex items-center justify-center gap-3 text-sm font-bold text-indigo">

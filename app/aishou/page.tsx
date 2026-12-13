@@ -117,7 +117,7 @@ export default function AishouPage() {
     const b = decodeCode(codeB);
     if (!a || !b) {
       track("aishou_error", { reason: !a ? "code_a" : "code_b" });
-      setError(!a ? "1人目のコードが正しくありません" : "2人目のコードが正しくありません");
+      setError(`${!a ? "1人目（あなた）" : "2人目（相手）"}のコードが正しくありません。英数字4文字で入れ直してください（例：0K7G）`);
       setBadField(!a ? "a" : "b");
       const el = !a ? refA.current : refB.current;
       shake(el);
@@ -132,6 +132,11 @@ export default function AishouPage() {
       a: { type: a.type, cluster: a.cluster, level: a.level, label: MASCOT_NAMES[a.type.slug] },
       b: { type: b.type, cluster: b.cluster, level: b.level, label: MASCOT_NAMES[b.type.slug] },
     });
+    // J1577：結果はボタンの下で、スマホでは画面の外に出る。押したのに何も起きないように見えないよう、結果の先頭へ寄せる
+    window.setTimeout(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("aishou-result")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }, 60);
   }
 
   return (
@@ -147,6 +152,12 @@ export default function AishouPage() {
         </p>
       </div>
 
+      <p className="text-center -mt-1">
+        <Link href="/shindan" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text underline underline-offset-2">
+          コードがまだない人は、2分の診断で発行する →
+        </Link>
+      </p>
+
       <div className="card p-6 space-y-4">
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
@@ -158,8 +169,12 @@ export default function AishouPage() {
               onChange={(e) => {
                 setCodeA(e.target.value.toUpperCase());
                 if (badField === "a") setBadField(null);
+                setError("");
               }}
-              placeholder="例: 0K7M"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && codeA.trim() && codeB.trim()) check();
+              }}
+              placeholder="例: 0K7G"
               maxLength={6}
               autoCapitalize="characters"
               autoCorrect="off"
@@ -178,8 +193,12 @@ export default function AishouPage() {
               onChange={(e) => {
                 setCodeB(e.target.value.toUpperCase());
                 if (badField === "b") setBadField(null);
+                setError("");
               }}
-              placeholder="例: 9QAB"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && codeA.trim() && codeB.trim()) check();
+              }}
+              placeholder="例: 0P13"
               maxLength={6}
               autoCapitalize="characters"
               autoCorrect="off"
@@ -198,22 +217,19 @@ export default function AishouPage() {
         <button onClick={check} disabled={!codeA.trim() || !codeB.trim()} className="btn-primary w-full py-3.5">
           💞 相性を鑑定する
         </button>
-        <p className="text-sm text-sub text-center">
-          コードを持っていない人は、2分の診断で発行できます（結果画面に表示されます）
-        </p>
-        <p className="text-center">
-          <Link href="/shindan" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
-            → 2分の診断でコードを発行する
-          </Link>
-        </p>
       </div>
 
       {pair && (
+        <div id="aishou-result" className="scroll-mt-20">
         <CompatCard
           a={pair.a}
           b={pair.b}
           shareUrl={typeof window !== "undefined" ? `${window.location.origin}/aishou` : "https://hogen.mainichi-lab.com/aishou"}
         />
+        <p className="text-sm text-sub leading-relaxed mt-3">
+          ※ この相性は、方言タイプ診断のコードから計算した読みものです。ふたりの仲の良し悪しを決めるものではありません。
+        </p>
+        </div>
       )}
       <AishouIntro />
       <PageDates route="/aishou" type="WebApplication" name="方言相性診断 | 方言ラボ" />
