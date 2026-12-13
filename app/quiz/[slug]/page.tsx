@@ -413,7 +413,7 @@ export default async function QuizDialectPage({ params }: Props) {
                   )}
                   {syn.length > 0 && (
                     <p className="text-sm text-sub leading-relaxed break-words">
-                      同じ意味の語を、辞典はこの方言にも収録：
+                      他の方言にある同じ意味の語（辞典）：
                       {syn.map((s) => `${s.dialect}「${s.word}」`).join("・")}
                     </p>
                   )}
