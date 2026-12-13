@@ -156,7 +156,12 @@ export default function CharPage() {
             background: `radial-gradient(ellipse 90% 70% at 50% 20%, ${heroColor.body}55, transparent), linear-gradient(168deg, ${heroColor.dark} 0%, #182A3E 90%)`,
           }}
         >
-          <p className="text-gold text-sm font-bold tracking-widest">CHARACTER FILE No.{String(idx + 1).padStart(2, "0")}</p>
+          {/* J1593：金・橙のキャラでは金色の文字が背景に溶ける（実測 1.3:1）ため、濃紺の帯の上に置く */}
+          <p>
+            <span className="inline-block rounded-full bg-[#182A3E]/80 px-3 py-0.5 text-gold text-sm font-bold tracking-widest">
+              CHARACTER FILE No.{String(idx + 1).padStart(2, "0")}
+            </span>
+          </p>
           <div className="flex justify-center anim-pop">
             <TypeAvatar type={type} size={190} dance bg />
           </div>
@@ -299,7 +304,7 @@ export default function CharPage() {
               onClick={toTool("translate", "cruise", tSlug)}
               className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
             >
-              🔤 {type.dialect} 変換（標準語⇔{type.dialect}）
+              🔤 {type.dialect} 変換<span className="whitespace-nowrap">（標準語⇔{type.dialect}）</span>
               <span aria-hidden className="text-sub shrink-0">›</span>
             </Link>
           )}

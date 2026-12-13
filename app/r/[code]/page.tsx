@@ -51,14 +51,22 @@ export default function ResultViewPage() {
           <span className="sparkle text-2xl" style={{ top: "14%", left: "12%" }}>✦</span>
           <span className="sparkle text-lg" style={{ top: "28%", right: "10%", animationDelay: "0.9s" }}>✦</span>
           <span className="sparkle text-xl" style={{ top: "68%", right: "16%", animationDelay: "0.4s" }}>✧</span>
-          <p className="text-gold text-sm font-bold tracking-widest">
-            {isSelf ? "YOUR HOGEN TYPE" : "FRIEND'S HOGEN TYPE"}
+          {/* J1593：金・橙のキャラでは金色の文字が背景に溶ける（実測 1.3:1・2.6:1）ため、濃紺の帯の上に置く */}
+          <p>
+            <span className="inline-block rounded-full bg-[#182A3E]/80 px-3 py-0.5 text-gold text-sm font-bold tracking-widest">
+              {isSelf ? "YOUR HOGEN TYPE" : "FRIEND'S HOGEN TYPE"}
+            </span>
           </p>
           <div className="flex justify-center anim-pop">
             <TypeAvatar type={type} size={140} dance />
           </div>
-          <p className="text-gold text-sm font-bold">
-            {type.dialect}タイプ × {archetype.label}・{LEVEL_LABELS[level - 1]}
+          <p>
+            <span className="inline-block rounded-2xl bg-[#182A3E]/80 px-3 py-1 text-gold text-sm font-bold">
+              <span className="whitespace-nowrap">{type.dialect}タイプ ×</span>{" "}
+              <span className="whitespace-nowrap">
+                {archetype.label}・{LEVEL_LABELS[level - 1]}
+              </span>
+            </span>
           </p>
           <h1 className="leading-tight px-2 text-3xl">
             <span className="block text-sm text-white/80 font-bold tracking-[0.15em] mb-1">— {personaMod} —</span>
