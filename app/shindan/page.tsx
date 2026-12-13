@@ -247,6 +247,8 @@ function ShindanPage() {
   const [picks, setPicks] = useState<Record<string, number>>({});
   const [friendType, setFriendType] = useState<DialectType | null>(null);
   const [freeOpen, setFreeOpen] = useState(false);
+  // J1561：途中の「↻」を1回押しただけで回答が全部消えないよう、2問目以降は確認を挟む
+  const [askRestart, setAskRestart] = useState(false);
   const [freeText, setFreeText] = useState("");
   const [freeInputs, setFreeInputs] = useState<FreeInput[]>([]);
   const [slot, setSlot] = useState(0); // ドラムロール中のスロット演出
@@ -272,6 +274,7 @@ function ShindanPage() {
   const answerLock = useRef(false);
   useEffect(() => {
     answerLock.current = false;
+    setAskRestart(false);
   }, [current]);
   // 安全網: 万一indexが総問数を超えたら結果へ（バッチ更新の競合対策）
   useEffect(() => {
@@ -316,6 +319,7 @@ function ShindanPage() {
 
   function start() {
     track("shindan_start");
+    setAskRestart(false);
     // 再診断: 前回の友達コード鑑定やコピー状態も含めて全リセット
     setFriendCode("");
     setFriendCodeError("");
@@ -589,8 +593,9 @@ function ShindanPage() {
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={start}
+            onClick={() => (index > 0 ? setAskRestart((v) => !v) : start())}
             aria-label="最初からやり直す"
+            aria-expanded={index > 0 ? askRestart : undefined}
             className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub transition-colors hover:text-primary-text"
           >
             ↻
@@ -611,6 +616,19 @@ function ShindanPage() {
             {index + 1} / {TOTAL_Q}
           </span>
         </div>
+        {askRestart && index > 0 && (
+          <div role="alert" className="card p-4 space-y-3 text-center">
+            <p className="text-sm font-bold">ここまでの回答は消えます。最初からやり直しますか？</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button onClick={() => setAskRestart(false)} className="btn-secondary min-h-[48px] font-bold">
+                続ける
+              </button>
+              <button onClick={start} className="btn-primary min-h-[48px] font-bold">
+                やり直す
+              </button>
+            </div>
+          </div>
+        )}
         <div className="card p-6 space-y-4">
           <p className="text-sm font-bold text-sub">
             {q.kind === "phrase" ? "ふだんの言い方に近いものを選んでください" : "深く考えず、直感で選んでください"}

@@ -6,7 +6,7 @@
 // 既存の TranslateTool には触っていない（個別ページの挙動を変えないため）。
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { STANDARD } from "@/lib/data";
 import { shake } from "@/lib/shake";
 import { track } from "@/lib/ga";
@@ -44,6 +44,15 @@ export default function RegionTranslateTool({
   // 空のまま押しても「反応なし」にしない（J926・K83）：文・赤枠・シェイク（0.4秒・左右6px）で返す
   const [warn, setWarn] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // J1561：結果が画面の下に出て「押しても変わらない」ように見えるので、結果の先頭へ寄せる（視差効果を減らす設定は守る）
+  const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!runId) return;
+    const el = resultRef.current;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.55) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [runId]);
 
   function run() {
     if (!text.trim()) {
@@ -168,7 +177,7 @@ export default function RegionTranslateTool({
       </div>
 
       {rows && (
-        <div key={runId} className="space-y-3 anim-pop" aria-live="polite">
+        <div key={runId} ref={resultRef} className="space-y-3 anim-pop scroll-mt-20" aria-live="polite">
           <p className="text-sm text-sub text-center">
             {shown.mode === "to"
               ? `${rows.length}方言に変換しました（置き換えた語は合計${totalHits}語）`

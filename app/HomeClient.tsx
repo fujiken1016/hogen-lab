@@ -86,7 +86,7 @@ export default function HomeClient() {
         {/* 背景あしらい: 空と緑（コンテンツより先に描いて背面に） */}
         <Sun className="w-14 sm:w-16 -top-4 right-0 md:right-6" />
         <Cloud className="w-24 top-8 right-[34%] cloud-drift opacity-90 max-md:hidden" />
-        <Cloud className="w-16 -top-2 left-[40%] cloud-drift opacity-70" style={{ animationDelay: "1.8s" }} />
+        <Cloud className="w-16 -top-2 left-[40%] cloud-drift opacity-70 max-md:hidden" style={{ animationDelay: "1.8s" }} />
         {/* モバイルはキャラ列と重なるため木・茂みは置かない（雲と太陽のみ） */}
         <div className="space-y-5">
           <p className="text-primary-text font-bold tracking-[0.25em] text-sm">

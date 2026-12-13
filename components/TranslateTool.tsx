@@ -8,7 +8,7 @@
 // 置き換えたのは辞典に載っている語だけ。語尾・活用はそのまま残し、何を置き換えたかを必ず見せる。
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ShareBar from "@/components/ShareBar";
 import VoiceBox from "@/components/VoiceBox";
 import { DIALECTS, STANDARD, speak, unlockBadge } from "@/lib/data";
@@ -51,6 +51,18 @@ export default function TranslateTool({
   const [warn, setWarn] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const pairRef = useRef<HTMLDivElement>(null);
+  // J1561：スマホでは結果カードが画面の下（ボタンの下）に出るので、押しても何も起きないように見える。
+  // 変換のたびに結果の先頭まで滑らかに寄せる（OSの「視差効果を減らす」を守る）。凍結面は従来どおり動かさない。
+  const resultRef = useRef<HTMLDivElement>(null);
+  const [shownText, setShownText] = useState("");
+  useEffect(() => {
+    if (!runId || frozen) return;
+    const el = resultRef.current;
+    if (!el) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.55) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [runId, frozen]);
 
   function run() {
     if (enhanced) {
@@ -67,15 +79,22 @@ export default function TranslateTool({
       setWarn("");
     }
     if (!text.trim() || from === to) return;
-    const r = convert(text, from, to);
+    runWith(from, to);
+  }
+
+  function runWith(f: string, t: string) {
+    const r = convert(text, f, t, { extras: !frozen });
+    setFrom(f);
+    setTo(t);
     setResult(r);
-    setShownPair({ from, to });
+    setShownPair({ from: f, to: t });
+    setShownText(text);
     setRunId((n) => n + 1);
     if (r.hits.length > 0) unlockBadge("translate_first");
     track("translate_run", {
-      from,
-      to,
-      dialect: dialect ?? (to === STANDARD ? from : to),
+      from: f,
+      to: t,
+      dialect: dialect ?? (t === STANDARD ? f : t),
       hits: r.hits.length,
       fixed_dialect: dialect ?? "",
     });
@@ -87,6 +106,13 @@ export default function TranslateTool({
     if (result) setText(result.output);
     setResult(null);
   }
+
+  // J1561：置き換えが0語だったとき、向きを逆にすれば置き換わるか（方言の文を標準語→方言のまま入れた人を助ける）
+  const reverseTry = useMemo(() => {
+    if (frozen || !result || result.hits.length > 0 || !shownText.trim()) return null;
+    const r = convert(shownText, shownPair.to, shownPair.from, { extras: true });
+    return r.hits.length > 0 ? r : null;
+  }, [frozen, result, shownText, shownPair]);
 
   const url = dialect && slug ? `${BASE}/translate/${slug}` : `${BASE}/translate`;
   // 変換結果はユーザー自身の文＝伏せる意味がないので、そのまま短く貼れる形にする
@@ -174,14 +200,14 @@ export default function TranslateTool({
 
         {enhanced ? (
           <button
-            onClick={run}
+            onClick={() => run()}
             aria-disabled={!text.trim() || from === to}
             className="btn-primary w-full min-h-[48px] aria-disabled:opacity-40 aria-disabled:cursor-not-allowed"
           >
             {to}に変換する
           </button>
         ) : (
-          <button onClick={run} disabled={!text.trim() || from === to} className="btn-primary w-full min-h-[48px]">
+          <button onClick={() => run()} disabled={!text.trim() || from === to} className="btn-primary w-full min-h-[48px]">
             {to}に変換する
           </button>
         )}
@@ -193,6 +219,8 @@ export default function TranslateTool({
         )}
       </div>
 
+      {result && (
+      <div ref={resultRef} className="scroll-mt-20 space-y-4">
       {result && result.hits.length > 0 && !frozen && (
         <div key={runId} className="card p-5 space-y-3 anim-pop">
           <div className="flex items-center gap-2 flex-wrap">
@@ -264,6 +292,25 @@ export default function TranslateTool({
               ))}
             </ul>
           </div>
+
+          {result.extras && result.extras.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xl font-bold">辞典にあった、ほかの語</h3>
+              <p className="text-sm text-sub">文は書き換えず、意味だけ載せています。</p>
+              <ul className="space-y-2">
+                {result.extras.map((x) => (
+                  <li key={x.word} className="bg-paper border border-line rounded-xl px-3 py-2 text-sm">
+                    <div className="break-words">
+                      <b className="text-primary-text">{x.word}</b>
+                      <span className="text-sub mx-1.5">＝</span>
+                      <span>{x.meaning}</span>
+                    </div>
+                    {x.example && <div className="text-sm text-sub break-words mt-0.5">用例：{x.example}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <p className="text-sm text-sub leading-relaxed bg-paper border border-line rounded-xl p-3">
             ※ 辞典に収録されている語だけを置き換えています。語尾や活用は変換していないため、
@@ -360,8 +407,40 @@ export default function TranslateTool({
         <div key={runId} className="card p-5 space-y-3 anim-pop">
           <div className="chip bg-gold/20 text-ink">置き換えなし</div>
           <p className="text-sm font-bold leading-relaxed">
-            この文には、{shownPair.to}の辞典に収録されている語が含まれていませんでした。
+            {result.extras && result.extras.length > 0
+              ? `この文には、置き換えられる語はありませんでしたが、${shownPair.from}の辞典にある語が見つかりました。`
+              : `この文には、${shownPair.to}の辞典に収録されている語が含まれていませんでした。`}
           </p>
+          {result.extras && result.extras.length > 0 && (
+            <ul className="space-y-2">
+              {result.extras.map((x) => (
+                <li key={x.word} className="bg-paper border border-line rounded-xl px-3 py-2 text-sm">
+                  <div className="break-words">
+                    <b className="text-primary-text">{x.word}</b>
+                    <span className="text-sub mx-1.5">＝</span>
+                    <span>{x.meaning}</span>
+                  </div>
+                  {x.example && <div className="text-sm text-sub break-words mt-0.5">用例：{x.example}</div>}
+                </li>
+              ))}
+            </ul>
+          )}
+          {reverseTry && (
+            <div className="rounded-xl border border-primary/40 bg-primary/5 p-3 space-y-2">
+              <p className="text-sm font-bold leading-relaxed">
+                {shownPair.to}の文なら、向きを逆にすると{reverseTry.hits.length}語を{shownPair.from}に置き換えられます。
+              </p>
+              <button
+                onClick={() => {
+                  track("translate_reverse_hint", { dialect: dialect ?? shownPair.to });
+                  runWith(shownPair.to, shownPair.from);
+                }}
+                className="btn-primary w-full min-h-[48px]"
+              >
+                ⇄ {shownPair.to} → {shownPair.from} に変換する
+              </button>
+            </div>
+          )}
           <p className="text-sm text-sub leading-relaxed">
             方言ラボの変換は、辞典に載っている語だけを置き換えるしくみです（AIが文を作り直すことはしません）。
             収録語が入っていない文は、そのままの形で返します。
@@ -384,6 +463,9 @@ export default function TranslateTool({
             </div>
           )}
         </div>
+      )}
+
+      </div>
       )}
 
       {/* 変換が終わってからだけ出す。冒頭・途中には割り込ませない */}

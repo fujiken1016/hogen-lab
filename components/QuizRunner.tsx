@@ -28,6 +28,9 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [logs, setLogs] = useState<Log[]>([]);
   const lock = useRef(false);
+  // J1561：回答後の解説が、画面の下に貼り付く「次の問題へ」に隠れて用例まで読めないので、解説の下端が見える位置まで寄せる
+  const explainRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
 
   const correct = logs.filter((l) => l.picked === l.q.answer).length;
   const q = questions[index];
@@ -46,6 +49,28 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
       delete el.dataset.quizPhase;
     };
   }, [phase]);
+
+  useEffect(() => {
+    if (picked === null) return;
+    // 解説の登場アニメ（0.55秒）が終わってから測り、念のためもう一度測る
+    const fix = () => {
+      const el = explainRef.current;
+      if (!el) return;
+      const limit = (nextRef.current?.getBoundingClientRect().top ?? window.innerHeight - 64) - 12;
+      const gap = el.getBoundingClientRect().bottom - limit;
+      if (gap <= 0) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: gap, behavior: reduce ? "auto" : "smooth" });
+    };
+    const t1 = window.setTimeout(fix, 700);
+    const t2 = window.setTimeout(fix, 1400);
+    const t3 = window.setTimeout(fix, 2200);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [picked, index]);
 
   function start() {
     track("quiz_start", { dialect, dialect_slug: slug });
@@ -268,6 +293,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
         {picked !== null && (
           <div className="space-y-3">
             <div
+              ref={explainRef}
               className={`text-sm rounded-xl p-3 anim-pop border ${
                 picked === q.answer ? "border-green-500/50 bg-green-50" : "border-indigo/40 bg-indigo/5"
               }`}
@@ -286,7 +312,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
               )}
             </div>
             {/* J1454: 回答後は「次へ」を画面の下端に寄せて、スクロールしなくても押せるようにする（Duolingo の「続ける」型・固定は1本だけ） */}
-            <button onClick={next} className="btn-primary sticky bottom-3 z-10 w-full min-h-[52px]">
+            <button ref={nextRef} onClick={next} className="btn-primary sticky bottom-3 z-10 w-full min-h-[52px]">
               {isLast ? "結果を見る" : "次の問題へ"}
             </button>
           </div>

@@ -41,6 +41,9 @@ export type Hit = {
 /** 出力を「そのまま残した部分」と「置き換えた部分」に分けたもの（ハイライト表示用） */
 export type Segment = { text: string; hit?: Hit };
 
+/** 置き換えはしていないが、入力の中に辞典の語があった（意味だけ見せる）。J1561 */
+export type Extra = { word: string; meaning: string; example: string; dict: string };
+
 export type ConvertResult = {
   /** 変換後の文（プレーンテキスト。読み上げ・シェア用） */
   output: string;
@@ -48,6 +51,8 @@ export type ConvertResult = {
   hits: Hit[];
   /** 1語も置き換えられなかったときに出す「この方言で使える語」の例 */
   suggestions: { input: string; output: string; meaning: string }[];
+  /** convert(..., { extras: true }) のときだけ入る。方言→標準語で、置き換えなかった辞典の語（意味つき） */
+  extras?: Extra[];
 };
 
 type IndexEntry = {
@@ -339,10 +344,42 @@ function protectedAt(text: string, i: number): string | null {
 }
 
 /**
+ * 方言→標準語のとき、置き換えなかった辞典の語（「どさ＝どこへ行くの？」のように、意味が長い・文の形の語）を
+ * 入力の中から探して意味だけ返す。文は書き換えない（「どさ行ぐの」→「どこへ行くの行ぐの」のような崩れを避ける）。J1561
+ * 2字だけのひらがなは語の途中に当たりやすいので、左が文字で続かない（文頭・記号・漢字）ときだけ拾う。
+ */
+function extrasFor(text: string, from: string, spans: [number, number][]): Extra[] {
+  const found: { at: number; x: Extra }[] = [];
+  const taken: [number, number][] = [...spans];
+  const cands = wordsOf(from)
+    .map((w) => ({ w, key: w.word.replace(/^[〜～]+/, "") }))
+    .filter((c) => c.key.length >= 2 && !/[〜～]/.test(c.key))
+    .sort((a, b) => b.key.length - a.key.length);
+  for (const { w, key } of cands) {
+    let pos = 0;
+    while (pos < text.length) {
+      const at = text.indexOf(key, pos);
+      if (at < 0) break;
+      pos = at + 1;
+      const end = at + key.length;
+      if (taken.some(([s, e]) => at < e && end > s)) continue;
+      if (key.length <= SHORT_KEY_MAX && SHORT_HIRA_RE.test(key)) {
+        if (KANA_RE.test(text[at - 1] ?? "") || insideStandardWord(text, at, key.length)) continue;
+      }
+      if (found.some((f) => f.x.word === key)) break;
+      taken.push([at, end]);
+      found.push({ at, x: { word: key, meaning: w.meaning, example: w.example ?? "", dict: from } });
+      break;
+    }
+  }
+  return found.sort((a, b) => a.at - b.at).map((f) => f.x).slice(0, 8);
+}
+
+/**
  * 本体。最長一致で左から走査し、辞典に載っている語だけを置き換える。
  * 置き換えた位置は飛ばすので、置換結果に再度置換がかかることはない。
  */
-export function convert(text: string, from: string, to: string): ConvertResult {
+export function convert(text: string, from: string, to: string, opts?: { extras?: boolean }): ConvertResult {
   const idx = indexFor(from, to);
 
   // 入力が丸ごと「ありがとう」「疲れた」のような標準語のひとことなら、その方言の言い方をそのまま返す
@@ -359,6 +396,7 @@ export function convert(text: string, from: string, to: string): ConvertResult {
   }
   const segments: Segment[] = [];
   const hits: Hit[] = [];
+  const spans: [number, number][] = [];
   let plain = "";
   let buffer = "";
 
@@ -421,6 +459,7 @@ export function convert(text: string, from: string, to: string): ConvertResult {
       segments.push({ text: matched.entry.target, hit });
       hits.push(hit);
       plain += matched.entry.target;
+      spans.push([i, i + matched.key.length]);
       i += matched.key.length;
     } else {
       buffer += text[i];
@@ -430,12 +469,14 @@ export function convert(text: string, from: string, to: string): ConvertResult {
   }
   flush();
 
-  return {
+  const res: ConvertResult = {
     output: plain,
     segments,
     hits,
     suggestions: hits.length === 0 ? suggestionsFrom(idx, 6) : [],
   };
+  if (opts?.extras && to === STANDARD && from !== STANDARD) res.extras = extrasFor(text, from, spans);
+  return res;
 }
 
 /** 収録語数（「この方言は◯語から探しています」の表示用） */
