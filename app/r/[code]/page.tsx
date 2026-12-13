@@ -65,7 +65,7 @@ export default function ResultViewPage() {
             <span className={`font-display font-bold text-goldgrad tracking-tight ${MASCOT_NAMES[type.slug].length >= 8 ? "text-3xl sm:text-5xl" : "text-4xl sm:text-5xl"}`}>
               {MASCOT_NAMES[type.slug]}
             </span>
-            <span className="text-sm align-top text-white/60 ml-1">ⓒ</span>
+            <span className="inline-block w-0 whitespace-nowrap relative left-1 text-sm align-top text-white/60">ⓒ</span>
           </h1>
           <p className="text-sm opacity-90">
             {type.emoji} {type.tagline}
