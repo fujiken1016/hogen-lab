@@ -258,7 +258,7 @@ function KurabePage() {
 
   // ───────── 全国一覧 ─────────
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-3xl mx-auto space-y-5 typo-ja">
       <div className="text-center space-y-2">
         <p className="text-sm text-sub tracking-widest">全国方言くらべ</p>
         <h1 className="font-display font-bold text-2xl sm:text-3xl">「{phraseKey}」は、どう言う？</h1>

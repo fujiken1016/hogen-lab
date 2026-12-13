@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import JaPhrase from "@/components/JaPhrase";
 import CtaRescan from "@/components/CtaRescan";
 import SiteFooter from "@/components/SiteFooter";
+import MainShell from "@/components/MainShell";
 import "./globals.css";
 
 // next/font/google はTurbopackの内部モジュール解決不具合でビルドが壊れるため、
@@ -74,7 +75,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/cta-tokens.css?v=20261204" />
         <Header />
         <JaPhrase />
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6">{children}</main>
+        <MainShell>{children}</MainShell>
         <SiteFooter />
       </body>
     </html>

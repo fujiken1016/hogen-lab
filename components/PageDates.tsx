@@ -1,3 +1,4 @@
+import { isFrozenPath } from "@/lib/ab_frozen";
 import { SITE, jpDate, pageDates } from "@/lib/page_dates";
 
 /**
@@ -45,7 +46,23 @@ export function PageDates({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
       />
-      {!jsonLdOnly && (
+      {!jsonLdOnly && !isFrozenPath(route) && (
+        // J1557：日付の途中（「12／月12日」）で折れていた。公開と最終更新を塊にして、折り返すのは塊の間だけにする
+        <p className="text-sm text-sub text-center mt-8 mb-1 leading-relaxed">
+          <span className="inline-block">
+            公開：<time dateTime={d.published}>{jpDate(d.published)}</time>
+          </span>
+          {d.modified !== d.published && (
+            <>
+              {" "}
+              <span className="inline-block">
+                最終更新：<time dateTime={d.modified}>{jpDate(d.modified)}</time>
+              </span>
+            </>
+          )}
+        </p>
+      )}
+      {!jsonLdOnly && isFrozenPath(route) && (
         <p className="text-sm text-sub text-center mt-8 mb-1 leading-relaxed">
           公開：<time dateTime={d.published}>{jpDate(d.published)}</time>
           {d.modified !== d.published && (

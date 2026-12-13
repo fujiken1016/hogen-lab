@@ -209,7 +209,7 @@ function DokoPage() {
           >
             <source src="/video/hogen-doko-quiz/hogen-doko-quiz.mp4" type="video/mp4" />
           </video>
-          <figcaption className="text-sm text-sub mt-2 text-center">遊ぶとこうなります（64秒・BGMつき）</figcaption>
+          <figcaption className="text-sm text-sub mt-2 text-center text-balance [word-break:auto-phrase]">遊ぶとこうなります（64秒・BGMつき）</figcaption>
         </figure>
         <DokoIntro pool={POOL_WORDS} dialects={POOL_DIALECTS} />
       </div>

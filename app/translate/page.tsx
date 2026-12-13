@@ -71,7 +71,10 @@ export default function TranslatePage() {
       </p>
 
       <section className="space-y-3">
-        <h2 className="font-bold text-2xl text-center">方言を選んで変換する（「○○弁 変換」の個別ページ）</h2>
+        <div className="text-center space-y-1">
+          <h2 className="font-bold text-2xl">方言を選んで変換する</h2>
+          <p className="text-sm text-sub">「○○弁 変換」の個別ページに進みます</p>
+        </div>
         {groups.map((g) => (
           <div key={g.region} className="card p-4 space-y-2">
             <h3 className="text-xl font-bold text-sub">{g.region}</h3>

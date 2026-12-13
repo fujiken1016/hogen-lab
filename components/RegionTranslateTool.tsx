@@ -135,7 +135,7 @@ export default function RegionTranslateTool({
             rows={4}
             maxLength={500}
             aria-invalid={!!warn && !text.trim() ? true : undefined}
-            className={warn && !text.trim() ? "input-base resize-none field-bad" : "input-base resize-none"}
+            className={warn && !text.trim() ? "input-base input-lg resize-none field-bad" : "input-base input-lg resize-none"}
           />
         </div>
 

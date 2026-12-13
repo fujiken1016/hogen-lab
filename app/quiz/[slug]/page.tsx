@@ -296,7 +296,7 @@ export default async function QuizDialectPage({ params }: Props) {
           <p className="text-sm text-sub leading-relaxed">{aliasSentence(dialect, area)}</p>
         )}
         <p className="text-sm text-sub leading-relaxed">
-          辞典には{dialect}を{wordCount}語収録。{questions.length}問中{verified}問が出典照合済みの語です。
+          辞典には{dialect}を<span className="whitespace-nowrap">{wordCount}語</span>収録。<span className="whitespace-nowrap">{questions.length}問中{verified}問</span>が出典照合済みの語です。
         </p>
         <div className="stats">
           <div className="stat"><b>{wordCount}語</b><span>辞典に収録</span></div>

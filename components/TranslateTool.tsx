@@ -166,7 +166,10 @@ export default function TranslateTool({
           rows={4}
           maxLength={500}
           aria-invalid={enhanced && !!warn && !text.trim() ? true : undefined}
-          className={enhanced && warn && !text.trim() ? "input-base resize-none field-bad" : "input-base resize-none"}
+          className={
+            (enhanced && warn && !text.trim() ? "input-base resize-none field-bad" : "input-base resize-none") +
+            (enhanced && !frozen ? " input-lg" : "")
+          }
         />
 
         {enhanced ? (

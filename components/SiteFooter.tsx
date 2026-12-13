@@ -46,7 +46,11 @@ export default function SiteFooter() {
       <div className="max-w-5xl mx-auto px-4 pt-5 pb-4 space-y-3 text-center">
         <div className="flex flex-col items-center gap-2 text-sm text-sub">
           <span className="hanko !w-8 !h-8 !text-base">方</span>
-          <span className="max-w-[22rem] text-balance leading-relaxed">方言ラボ — あなたの言葉は、何弁？　ふるさとの言葉を遊んで学ぶ</span>
+          <span className="max-w-[22rem] text-balance leading-relaxed">
+            {/* J1557：「何/弁？」で割れていた。句ごとに塊にして、折り返すのは句の切れ目だけにする */}
+            <span className="inline-block">方言ラボ — あなたの言葉は、何弁？</span>{" "}
+            <span className="inline-block">ふるさとの言葉を遊んで学ぶ</span>
+          </span>
         </div>
         <p className="text-sm text-sub leading-relaxed max-w-xl mx-auto">
           辞書データは方言辞典サイト・自治体公開資料・Wikipedia/Wiktionary（CC BY-SA）等を参照して独自に編集したものです。
