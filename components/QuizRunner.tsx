@@ -15,6 +15,8 @@ import ShareBar from "@/components/ShareBar";
 import { shuffle, unlockBadge } from "@/lib/data";
 import { track } from "@/lib/ga";
 import { AnnotatedQ, annotatedQuiz, quizSlug } from "@/lib/quiz_meta";
+import { translateDialectOf, translateSlug } from "@/lib/translate_meta";
+import { isFrozenTranslate } from "@/lib/ab_frozen";
 import { marks, shareBlock } from "@/lib/share_text";
 
 type PlayQ = AnnotatedQ & { order: number[] };
@@ -22,6 +24,8 @@ type Log = { q: PlayQ; picked: number };
 
 export default function QuizRunner({ dialect }: { dialect: string }) {
   const slug = quizSlug(dialect) ?? "";
+  const tSlugRaw = translateSlug(dialect);
+  const tSlug = tSlugRaw && translateDialectOf(tSlugRaw) && !isFrozenTranslate(tSlugRaw) ? tSlugRaw : undefined;
   const [phase, setPhase] = useState<"intro" | "play" | "done">("intro");
   const [questions, setQuestions] = useState<PlayQ[]>([]);
   const [index, setIndex] = useState(0);
@@ -182,6 +186,16 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
             </Link>
           </div>
           <ShareBar text={shareText} url={url} block={shareBlockText} compact />
+          {/* J1567：結果の次の行動が「もう一度」「ほかの検定」しか無かった。同じ方言の変換ツールへの入口を1本足す（A/B 凍結面の京都弁・大阪弁へは送らない） */}
+          {tSlug && (
+            <Link
+              href={`/translate/${tSlug}`}
+              onClick={() => track("quiz_to_translate", { dialect, dialect_slug: slug })}
+              className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text underline underline-offset-2"
+            >
+              {dialect}に変換してみる →
+            </Link>
+          )}
         </div>
 
         {/* 結果は自動で流さず、自分のペースで読み返せるように全問残す */}

@@ -99,6 +99,14 @@ const STOP_GLOSS = new Set([
 const MIN_KEY = 2;
 const MAX_KEY = 12;
 
+/** A/B 凍結面の方言名（lib/ab_frozen.ts の kyoto・kansai に対応する京都弁・大阪弁）。判定が終わったら空にしてよい（J1564）。
+ *  変換先だけでなく変換元でも、この方言の変換結果は判定が終わるまで変えない（J1567） */
+const AB_FROZEN_TO: ReadonlySet<string> = new Set(["京都弁", "大阪弁"]);
+
+/** 程度を表す語／その両義をもつ「疲れた・しんどい」系の語（「えらい」の読み分けに使う）。J1567 */
+const INTENSIFIERS: ReadonlySet<string> = new Set(["とても", "すごく", "非常に", "たいへん", "かなり", "ずいぶん"]);
+const TIRED_GLOSSES: ReadonlySet<string> = new Set(["疲れた", "しんどい", "つらい", "大変だ", "きつい"]);
+
 /**
  * 辞典の「意味」欄から、標準語の見出し語を取り出す。
  * 例: "（手が）届く" → ["届く"] / "てこずる、手を焼く" → ["てこずる", "手を焼く"]
@@ -162,6 +170,9 @@ function buildIndex(from: string, to: string): Map<string, IndexEntry> {
       const g = glossesOf(w.meaning);
       const target = g[0];
       if (!target) continue;
+      // J1567：語尾にくっつく依頼の語（南部弁「けろ＝してください」）は、文に置くと「食ってけろ→食ってしてください」と
+      // 文法が壊れる。置換せず、意味だけ「辞典にあった、ほかの語」に出す（凍結面の京都弁・大阪弁は従来どおり）。
+      if (/^して(ください|くれ|あげ)/.test(target) && !AB_FROZEN_TO.has(from)) continue;
       addKey(map, w.word, {
         target,
         meaning: w.meaning,
@@ -375,9 +386,6 @@ function extrasFor(text: string, from: string, spans: [number, number][]): Extra
   return found.sort((a, b) => a.at - b.at).map((f) => f.x).slice(0, 8);
 }
 
-/** A/B 凍結面の変換先（lib/ab_frozen.ts の kyoto・kansai に対応する方言名）。判定が終わったら空にしてよい（J1564） */
-const AB_FROZEN_TO: ReadonlySet<string> = new Set(["京都弁", "大阪弁"]);
-
 /**
  * 本体。最長一致で左から走査し、辞典に載っている語だけを置き換える。
  * 置き換えた位置は飛ばすので、置換結果に再度置換がかかることはない。
@@ -433,6 +441,29 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
     // その場合は「ありがとう」を替えない（後ろの「ございます」を方言が持っていればそちらだけ置き換わる＝「ありがとうがんす」）。
     // 🔴 A/B 凍結面（/translate/kyoto・kansai ＝ 京都弁・大阪弁。lib/ab_frozen.ts）の変換結果は判定が終わるまで変えない。
     if (matched && matched.key === "ありがとう" && !AB_FROZEN_TO.has(to) && text.startsWith("ござい", i + matched.key.length)) matched = null;
+    // J1567：ひらがな1〜2字の短い見出し（阿波弁「がい」＝気が強い 等）が、すぐ後ろから始まる長い辞典の語にまたがって当たると、
+    // 長い語が壊れる（「本がいんぐりちんぐり」→「本気が強いんぐりちんぐり」）。重なる長い語があるときは短い方を当てない。
+    if (
+      matched &&
+      matched.entry.own &&
+      from !== STANDARD &&
+      !AB_FROZEN_TO.has(from) &&
+      matched.key.length <= SHORT_KEY_MAX &&
+      SHORT_HIRA_RE.test(matched.key)
+    ) {
+      const endAt = i + matched.key.length;
+      let longer = false;
+      for (let j = i + 1; j < endAt && !longer; j++) {
+        for (let L = Math.min(MAX_KEY, text.length - j); L > endAt - j && L >= 3; L--) {
+          const e2 = idx.get(text.slice(j, j + L));
+          if (e2 && e2.own) {
+            longer = true;
+            break;
+          }
+        }
+      }
+      if (longer) matched = null;
+    }
     // 辞典に無いときだけ、文の途中でも安全な定型句（「ありがとう。」→「おおきに。」の型）を当てる
     if (!matched) {
       for (const [k, entry] of soft) {
@@ -455,20 +486,42 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
     }
     if (matched) {
       flush();
+      let used = matched.key.length;
+      let target = matched.entry.target;
+      // J1567：方言→標準語で、辞典の見出しの後ろに延ばした小さい仮名が続く（秋田弁「んめぇ」＝見出し「んめ」）ときは、
+      // 語の一部として一緒に置き換える（「おいしいぇなぁ」の崩れを防ぐ）。凍結面の京都弁・大阪弁は従来どおり。
+      if (matched.entry.own && to === STANDARD && !AB_FROZEN_TO.has(from)) {
+        while (/[ぁぃぅぇぉ]/.test(text[i + used] ?? "")) used++;
+        const rest = text.slice(i + used);
+        // 形容詞の語幹（秋田弁「おもしぇ」「おしょし」＝見出し）に方言の活用が続くとき、「面白いがった」「恥ずかしいくて」とならないよう活用形に合わせる
+        if (target.length >= 3 && target.endsWith("い") && !matched.key.endsWith("い")) {
+          if (rest.startsWith("がっ")) {
+            target = target.slice(0, -1) + "かっ";
+            used += 2;
+          } else if (/^(くて|くな|くは|かっ)/.test(rest)) {
+            target = target.slice(0, -1);
+          }
+        }
+        // 「えらい」のように 疲れた／とても の両義がある語は、すぐ後ろに漢字の語が続くなら程度の意味（「えらい暑い」）
+        if (TIRED_GLOSSES.has(target) && /[\u4E00-\u9FFF]/.test(text[i + used] ?? "")) {
+          const alt = matched.entry.alts.find((a) => INTENSIFIERS.has(a));
+          if (alt) target = alt;
+        }
+      }
       const hit: Hit = {
         source: matched.key,
-        target: matched.entry.target,
+        target,
         meaning: matched.entry.meaning,
         example: matched.entry.example,
         origin: matched.entry.origin,
         dict: matched.entry.dict,
         alts: matched.entry.alts,
       };
-      segments.push({ text: matched.entry.target, hit });
+      segments.push({ text: target, hit });
       hits.push(hit);
-      plain += matched.entry.target;
-      spans.push([i, i + matched.key.length]);
-      i += matched.key.length;
+      plain += target;
+      spans.push([i, i + used]);
+      i += used;
     } else {
       buffer += text[i];
       plain += text[i];
@@ -490,4 +543,25 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
 /** 収録語数（「この方言は◯語から探しています」の表示用） */
 export function dictSize(from: string, to: string): number {
   return indexFor(from, to).size;
+}
+
+/**
+ * 変換欄の入力例（placeholder 用）。その方言の定型句（標準語のひとこと⇄方言の言い方）のうち、いちばん短い組。
+ * 初めて来た人が「何を入れればいいか」で止まらないように（J1567）。標準語側は convert で必ずその方言の言い方に当たる。
+ */
+export function exampleFor(dialect: string): { std: string; dia: string } | null {
+  if (dialect === STANDARD) return null;
+  const std = phraseMap(STANDARD);
+  const dia = phraseMap(dialect);
+  let best: { std: string; dia: string } | null = null;
+  for (const q of SHINDAN_QUESTIONS) {
+    const d = dia[q.key];
+    const s = std[q.key] ?? q.key;
+    if (!d || !s || /[〜～！!]/.test(d) || /[〜～！!]/.test(s)) continue;
+    const r = convert(s, STANDARD, dialect);
+    if (r.hits.length === 0 || r.output !== d) continue;
+    const score = (t: string) => (t.length < 4 ? 100 + t.length : t.length);
+    if (!best || score(s) < score(best.std)) best = { std: s, dia: d };
+  }
+  return best;
 }

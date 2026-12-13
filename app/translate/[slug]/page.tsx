@@ -140,7 +140,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** J376：検索語に直接答える節（lib/translate_answer_sections.ts に載っている面だけ） */
-function AnswerCard({ sec }: { sec: AnswerSection }) {
+function AnswerCard({ sec, frozen = false }: { sec: AnswerSection; frozen?: boolean }) {
   return (
     <section className="card p-5 space-y-3">
       <h2 className="font-bold text-2xl">{sec.heading}</h2>
@@ -168,9 +168,18 @@ function AnswerCard({ sec }: { sec: AnswerSection }) {
       )}
       {sec.bullets && (
         <ul className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed">
-          {sec.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
+          {sec.bullets.map((b) => {
+            // J1567：「Q．…？　A．…」が1つの箇条書きに続けて詰まっていて、問いと答えの切れ目が分からない。問いを太字にして答えを次の行へ（凍結面は従来どおり）
+            const qa = !frozen ? b.match(/^(Q．[^]*?)　(A．[^]*)$/) : null;
+            return qa ? (
+              <li key={b}>
+                <b className="block">{qa[1]}</b>
+                <span className="block">{qa[2]}</span>
+              </li>
+            ) : (
+              <li key={b}>{b}</li>
+            );
+          })}
         </ul>
       )}
       {sec.note && <p className="text-sm text-sub leading-relaxed">{sec.note}</p>}
@@ -277,7 +286,7 @@ export default async function TranslateDialectPage({ params }: Props) {
         {frozen && introRest}
       </div>
 
-      {ANSWER_SECTIONS[slug]?.position === "top" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
+      {ANSWER_SECTIONS[slug]?.position === "top" && <AnswerCard sec={ANSWER_SECTIONS[slug]} frozen={frozen} />}
 
       <TranslateTool dialect={dialect} slug={slug} quizSlug={qSlug ?? undefined} voice={VOICE_SLUGS.has(slug)} frozen={frozen} />
 
@@ -296,7 +305,7 @@ export default async function TranslateDialectPage({ params }: Props) {
         </div>
       )}
 
-      {ANSWER_SECTIONS[slug]?.position === "after" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
+      {ANSWER_SECTIONS[slug]?.position === "after" && <AnswerCard sec={ANSWER_SECTIONS[slug]} frozen={frozen} />}
 
       {/* 逆方向（方言→標準語）のクエリが実測で実在した方言だけ、その言葉でページ内に説明を置く。
           機能は最初からあるのに「順方向のツール」としか書いていなかったので気づかれていなかった。

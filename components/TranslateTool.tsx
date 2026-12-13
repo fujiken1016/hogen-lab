@@ -17,7 +17,7 @@ import { shake } from "@/lib/shake";
 import { COPY_FAIL_MS, COPY_OK_MS, useCopy } from "@/lib/clipboard";
 import { track } from "@/lib/ga";
 import { shareBlock } from "@/lib/share_text";
-import { convert, type ConvertResult } from "@/lib/translate_dict";
+import { convert, exampleFor, type ConvertResult } from "@/lib/translate_dict";
 
 const BASE = "https://hogen.mainichi-lab.com";
 
@@ -114,6 +114,15 @@ export default function TranslateTool({
     return r.hits.length > 0 ? r : null;
   }, [frozen, result, shownText, shownPair]);
 
+  // J1567：初めて来た人が「何を入れればいいか」で止まらないよう、方言ごとの入力例を placeholder に出す（凍結面・効果判定中の面は従来どおり）
+  const placeholderText = useMemo(() => {
+    const base = `${from}の文を入力（500文字まで）`;
+    if (!dialect || !enhanced || frozen) return base;
+    const ex = exampleFor(dialect);
+    if (!ex) return base;
+    return `例：${from === STANDARD ? ex.std : ex.dia}（500文字まで）`;
+  }, [dialect, enhanced, frozen, from]);
+
   const url = dialect && slug ? `${BASE}/translate/${slug}` : `${BASE}/translate`;
   // 変換結果はユーザー自身の文＝伏せる意味がないので、そのまま短く貼れる形にする
   const shareBlockText =
@@ -188,7 +197,7 @@ export default function TranslateTool({
             setText(e.target.value);
             if (warn) setWarn("");
           }}
-          placeholder={`${from}の文を入力（500文字まで）`}
+          placeholder={placeholderText}
           aria-label={enhanced && !frozen ? `${from}の文を入力（500文字まで）` : undefined}
           rows={4}
           maxLength={500}
