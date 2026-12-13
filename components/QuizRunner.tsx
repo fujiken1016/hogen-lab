@@ -175,6 +175,11 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
             {questions.length}問中 {correct}問が辞典と一致
             <span className="text-sub text-sm font-normal">（{score}点）</span>
           </p>
+          {!passed && (
+            <p className="text-sm text-sub">
+              合格は{questions.length}問中{Math.ceil(questions.length * 0.8)}問以上（80点以上）です。
+            </p>
+          )}
           {passed && (
             <p className="text-amber-800 bg-gold/15 border border-gold/40 rounded-xl p-3 text-sm">
               🏅 「{dialect} 検定合格」バッジを獲得しました

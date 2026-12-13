@@ -83,8 +83,8 @@ export default function ResultViewPage() {
               <span className="hanko !w-5 !h-5 !text-sm !rounded">性</span>基本性格
             </h3>
             <p className="leading-relaxed text-sm">
-              {archetype.desc}
-              {LEVEL_LINES[level - 1]}
+              {/* J1585：友だちの結果を見ているのに「あなたの静かな背中」と自分のことに読めたので、本人以外には「この人」と書く */}
+              {isSelf ? archetype.desc + LEVEL_LINES[level - 1] : (archetype.desc + LEVEL_LINES[level - 1]).replace(/あなた/g, "この人")}
             </p>
           </div>
           <div className="space-y-1.5">

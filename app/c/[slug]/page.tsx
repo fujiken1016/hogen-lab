@@ -165,7 +165,7 @@ export default function CharPage() {
             <span className="text-sm align-top text-white/60 ml-1" aria-hidden="true">ⓒ</span>
           </h1>
           <p className="text-sm opacity-90">
-            {type.emoji} {type.dialect}担当 —「{type.tagline.replace(/「/g, "『").replace(/」/g, "』")}」
+            {type.emoji} {type.dialect}担当 — {type.tagline.includes("「") ? type.tagline : `「${type.tagline}」`}
           </p>
         </div>
         <div className="p-6 space-y-5 -mt-3 bg-white rounded-t-2xl relative">
