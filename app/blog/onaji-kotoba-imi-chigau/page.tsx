@@ -136,9 +136,12 @@ export default function Page() {
         ]}
       />
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        同じ語形で意味が分かれる語（方言ラボ辞典・2026年11月11日時点。確認の記録は出典照合台帳による）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[620px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             同じ語形で意味が分かれる語（方言ラボ辞典・2026年11月11日時点。確認の記録は出典照合台帳による）
           </caption>
           <thead>

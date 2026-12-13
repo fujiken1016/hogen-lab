@@ -192,7 +192,7 @@ export default function QuizAboutPage() {
       <section id="hantei" className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">🏅 合否の判定基準（8問中7問）</h2>
         <p className="text-sm leading-relaxed">
-          <strong>8問中7問（87.5%）以上が辞典の語釈と一致すると合格バッジ</strong>が出ます。「8割」はコードの上で正答率0.8以上と決めているため、8問では7問からが合格で、6問（75%）はあと1問足りません。
+          <strong>8問中7問（87.5%）以上が辞典の語釈と一致すると合格バッジ</strong>が出ます。「8割」を正答率0.8以上と決めているため、8問では7問からが合格で、6問（75%）はあと1問足りません。
           方言ごとに難易度は変わりますが、基準は全{QUIZ_DIALECTS.length}方言で同じ8割です。
           方言によって合格ラインを上げ下げすると、検定同士を比べられなくなるためです。
         </p>
@@ -270,7 +270,7 @@ export default function QuizAboutPage() {
           </li>
         </ul>
         <p className="text-sm leading-relaxed">
-          表は375px幅の画面では横にスクロールします。本文は動かず、表だけが動きます。
+          スマホの画面では、下の表だけが横にスクロールします（本文は動きません）。
         </p>
       </section>
 
@@ -317,9 +317,15 @@ export default function QuizAboutPage() {
           </figcaption>
         </figure>
 
+        <p aria-hidden="true" className="text-sm text-sub leading-relaxed">
+          方言ごとの収録語数・その方言にしか立項が無い語・他の方言と語形が重なる語・語形は同じで語釈が重ならない語（収録語数の多い順）
+        </p>
+        <p aria-hidden="true" className="text-sm text-sub leading-relaxed md:hidden">
+          ※表は右にスクロールすると、「固有語」「共通語形」「同形異義」の列も見られます。
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-sm border-collapse">
-            <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+            <caption className="sr-only">
               方言ごとの収録語数・その方言にしか立項が無い語・他の方言と語形が重なる語・語形は同じで語釈が重ならない語（収録語数の多い順）
             </caption>
             <thead>
@@ -334,7 +340,7 @@ export default function QuizAboutPage() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.dialect} className="border-b border-line align-top">
+                <tr key={r.dialect} className="border-b border-line align-middle">
                   <th scope="row" className="py-2 pr-3 text-left font-bold text-primary-text whitespace-nowrap">
                     {r.slug ? (
                       <Link

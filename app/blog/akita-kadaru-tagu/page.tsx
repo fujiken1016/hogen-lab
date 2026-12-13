@@ -78,9 +78,12 @@ export default function Page() {
         このツールは、辞典に載っている語の「見出しの形」と一致した部分だけを置き換えます。
       </P>
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
           </caption>
           <thead>
