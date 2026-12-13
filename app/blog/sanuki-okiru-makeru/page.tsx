@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("sanuki-okiru-makeru")!;
 
@@ -53,7 +54,7 @@ export default function Page() {
         「汁がまけよるが」という用例があります。
         標準語の「負ける」とは関係のない使い方なので、
         知らないと「水が負ける？」と一瞬つまずきます。
-        器から今にもあふれそうな様子を「まけまけいっぱい」と言う、という記載もウィキペディアにあります。
+        また、器から今にもあふれそうな様子を「まけまけいっぱい」と言う、という記載もウィキペディアにあります。
       </WordCard>
 
       <Note title="この表の出どころ">
@@ -72,43 +73,20 @@ export default function Page() {
         語尾や活用は変えません。結果を表にまとめます。
       </P>
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        入れた文と、変換ツールの出力（2026年11月1日・方言ラボ自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="sr-only">
-            入れた文と、変換ツールの出力（2026年11月1日・方言ラボ自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">向き</th>
-              <th scope="col" className="py-2 pr-3 font-bold">入れた文</th>
-              <th scope="col" className="py-2 pr-3 font-bold">出力</th>
-              <th scope="col" className="py-2 font-bold whitespace-nowrap">置き換え</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["標準語→讃岐弁", "満腹になる", "おきる", "あり"],
-              ["標準語→讃岐弁", "満腹になった", "満腹になった", "なし"],
-              ["標準語→讃岐弁", "コップの水がこぼれる", "コップの水がまける", "あり"],
-              ["標準語→讃岐弁", "こぼれた", "こぼれた", "なし"],
-              ["讃岐弁→標準語", "お腹がおきる", "お腹が満腹になる", "あり"],
-              ["讃岐弁→標準語", "お腹がおきた", "お腹がおきた", "なし"],
-              ["讃岐弁→標準語", "お茶がまけるで", "お茶がこぼれるで", "あり"],
-              ["讃岐弁→標準語", "水がまけた／水がまけよる", "そのまま", "なし"],
-            ].map(([dir, input, output, hit]) => (
-              <tr key={dir + input} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{dir}</td>
-                <td className="py-2 pr-3">{input}</td>
-                <td className="py-2 pr-3">{output}</td>
-                <td className="py-2 whitespace-nowrap">{hit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="入れた文と、変換ツールの出力（2026年11月1日・方言ラボ自社実測）"
+        heads={["入れた文", "出力", "向き", "置き換え"]}
+        rows={[
+          ["満腹になる", "おきる", "標準語→讃岐弁", "あり"],
+          ["満腹になった", "満腹になった", "標準語→讃岐弁", "なし"],
+          ["コップの水がこぼれる", "コップの水がまける", "標準語→讃岐弁", "あり"],
+          ["こぼれた", "こぼれた", "標準語→讃岐弁", "なし"],
+          ["お腹がおきる", "お腹が満腹になる", "讃岐弁→標準語", "あり"],
+          ["お腹がおきた", "お腹がおきた", "讃岐弁→標準語", "なし"],
+          ["お茶がまけるで", "お茶がこぼれるで", "讃岐弁→標準語", "あり"],
+          ["水がまけた／水がまけよる", "そのまま", "讃岐弁→標準語", "なし"],
+        ]}
+      />
 
       <H2>活用した形が、置き換わらない理由</H2>
       <P>
@@ -124,7 +102,7 @@ export default function Page() {
             viewBox="0 0 296 150"
             role="img"
             aria-label="辞典の見出しの形は置き換わり、活用した形は置き換わらない。例：おきるは置き換わり、おきたは置き換わらない"
-            style={{ display: "block", width: 296, height: "auto" }}
+            style={{ display: "block", width: "100%", maxWidth: 420, height: "auto" }}
           >
             <rect x="1" y="1" width="294" height="64" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
             <text x="12" y="26" fontSize="14" fontWeight="700" fill="currentColor">見出しの形</text>

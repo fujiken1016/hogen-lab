@@ -304,7 +304,9 @@ export default function CharPage() {
               onClick={toTool("translate", "cruise", tSlug)}
               className="btn-secondary min-h-[48px] flex items-center justify-between gap-3 text-sm text-left"
             >
-              🔤 {type.dialect} 変換<span className="whitespace-nowrap">（標準語⇔{type.dialect}）</span>
+              <span className="min-w-0">
+                🔤 {type.dialect} 変換<span className="whitespace-nowrap">（標準語⇔{type.dialect}）</span>
+              </span>
               <span aria-hidden className="text-sub shrink-0">›</span>
             </Link>
           )}
