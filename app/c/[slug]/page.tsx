@@ -162,7 +162,7 @@ export default function CharPage() {
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-goldgrad tracking-tight">
             {name}
-            <span className="text-sm align-top text-white/60 ml-1" aria-hidden="true">ⓒ</span>
+            <span className="inline-block w-0 whitespace-nowrap relative left-1 text-sm align-top text-white/60" aria-hidden="true">ⓒ</span>
           </h1>
           <p className="text-sm opacity-90">
             {type.emoji} {type.dialect}担当 — {type.tagline.includes("「") ? type.tagline : `「${type.tagline}」`}

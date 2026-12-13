@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("shizuoka-imani-oeru")!;
 
@@ -89,43 +90,20 @@ export default function Page() {
         このツールは、辞典に載っている語の「見出しの形」と一致した部分だけを置き換えます。
       </P>
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="sr-only">
-            入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">向き</th>
-              <th scope="col" className="py-2 pr-3 font-bold">入れた文</th>
-              <th scope="col" className="py-2 pr-3 font-bold">出力</th>
-              <th scope="col" className="py-2 font-bold whitespace-nowrap">置き換え</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["静岡弁→標準語", "仕事おえる", "仕事終わらせる", "あり"],
-              ["静岡弁→標準語", "仕事おえたっけ", "仕事おえたっけ", "なし"],
-              ["静岡弁→標準語", "紙をさばく", "紙を破る", "あり"],
-              ["静岡弁→標準語", "紙をさばいて捨てた", "紙をさばいて捨てた", "なし"],
-              ["静岡弁→標準語", "お隣でお茶によばれる", "お隣でお茶にご馳走になる", "あり"],
-              ["静岡弁→標準語", "お隣でお茶によばれてきた", "お隣でお茶によばれてきた", "なし"],
-              ["静岡弁→標準語", "いまに雨が降ってくる", "いまに雨が降ってくる", "なし"],
-              ["標準語→静岡弁", "ご馳走になる", "よばれる", "あり"],
-            ].map(([dir, input, output, hit]) => (
-              <tr key={dir + input} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{dir}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{input}</td>
-                <td className="py-2 pr-3 min-w-[16em]">{output}</td>
-                <td className="py-2 whitespace-nowrap">{hit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CompactTable
+        caption="入れた文と、変換ツールの出力（2026年11月4日・方言ラボ自社実測）"
+        heads={["入れた文", "出力", "向き", "置き換え"]}
+        rows={[
+          ["仕事おえる", "仕事終わらせる", "静岡弁→標準語", "あり"],
+          ["仕事おえたっけ", "仕事おえたっけ", "静岡弁→標準語", "なし"],
+          ["紙をさばく", "紙を破る", "静岡弁→標準語", "あり"],
+          ["紙をさばいて捨てた", "紙をさばいて捨てた", "静岡弁→標準語", "なし"],
+          ["お隣でお茶によばれる", "お隣でお茶にご馳走になる", "静岡弁→標準語", "あり"],
+          ["お隣でお茶によばれてきた", "お隣でお茶によばれてきた", "静岡弁→標準語", "なし"],
+          ["いまに雨が降ってくる", "いまに雨が降ってくる", "静岡弁→標準語", "なし"],
+          ["ご馳走になる", "よばれる", "標準語→静岡弁", "あり"],
+        ]}
+      />
 
       <H2>表から分かる、ツールの弱いところ</H2>
       <P>
