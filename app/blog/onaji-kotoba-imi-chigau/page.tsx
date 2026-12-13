@@ -5,6 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
+import { ArticleTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("onaji-kotoba-imi-chigau")!;
 
@@ -119,7 +120,7 @@ export default function Page() {
       <H2 id="s2">意味が分かれる5語を並べると？</H2>
       <P>
         辞典の意味が、方言によって大きく2つに分かれる語を選びました。
-        右の欄は、出典の記録で確かめられたかどうかです。
+        「出典での確認」の欄は、出典の記録で確かめられたかどうかです。
       </P>
 
       <BarFig
@@ -136,34 +137,11 @@ export default function Page() {
         ]}
       />
 
-      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
-        同じ語形で意味が分かれる語（方言ラボ辞典・2026年11月11日時点。確認の記録は出典照合台帳による）
-      </p>
-      <div className="overflow-x-auto mb-5 pt-2">
-        <table className="w-full min-w-[620px] text-sm border-collapse">
-          <caption className="sr-only">
-            同じ語形で意味が分かれる語（方言ラボ辞典・2026年11月11日時点。確認の記録は出典照合台帳による）
-          </caption>
-          <thead>
-            <tr className="border-b border-line text-left align-bottom">
-              <th scope="col" className="py-2 pr-3 font-bold whitespace-nowrap">語</th>
-              <th scope="col" className="py-2 pr-3 font-bold">意味A</th>
-              <th scope="col" className="py-2 pr-3 font-bold">意味B</th>
-              <th scope="col" className="py-2 font-bold">出典での確認</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([w, a, b, c]) => (
-              <tr key={w} className="border-b border-line align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{w}</td>
-                <td className="py-2 pr-3 min-w-[11em]">{a}</td>
-                <td className="py-2 pr-3 min-w-[11em]">{b}</td>
-                <td className="py-2 min-w-[11em]">{c}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ArticleTable
+        caption="同じ語形で意味が分かれる語（方言ラボ辞典・2026年11月11日時点。確認の記録は出典照合台帳による）"
+        heads={["語", "意味A", "意味B", "出典での確認"]}
+        rows={ROWS}
+      />
 
       <H2 id="s3">「ねまる」は、座る？腐る？</H2>
       <P>

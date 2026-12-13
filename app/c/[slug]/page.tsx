@@ -190,9 +190,9 @@ export default function CharPage() {
             <h2 className="font-bold text-xl !font-sans flex items-center gap-1.5">
               <span className="hanko !w-5 !h-5 !text-sm !rounded">紹</span>どんなキャラ？
             </h2>
-            <p className="leading-relaxed text-sm">{type.desc}</p>
+            <p className="leading-relaxed text-base">{type.desc}</p>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="grid sm:grid-cols-2 gap-3 text-base">
             <div className="bg-paper rounded-xl p-4">
               <div className="font-bold mb-1">💘 恋愛スタイル</div>
               <p className="text-sub">{type.love}</p>
@@ -214,7 +214,7 @@ export default function CharPage() {
                 <div key={k} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-2 bg-paper rounded-xl px-3.5 py-2.5">
                   {/* J1467：ラベル列を6.5remの固定幅に（w-16 だと「ありがと/う」「とても/おいしい」と割れていた） */}
                   <span className="text-sm text-sub whitespace-nowrap">{k}</span>
-                  <span className="font-bold">{phrases[k]}</span>
+                  <span className="font-bold text-base">{phrases[k]}</span>
                 </div>
               ))}
             </div>
