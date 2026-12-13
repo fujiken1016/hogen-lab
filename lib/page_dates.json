@@ -437,15 +437,15 @@
  },
  "/quiz/awa": {
   "published": "2026-08-14",
-  "modified": "2026-09-04"
+  "modified": "2026-12-13"
  },
  "/quiz/fukushima": {
   "published": "2026-08-14",
-  "modified": "2026-09-07"
+  "modified": "2026-12-13"
  },
  "/quiz/hakata": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/quiz/hida": {
   "published": "2026-08-14",
@@ -473,7 +473,7 @@
  },
  "/quiz/iyo": {
   "published": "2026-08-14",
-  "modified": "2026-09-10"
+  "modified": "2026-12-13"
  },
  "/quiz/izumo": {
   "published": "2026-08-14",
@@ -489,7 +489,7 @@
  },
  "/quiz/kansai": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/quiz/kobe": {
   "published": "2026-08-14",
@@ -501,7 +501,7 @@
  },
  "/quiz/kyoto": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/quiz/nagasaki": {
   "published": "2026-08-14",
@@ -517,7 +517,7 @@
  },
  "/quiz/oita": {
   "published": "2026-08-14",
-  "modified": "2026-12-09"
+  "modified": "2026-12-13"
  },
  "/quiz/okayama": {
   "published": "2026-08-14",
@@ -525,7 +525,7 @@
  },
  "/quiz/okinawa": {
   "published": "2026-08-14",
-  "modified": "2026-08-29"
+  "modified": "2026-12-13"
  },
  "/quiz/sanuki": {
   "published": "2026-08-14",
@@ -541,7 +541,7 @@
  },
  "/quiz/shizuoka": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/tosa": {
   "published": "2026-08-14",
@@ -565,11 +565,11 @@
  },
  "/quiz/yamagata": {
   "published": "2026-08-14",
-  "modified": "2026-08-28"
+  "modified": "2026-12-13"
  },
  "/quiz/yamaguchi": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/shindan": {
   "published": "2026-08-02",
@@ -589,15 +589,15 @@
  },
  "/translate/awa": {
   "published": "2026-08-14",
-  "modified": "2026-09-04"
+  "modified": "2026-12-13"
  },
  "/translate/fukushima": {
   "published": "2026-08-14",
-  "modified": "2026-09-07"
+  "modified": "2026-12-13"
  },
  "/translate/hakata": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/translate/hida": {
   "published": "2026-08-14",
@@ -625,7 +625,7 @@
  },
  "/translate/iyo": {
   "published": "2026-08-14",
-  "modified": "2026-09-10"
+  "modified": "2026-12-13"
  },
  "/translate/izumo": {
   "published": "2026-08-14",
@@ -641,7 +641,7 @@
  },
  "/translate/kansai": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/translate/kobe": {
   "published": "2026-08-14",
@@ -653,7 +653,7 @@
  },
  "/translate/kyoto": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/translate/kyushu": {
   "published": "2026-11-24",
@@ -673,7 +673,7 @@
  },
  "/translate/oita": {
   "published": "2026-08-14",
-  "modified": "2026-12-09"
+  "modified": "2026-12-13"
  },
  "/translate/okayama": {
   "published": "2026-08-14",
@@ -681,7 +681,7 @@
  },
  "/translate/okinawa": {
   "published": "2026-08-14",
-  "modified": "2026-08-29"
+  "modified": "2026-12-13"
  },
  "/translate/sanuki": {
   "published": "2026-08-14",
@@ -697,7 +697,7 @@
  },
  "/translate/shizuoka": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/tohoku": {
   "published": "2026-11-24",
@@ -725,10 +725,10 @@
  },
  "/translate/yamagata": {
   "published": "2026-08-14",
-  "modified": "2026-08-28"
+  "modified": "2026-12-13"
  },
  "/translate/yamaguchi": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  }
 }
