@@ -124,9 +124,12 @@ export default function Page() {
         ]}
       />
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        「調子に乗る」にあたる辞典の語（方言ラボ辞典・2026年11月11日時点）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[560px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             「調子に乗る」にあたる辞典の語（方言ラボ辞典・2026年11月11日時点）
           </caption>
           <thead>
@@ -209,9 +212,12 @@ export default function Page() {
         ]}
       />
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        「あいつは調子に乗る」の変換結果（2026年11月12日・方言ラボ自社実測）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[480px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             「あいつは調子に乗る」の変換結果（2026年11月12日・方言ラボ自社実測）
           </caption>
           <thead>

@@ -174,7 +174,7 @@ export default function Page() {
       </P>
       <figure className="overflow-x-auto my-5">
         <table className="w-full text-sm border-collapse max-md:block">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="text-left text-sm text-sub leading-relaxed pb-2 max-md:block">
             宮城県の方言の4区分（Wikipedia「仙台弁」が紹介する後藤彰三の区分・2026年11月25日取得）
           </caption>
           <thead className="max-md:sr-only">
@@ -272,7 +272,7 @@ export default function Page() {
 
       <figure className="overflow-x-auto my-5">
         <table className="w-full text-sm border-collapse max-md:block">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="text-left text-sm text-sub leading-relaxed pb-2 max-md:block">
             入れた文と、変換ツールの出力（2026年11月25日・方言ラボ自社実測）
           </caption>
           <thead className="max-md:sr-only">

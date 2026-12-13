@@ -141,9 +141,12 @@ export default function Page() {
         ]}
       />
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        「とても」の置き換え先（2026年11月11日・方言ラボ変換ツールの実測）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[460px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             「とても」の置き換え先（2026年11月11日・方言ラボ変換ツールの実測）
           </caption>
           <thead>
@@ -192,9 +195,12 @@ export default function Page() {
         ]}
       />
 
-      <div className="overflow-x-auto my-5">
+      <p aria-hidden="true" className="mt-5 text-sm text-sub leading-relaxed">
+        入れた語ごとの置き換わった方言数（35方言中・2026年11月11日・自社実測）
+      </p>
+      <div className="overflow-x-auto mb-5 pt-2">
         <table className="w-full min-w-[520px] text-sm border-collapse">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="sr-only">
             入れた語ごとの置き換わった方言数（35方言中・2026年11月11日・自社実測）
           </caption>
           <thead>

@@ -16,8 +16,13 @@ const BY_KEY = Object.fromEntries(Object.values(MAP).map((m) => [m.key, m]));
 /** 記事ごとの画像。公開順の番号で6枚をローテーション＝一覧で同じ画像が隣り合わない。一覧・記事・関連で同じ画像になる */
 // 回転で当たった画像が記事の主題と食い違う記事だけ、画像を指定する。
 // J1575：九州の記事に「富士山のある町並み」(column) が当たっていた。隣り合う記事と同じ画像にならない gogen に替える。
+// J1583：方言札（沖縄ほかの学校の歴史）に「富士山のある明るい町並み」・否定形の地域差（言語学入門）に「語源の木」・
+//   「ありがとう」の語源に「クイズ画面のスマホ」が当たっていたため、主題に合う画像へ替える。
 const KEY_OVERRIDE: Record<string, string> = {
   "kyushu-hogen-gradation": "gogen",
+  "hogen-fuda-kiki": "kaisetsu",
+  "hitei-kei-chiiki": "gengogaku",
+  "arigatou-zenkoku": "gogen",
 };
 
 export function eyeFor(slug: string) {

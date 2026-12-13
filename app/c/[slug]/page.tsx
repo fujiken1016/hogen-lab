@@ -67,9 +67,9 @@ export default function CharPage() {
               {isOpen ? secret.tagline : "その正体は、出会った者にしか明かされない——"}
             </p>
             {isOpen ? (
-              <p className="text-white/70 text-sm leading-relaxed max-w-md mx-auto">{secret.desc}</p>
+              <p className="text-white/85 text-sm leading-relaxed max-w-md mx-auto">{secret.desc}</p>
             ) : (
-              <p className="text-white/60 text-sm leading-relaxed max-w-md mx-auto">
+              <p className="text-white/80 text-sm leading-relaxed max-w-md mx-auto">
                 方言診断の結果発表の瞬間、ごくまれに降臨する幻のキャラ。
                 <br />
                 狙って出すことはできません。出会えるかは、その日の言霊しだい。
@@ -162,10 +162,10 @@ export default function CharPage() {
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-goldgrad tracking-tight">
             {name}
-            <span className="text-sm align-top text-white/60 ml-1">ⓒ</span>
+            <span className="text-sm align-top text-white/60 ml-1" aria-hidden="true">ⓒ</span>
           </h1>
           <p className="text-sm opacity-90">
-            {type.emoji} {type.dialect}担当 —「{type.tagline}」
+            {type.emoji} {type.dialect}担当 — {type.tagline.includes("「") ? type.tagline : `「${type.tagline}」`}
           </p>
         </div>
         <div className="p-6 space-y-5 -mt-3 bg-white rounded-t-2xl relative">
@@ -190,9 +190,9 @@ export default function CharPage() {
             <h2 className="font-bold text-xl !font-sans flex items-center gap-1.5">
               <span className="hanko !w-5 !h-5 !text-sm !rounded">紹</span>どんなキャラ？
             </h2>
-            <p className="leading-relaxed text-sm">{type.desc}</p>
+            <p className="leading-relaxed text-base">{type.desc}</p>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="grid sm:grid-cols-2 gap-3 text-base">
             <div className="bg-paper rounded-xl p-4">
               <div className="font-bold mb-1">💘 恋愛スタイル</div>
               <p className="text-sub">{type.love}</p>
@@ -214,7 +214,7 @@ export default function CharPage() {
                 <div key={k} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-2 bg-paper rounded-xl px-3.5 py-2.5">
                   {/* J1467：ラベル列を6.5remの固定幅に（w-16 だと「ありがと/う」「とても/おいしい」と割れていた） */}
                   <span className="text-sm text-sub whitespace-nowrap">{k}</span>
-                  <span className="font-bold">{phrases[k]}</span>
+                  <span className="font-bold text-base">{phrases[k]}</span>
                 </div>
               ))}
             </div>
@@ -288,7 +288,7 @@ export default function CharPage() {
           順位20〜76で当たっていたため、正しい受け皿へ確実に送る（新規URLは作らない）。 */}
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">
-          🧭 {area && `${area}の`}
+          🧭 {area && !type.dialect.startsWith(area.replace(/[県府都道]$/, "")) && `${area}の`}
           {type.dialect}
           を、もっと知る
         </h2>

@@ -107,7 +107,7 @@ export default function Page() {
       </P>
       <figure className="overflow-x-auto my-5">
         <table className="w-full text-sm border-collapse max-md:block">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="text-left text-sm text-sub leading-relaxed pb-2 max-md:block">
             名古屋市の2つの言葉づかい（Wikipedia「名古屋弁」より・2026年11月25日取得）
           </caption>
           <thead className="max-md:sr-only">
@@ -199,7 +199,7 @@ export default function Page() {
       </P>
       <figure className="overflow-x-auto my-5">
         <table className="w-full text-sm border-collapse max-md:block">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="text-left text-sm text-sub leading-relaxed pb-2 max-md:block">
             名古屋市付近と違う形が、辞典の名古屋弁85文に出た数（Wikipedia「名古屋弁」の説明と、2026年11月25日の自社集計）
           </caption>
           <thead className="max-md:sr-only">
@@ -267,7 +267,7 @@ export default function Page() {
 
       <figure className="overflow-x-auto my-5">
         <table className="w-full text-sm border-collapse max-md:block">
-          <caption className="text-left text-sm text-sub leading-relaxed pb-2">
+          <caption className="text-left text-sm text-sub leading-relaxed pb-2 max-md:block">
             入れた文と、変換ツールの出力（2026年11月25日・方言ラボ自社実測）
           </caption>
           <thead className="max-md:sr-only">

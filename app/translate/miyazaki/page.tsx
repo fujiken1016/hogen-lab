@@ -73,9 +73,14 @@ export default function MiyazakiTranslatePage() {
         </Link>
         <h1 className="section-title">🗣️ 宮崎弁変換</h1>
         <p className="text-sub text-sm leading-relaxed">
-          <b>標準語 ⇄ 宮崎弁</b> の<b>両方向</b>に変換できます。標準語の文を入れれば宮崎県のことば「宮崎弁」に、
-          「⇄ 逆向き」を押せば<b>宮崎弁を標準語に</b>変換します（宮崎弁の翻訳としても使えます）。
+          <b>標準語 ⇄ 宮崎弁</b> を<b>両方向</b>に変換できます（「⇄ 逆向き」で宮崎弁の翻訳にも）。
+          資料で意味が確認できた<b>{WORD_COUNT}語</b>だけを置き換えます。
         </p>
+      </div>
+
+      <TranslateTool dialect={MIYAZAKI_DIALECT} slug={MIYAZAKI_SLUG} />
+
+      <div className="text-center space-y-2">
         <p className="text-sm text-sub leading-relaxed">
           このページは、国立国語研究所の談話データや宮崎大学の研究者の論文など、
           <b>資料で意味が確認できた{WORD_COUNT}語</b>だけを置き換えるしくみです。確認できなかった言い方は入れていないので、
@@ -85,8 +90,6 @@ export default function MiyazakiTranslatePage() {
           ↓ 宮崎弁の言葉一覧（{WORD_COUNT}語・意味と出典つき）
         </a>
       </div>
-
-      <TranslateTool dialect={MIYAZAKI_DIALECT} slug={MIYAZAKI_SLUG} />
 
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">📝 変換するとこうなる（実例）</h2>
