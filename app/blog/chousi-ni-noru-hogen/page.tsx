@@ -271,7 +271,7 @@ export default function Page() {
             url: "https://hogen.mainichi-lab.com/translate/ise",
           },
           {
-            label: "方言ラボ 辞典の出典照合台帳（社内記録。のぼす・いちびる・いきるの項）",
+            label: "方言ラボ 辞典の出典照合の記録（社内記録。のぼす・いちびる・いきるの項）",
           },
         ]}
       />

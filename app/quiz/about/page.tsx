@@ -172,6 +172,8 @@ export default function QuizAboutPage() {
           という意味です。突き合わせに使っているのは、方言辞典サイト・自治体が公開している方言集・
           Wikipedia / Wiktionary（CC BY-SA）などで、どの資料で確かめたかは各検定ページの
           「答え・解説・出典」の中に語ごとに書いてあります。
+          照合した結果（どの資料の、どの記述と合ったか）は方言ラボの中に記録として残していて、
+          記事では「出典照合の記録」と呼んでいます。
         </p>
         <p className="text-sm leading-relaxed">
           照合が済んでいない語には、はっきり<strong>「この語はまだ出典の照合が済んでいません」</strong>と

@@ -96,13 +96,18 @@ export function RankQuickTable({
 export function BigNums({
   items,
   caption,
+  legacy = false,
 }: {
   items: { n: string; unit: string; label: string }[];
   caption: string;
+  /** 凍結面（kawaii-hogen-ranking）用：旧レイアウト（375pxで2列）を保つ */
+  legacy?: boolean;
 }) {
+  // 3枚のとき375pxで「2枚＋半幅1枚」になり右が空くため、スマホは1列（Stripe・Shopify・16Personalitiesの数字カードと同じ構造）
+  const cols = !legacy && items.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3";
   return (
     <figure className="my-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className={`grid gap-3 ${cols}`}>
         {items.map((it) => (
           <div key={it.label} className="rounded-xl border border-line px-3 py-3 text-center">
             <div className="font-display font-bold leading-none text-primary-deep">
