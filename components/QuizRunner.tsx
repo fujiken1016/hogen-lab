@@ -31,6 +31,8 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [logs, setLogs] = useState<Log[]>([]);
+  // J1575：✕ を1回押しただけで進捗が消えないよう、2問目以降（または回答後）は確認を挟む（診断の「↻」と同じ型）
+  const [askQuit, setAskQuit] = useState(false);
   const lock = useRef(false);
   // J1561：回答後の解説が、画面の下に貼り付く「次の問題へ」に隠れて用例まで読めないので、解説の下端が見える位置まで寄せる
   const explainRef = useRef<HTMLDivElement>(null);
@@ -83,6 +85,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
     setIndex(0);
     setPicked(null);
     setLogs([]);
+    setAskQuit(false);
     lock.current = false;
     setPhase("play");
   }
@@ -114,6 +117,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
     }
     setIndex((i) => i + 1);
     setPicked(null);
+    setAskQuit(false);
   }
 
   // ───────── はじめる前 ─────────
@@ -254,13 +258,25 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
     <div className="space-y-3">
       {/* Duolingo 型：左に「やめる」・中央に進捗バー・右に「いま何問目か」。1行で済ませて問題を上に上げる */}
       <div className="flex items-center gap-2" role="group" aria-label={`${dialect}検定 ${index + 1}問目（全${questions.length}問）`}>
-        <Link
-          href="/quiz"
-          aria-label="検定をやめて一覧にもどる"
-          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub hover:text-primary-text"
-        >
-          ✕
-        </Link>
+        {index > 0 || picked !== null ? (
+          <button
+            type="button"
+            onClick={() => setAskQuit((v) => !v)}
+            aria-label="検定をやめて一覧にもどる"
+            aria-expanded={askQuit}
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub hover:text-primary-text"
+          >
+            ✕
+          </button>
+        ) : (
+          <Link
+            href="/quiz"
+            aria-label="検定をやめて一覧にもどる"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-sub hover:text-primary-text"
+          >
+            ✕
+          </Link>
+        )}
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index}>
           <div
             className="h-full bg-primary bar-shimmer rounded-full transition-all duration-300"
@@ -271,6 +287,19 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
           {index + 1} / {questions.length}
         </span>
       </div>
+      {askQuit && (index > 0 || picked !== null) && (
+        <div role="alert" className="card p-4 space-y-3 text-center">
+          <p className="text-sm font-bold">ここまでの回答は消えます。検定をやめて一覧にもどりますか？</p>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => setAskQuit(false)} className="btn-secondary min-h-[48px] font-bold">
+              続ける
+            </button>
+            <Link href="/quiz" className="btn-primary min-h-[48px] font-bold inline-flex items-center justify-center">
+              やめる
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="card p-5 sm:p-6 space-y-4">
         <h2 className="text-2xl font-bold break-words">{q.q}</h2>
