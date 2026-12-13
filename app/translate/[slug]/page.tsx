@@ -26,6 +26,7 @@ import {
 import { typeByDialect } from "@/lib/types";
 import { PageDates } from "@/components/PageDates";
 import { isJudgedTranslate } from "@/lib/judged_pages";
+import TranslateMascotGuide from "@/components/TranslateMascotGuide";
 
 const BASE = "https://hogen.mainichi-lab.com";
 
@@ -267,6 +268,9 @@ export default async function TranslateDialectPage({ params }: Props) {
       {ANSWER_SECTIONS[slug]?.position === "top" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
 
       <TranslateTool dialect={dialect} slug={slug} quizSlug={qSlug ?? undefined} voice={VOICE_SLUGS.has(slug)} frozen={frozen} />
+
+      {/* J1558（K104）：変換した直後に、その方言の相棒キャラが一言あいさつ→診断へ。凍結面（kyoto・kansai）には出さない */}
+      {!frozen && type && <TranslateMascotGuide dialect={dialect} slug={slug} />}
 
       {!frozen && <div className="text-center space-y-2">{introRest}</div>}
 
