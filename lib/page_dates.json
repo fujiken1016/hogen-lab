@@ -253,7 +253,7 @@
  },
  "/blog/ninshou-kotoba-chiiki": {
   "published": "2026-08-13",
-  "modified": "2026-11-28"
+  "modified": "2026-12-13"
  },
  "/blog/odoroku-hogen-tamagaru-obukeru-wai": {
   "published": "2026-12-05",
@@ -413,7 +413,7 @@
  },
  "/kawaii": {
   "published": "2026-08-14",
-  "modified": "2026-12-12"
+  "modified": "2026-12-13"
  },
  "/kurabe": {
   "published": "2026-08-14",
@@ -429,7 +429,7 @@
  },
  "/quiz/about": {
   "published": "2026-09-14",
-  "modified": "2026-11-29"
+  "modified": "2026-12-13"
  },
  "/quiz/akita": {
   "published": "2026-08-14",
@@ -449,15 +449,15 @@
  },
  "/quiz/hida": {
   "published": "2026-08-14",
-  "modified": "2026-09-03"
+  "modified": "2026-12-13"
  },
  "/quiz/hiroshima": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/hokkaido": {
   "published": "2026-08-14",
-  "modified": "2026-08-28"
+  "modified": "2026-12-13"
  },
  "/quiz/ibaraki": {
   "published": "2026-08-14",
@@ -465,7 +465,7 @@
  },
  "/quiz/ise": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/iwate": {
   "published": "2026-08-14",
@@ -477,7 +477,7 @@
  },
  "/quiz/izumo": {
   "published": "2026-08-14",
-  "modified": "2026-09-02"
+  "modified": "2026-12-13"
  },
  "/quiz/kagoshima": {
   "published": "2026-08-14",
@@ -485,7 +485,7 @@
  },
  "/quiz/kanazawa": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/kansai": {
   "published": "2026-08-14",
@@ -493,11 +493,11 @@
  },
  "/quiz/kobe": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/kumamoto": {
   "published": "2026-08-14",
-  "modified": "2026-09-02"
+  "modified": "2026-12-13"
  },
  "/quiz/kyoto": {
   "published": "2026-08-14",
@@ -513,7 +513,7 @@
  },
  "/quiz/niigata": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/quiz/oita": {
   "published": "2026-08-14",
@@ -545,11 +545,11 @@
  },
  "/quiz/tosa": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/quiz/tottori": {
   "published": "2026-08-14",
-  "modified": "2026-09-17"
+  "modified": "2026-12-13"
  },
  "/quiz/toyama": {
   "published": "2026-08-14",
@@ -601,15 +601,15 @@
  },
  "/translate/hida": {
   "published": "2026-08-14",
-  "modified": "2026-09-03"
+  "modified": "2026-12-13"
  },
  "/translate/hiroshima": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/hokkaido": {
   "published": "2026-08-14",
-  "modified": "2026-08-28"
+  "modified": "2026-12-13"
  },
  "/translate/ibaraki": {
   "published": "2026-08-14",
@@ -617,7 +617,7 @@
  },
  "/translate/ise": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/iwate": {
   "published": "2026-08-14",
@@ -629,7 +629,7 @@
  },
  "/translate/izumo": {
   "published": "2026-08-14",
-  "modified": "2026-09-02"
+  "modified": "2026-12-13"
  },
  "/translate/kagoshima": {
   "published": "2026-08-14",
@@ -637,7 +637,7 @@
  },
  "/translate/kanazawa": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/kansai": {
   "published": "2026-08-14",
@@ -645,11 +645,11 @@
  },
  "/translate/kobe": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/kumamoto": {
   "published": "2026-08-14",
-  "modified": "2026-09-02"
+  "modified": "2026-12-13"
  },
  "/translate/kyoto": {
   "published": "2026-08-14",
@@ -669,7 +669,7 @@
  },
  "/translate/niigata": {
   "published": "2026-08-14",
-  "modified": "2026-09-09"
+  "modified": "2026-12-13"
  },
  "/translate/oita": {
   "published": "2026-08-14",
@@ -705,11 +705,11 @@
  },
  "/translate/tosa": {
   "published": "2026-08-14",
-  "modified": "2026-10-09"
+  "modified": "2026-12-13"
  },
  "/translate/tottori": {
   "published": "2026-08-14",
-  "modified": "2026-09-17"
+  "modified": "2026-12-13"
  },
  "/translate/toyama": {
   "published": "2026-08-14",
