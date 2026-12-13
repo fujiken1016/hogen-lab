@@ -17,8 +17,8 @@ import {
 const BASE = "https://hogen.mainichi-lab.com";
 
 const SAMPLES: Record<string, string[]> = {
-  tohoku: ["今日はとても寒いね。こっちにおいで", "かわいい子どもがいるね", "ありがとう。今日は寒いね"],
-  kyushu: ["今日はとても寒いね。こっちにおいで", "とてもおいしい。本当に？", "ありがとう。今日は寒いね"],
+  tohoku: ["とても寒いね。こっちにおいで", "かわいい子どもがいるね", "ありがとう。今日は寒いね"],
+  kyushu: ["とても寒いね。こっちにおいで", "とてもおいしい。本当に？", "ありがとう。今日は寒いね"],
 };
 
 export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {

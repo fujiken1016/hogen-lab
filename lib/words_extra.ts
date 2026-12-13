@@ -7843,7 +7843,7 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
   "熊本弁": [
     {
       "word": "たいぎゃ",
-      "meaning": "とても、本当に",
+      "meaning": "とても",
       "example": "今日はたいぎゃ暑かね。"
     },
     {

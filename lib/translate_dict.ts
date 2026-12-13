@@ -97,6 +97,18 @@ const STOP_GLOSS = new Set([
 ]);
 
 const MIN_KEY = 2;
+/** 重なる長い見出しがあるとき短い方を当てない、ひらがなのみの見出しの上限字数（J1567＝2字 → J1573＝3字：「今日|はがい|に」で「はがい」が「がいに」にまたがる） */
+const OVERLAP_KEY_MAX = 3;
+/** 3字の見出しのうち、助詞で始まるもの（「今日|は|がいに」の「はがい」）だけが、後ろの長い見出しとの重なりで負ける（「そがい」＝そんなに のような語頭が助詞でない見出しは従来どおり） */
+const PARTICLE_START_RE = /^[はがをにのもでとへ]/;
+const BOUNDARY_RE = /^[\s、。，．！？!?…「」『』（）()\n・〜～ー]?$/;
+/** 見出し語としては短すぎて、標準語の語・活用の一部に当たる見出し → 前の字・後ろの字で「当てない」なら true。J1573 */
+const CONTEXT_GUARD: Record<string, (prev: string, next: string) => boolean> = {
+  やし: (prev) => !BOUNDARY_RE.test(prev),
+  える: (prev) => !BOUNDARY_RE.test(prev),
+  すい: (prev) => prev === "や",
+  おい: (_prev, next) => next === "し",
+};
 const MAX_KEY = 12;
 
 /** A/B 凍結面の方言名（lib/ab_frozen.ts の kyoto・kansai に対応する京都弁・大阪弁）。判定が終わったら空にしてよい（J1564）。
@@ -448,7 +460,8 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
       matched.entry.own &&
       from !== STANDARD &&
       !AB_FROZEN_TO.has(from) &&
-      matched.key.length <= SHORT_KEY_MAX &&
+      matched.key.length <= OVERLAP_KEY_MAX &&
+      (matched.key.length <= SHORT_KEY_MAX || PARTICLE_START_RE.test(matched.key)) &&
       SHORT_HIRA_RE.test(matched.key)
     ) {
       const endAt = i + matched.key.length;
@@ -463,6 +476,14 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
         }
       }
       if (longer) matched = null;
+    }
+    // J1573：標準語の語・活用の“一部”になりやすい短い見出しは、前後の字で見分けて当てない（実測：標準語や方言の例文を方言→標準語へ変換）。
+    //   讃岐弁・山口弁「やし」（ずるいこと）が「あやしい」「かやして」「雨やし」の中に当たる／信州弁「える」（選ぶ）が「冷える」の中に当たる／
+    //   「使いやすい」の「すい」が「すっぱい」になる／鹿児島弁「おい」（おれ）が「おいしかった」を壊す。
+    //   見出しとして単独で書かれたとき（前が文頭・空白・句読点）にだけ当てる。凍結面の京都弁・大阪弁は従来どおり。
+    if (matched && matched.entry.own && from !== STANDARD && !AB_FROZEN_TO.has(from)) {
+      const rule = CONTEXT_GUARD[matched.key];
+      if (rule && rule(text[i - 1] ?? "", text[i + matched.key.length] ?? "")) matched = null;
     }
     // 辞典に無いときだけ、文の途中でも安全な定型句（「ありがとう。」→「おおきに。」の型）を当てる
     if (!matched) {
@@ -502,6 +523,9 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
             target = target.slice(0, -1);
           }
         }
+        // J1573：形容詞の語幹だけが見出し（鳥取弁「あっとろし」＝恐ろしい）で、方言の終止形「い」が続くとき、「い」も一緒に置き換える
+        // （「あっとろしいけん」→「恐ろしいだめ」と崩れていた）。
+        if (target.length >= 3 && target.endsWith("い") && !matched.key.endsWith("い") && text[i + used] === "い") used++;
         // 「えらい」のように 疲れた／とても の両義がある語は、すぐ後ろに漢字の語が続くなら程度の意味（「えらい暑い」）
         if (TIRED_GLOSSES.has(target) && /[\u4E00-\u9FFF]/.test(text[i + used] ?? "")) {
           const alt = matched.entry.alts.find((a) => INTENSIFIERS.has(a));

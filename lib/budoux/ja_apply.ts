@@ -9,6 +9,7 @@
  */
 import { Parser } from "./parser";
 import { model } from "./ja_model";
+import { isFrozenPath } from "../ab_frozen";
 
 const ZW = "​";
 const WJ = "⁠";
@@ -143,6 +144,7 @@ function phraseBlock(nodes: Text[]) {
     if ((S[i - 1] === "｜" || S[i - 1] === "／") && !/\s/.test(S[i]) && !NOSTART.test(S[i])) marks[i] = true; // 区切りの後ろは折ってよい
   }
   let off = 0;
+  const outs: string[] = [];
   nodes.forEach((t, k) => {
     const s = cleans[k];
     let out = "";
@@ -153,7 +155,31 @@ function phraseBlock(nodes: Text[]) {
       out += s[i];
     }
     off += s.length;
-    if (t.nodeValue !== out) t.nodeValue = out;
+    outs.push(out);
+  });
+  // J1573：ノードの先頭に入れた折り目（ZW）が、背景・余白・枠のある inline 要素（変換結果の <mark> など）の「内側」にあると、
+  // 折り目で行が替わったとき、前の行の終わりに要素の左端だけ（幅 2px の黄色い欠片）が残る。折り目を前のノードの末尾（要素の外）へ移す。
+  // 凍結面（lib/ab_frozen.ts）は従来どおり。
+  if (!isFrozenPath(location.pathname)) {
+    const decorated = (el: Element): boolean => {
+      const cs = getComputedStyle(el);
+      if (cs.display !== "inline") return false;
+      return parseFloat(cs.paddingLeft) > 0 || parseFloat(cs.paddingRight) > 0 || parseFloat(cs.borderLeftWidth) > 0 || (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent");
+    };
+    for (let k = 1; k < nodes.length; k++) {
+      if (!outs[k].startsWith(ZW)) continue;
+      const el = nodes[k].parentElement;
+      const pe = nodes[k - 1].parentElement;
+      if (!el || !pe || el === pe) continue;
+      // 前のノードも飾りつき（隣り合う <mark>）のときは移さない（移すと前の枠の右端だけが次の行に残る）
+      if (decorated(el) && !decorated(pe)) {
+        outs[k] = outs[k].slice(1);
+        outs[k - 1] += ZW;
+      }
+    }
+  }
+  nodes.forEach((t, k) => {
+    if (t.nodeValue !== outs[k]) t.nodeValue = outs[k];
   });
 }
 

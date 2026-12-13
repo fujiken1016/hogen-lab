@@ -334,9 +334,14 @@ export default async function TranslateDialectPage({ params }: Props) {
 
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">📝 {dialect}でよく使う言い換え（{pairs.length}）</h2>
-        <ul className="grid sm:grid-cols-2 gap-2">
+        {/* J1573：押せない一覧が、押せるボタンと同じ「角丸の枠」で出ていて、タップしても何も起きなかった。
+            このページの語一覧と同じ罫線の行にする（凍結面の京都弁・大阪弁は従来の枠のまま）。 */}
+        <ul className={frozen ? "grid sm:grid-cols-2 gap-2" : "grid sm:grid-cols-2 sm:gap-x-6"}>
           {pairs.map((p) => (
-            <li key={p.key} className="bg-paper border border-line rounded-xl px-3 py-2 text-sm">
+            <li
+              key={p.key}
+              className={frozen ? "bg-paper border border-line rounded-xl px-3 py-2 text-sm" : "border-b border-line py-3 text-sm leading-relaxed"}
+            >
               <span className="text-sub">{p.standard}</span>
               <span className="text-sub mx-1.5">→</span>
               <b className="text-primary-text break-words">{p.dialect}</b>

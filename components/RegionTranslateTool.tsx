@@ -49,9 +49,15 @@ export default function RegionTranslateTool({
   useEffect(() => {
     if (!runId) return;
     const el = resultRef.current;
-    if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.55) return;
+    if (!el) return;
+    // J1573：結果の枠は pop アニメ（scale 0.4 から開始）中なので getBoundingClientRect／scrollIntoView は縮んだ枠の位置を返す。
+    // 6方言ぶんの高い結果（約1900px）では 約580px 行き過ぎて、先頭の津軽・南部が画面の上に消えていた。
+    // transform の影響を受けない offsetTop を辿って、枠の本来の位置（scroll-mt-20＝80px 手前）へ寄せる。
+    let top = 0;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+    if (top - window.scrollY < window.innerHeight * 0.55) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    window.scrollTo({ top: Math.max(0, top - 80), behavior: reduce ? "auto" : "smooth" });
   }, [runId]);
 
   function run() {
@@ -122,11 +128,7 @@ export default function RegionTranslateTool({
               ))}
             </select>
           </div>
-        ) : (
-          <p className="text-sm text-sub leading-relaxed">
-            標準語の文を1つ入れると、{dialects.length}方言の言い方を<b>同時に</b>並べて出します。
-          </p>
-        )}
+        ) : null /* J1573：「1つの文を同時に並べる」は見出し直下の説明と同じ内容なので、ここでは繰り返さない（変換ボタンを最初の画面に近づける） */}
 
         <div className="space-y-1.5">
           <label htmlFor="region-text" className="text-sm font-bold block">
@@ -141,7 +143,7 @@ export default function RegionTranslateTool({
               if (warn) setWarn("");
             }}
             placeholder={mode === "to" ? "例：今日はとても寒いね。こっちにおいで" : `${fromDia}の文を入力`}
-            rows={4}
+            rows={3}
             maxLength={500}
             aria-invalid={!!warn && !text.trim() ? true : undefined}
             className={warn && !text.trim() ? "input-base input-lg resize-none field-bad" : "input-base input-lg resize-none"}
