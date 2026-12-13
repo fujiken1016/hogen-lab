@@ -52,7 +52,8 @@ function parseCode(code: string): DecodedCode | null {
 // まず入力そのままで検証し、ダメな時だけ O→0 / I→1 の打ち間違い救済を試す
 // （最初から置換すると、正規のO/Iを含むコードが壊れる）
 export function decodeCode(raw: string): DecodedCode | null {
-  const cleaned = raw.trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
+  // J1577：全角の英数（０Ｋ７Ｍ）で貼られても読めるよう、半角にそろえてから判定する
+  const cleaned = raw.normalize("NFKC").trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
   if (cleaned.length !== 4) return null;
   return parseCode(cleaned) ?? parseCode(cleaned.replace(/O/g, "0").replace(/I/g, "1"));
 }

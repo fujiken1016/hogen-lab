@@ -1073,7 +1073,7 @@ function ShindanPage() {
             <input
               value={friendCode}
               onChange={(e) => setFriendCode(e.target.value.toUpperCase())}
-              placeholder="例: 9QAB"
+              placeholder="例: 0P13"
               maxLength={6}
               className="input-base text-center font-display font-bold text-xl tracking-[0.25em] uppercase"
             />
