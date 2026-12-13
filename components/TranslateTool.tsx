@@ -139,7 +139,7 @@ export default function TranslateTool({
               </div>
               <button
                 onClick={swap}
-                aria-label={`向きを入れ替えて ${to} を ${from} に変換する`}
+                aria-label={enhanced && !frozen ? `逆向き（${to}を${from}に変換する向きに入れ替える）` : `向きを入れ替えて ${to} を ${from} に変換する`}
                 className="btn-secondary px-2 min-h-[48px] min-w-[60px] flex flex-col items-center justify-center leading-none gap-0.5"
               >
                 <span className="text-base">⇄</span>
@@ -163,7 +163,7 @@ export default function TranslateTool({
               </select>
               <button
                 onClick={swap}
-                aria-label={`向きを入れ替えて ${to} を ${from} に変換する`}
+                aria-label={enhanced && !frozen ? `逆向き（${to}を${from}に変換する向きに入れ替える）` : `向きを入れ替えて ${to} を ${from} に変換する`}
                 className="btn-secondary px-2 min-h-[48px] min-w-[60px] flex flex-col items-center justify-center leading-none gap-0.5"
               >
                 <span className="text-base">⇄</span>
@@ -189,6 +189,7 @@ export default function TranslateTool({
             if (warn) setWarn("");
           }}
           placeholder={`${from}の文を入力（500文字まで）`}
+          aria-label={enhanced && !frozen ? `${from}の文を入力（500文字まで）` : undefined}
           rows={4}
           maxLength={500}
           aria-invalid={enhanced && !!warn && !text.trim() ? true : undefined}

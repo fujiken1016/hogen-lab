@@ -36,7 +36,7 @@ export default function TranslateMascotGuide({ dialect, slug }: { dialect: strin
             </p>
           )}
           <p className="text-sm text-sub leading-relaxed">
-            {dialect}の相棒は<Link href={`/c/${type.slug}`} onClick={() => send("profile")} className="font-bold text-primary-text underline underline-offset-2">{name}</Link>。
+            {dialect}の相棒は<Link href={`/c/${type.slug}`} onClick={() => send("profile")} className="relative after:absolute after:-inset-y-[17px] after:inset-x-0 after:content-[''] font-bold text-primary-text underline underline-offset-2">{name}</Link>。
             あなたの言葉は、何弁キャラ？
           </p>
         </div>

@@ -30,6 +30,12 @@ import TranslateMascotGuide from "@/components/TranslateMascotGuide";
 
 const BASE = "https://hogen.mainichi-lab.com";
 
+/** 「北海道の北海道弁」「沖縄県の沖縄方言」のように、方言名が地域名をすでに含むか（見出しの重複回避・J1564） */
+function dialectHasArea(dialect: string, area: string): boolean {
+  const a = area.replace(/[県府都道]$/, "");
+  return a.length >= 2 && dialect.startsWith(a) || dialect.startsWith(area);
+}
+
 // 毎日ラボ（ポータル）への導線を出す方言スラッグ。
 // 🔴 35面すべてには広げない。AdSense審査中は「共通テンプレート＝全面波及」の変更をしない運用のため、
 //    GSCで実測クリック上位の3面だけに限定する（2026/08/05〜09/01：tosa 18・shizuoka 14・niigata 14 クリック）。
@@ -257,11 +263,17 @@ export default async function TranslateDialectPage({ params }: Props) {
           ← 方言変換（全{TRANSLATE_DIALECTS.length}方言）の一覧
         </Link>
         <h1 className="section-title">🗣️ {H1_OVERRIDE[slug] ?? `${dialect} 変換`}</h1>
-        <p className="text-sub text-sm leading-relaxed">
-          <b>標準語 ⇄ {dialect}</b> の<b>両方向</b>に変換できます。
-          標準語の文を入れれば{area}のことば「{dialect}」に、
-          「⇄ 逆向き」を押せば<b>{dialect}を標準語に</b>変換します。
-        </p>
+        {frozen ? (
+          <p className="text-sub text-sm leading-relaxed">
+            <b>標準語 ⇄ {dialect}</b> の<b>両方向</b>に変換できます。
+            標準語の文を入れれば{area}のことば「{dialect}」に、
+            「⇄ 逆向き」を押せば<b>{dialect}を標準語に</b>変換します。
+          </p>
+        ) : (
+          <p className="text-sub text-sm leading-relaxed">
+            <b>標準語 ⇄ {dialect}</b> の<b>両方向</b>に変換できます。
+          </p>
+        )}
         {frozen && introRest}
       </div>
 
@@ -272,7 +284,17 @@ export default async function TranslateDialectPage({ params }: Props) {
       {/* J1558（K104）：変換した直後に、その方言の相棒キャラが一言あいさつ→診断へ。凍結面（kyoto・kansai）には出さない */}
       {!frozen && type && <TranslateMascotGuide dialect={dialect} slug={slug} />}
 
-      {!frozen && <div className="text-center space-y-2">{introRest}</div>}
+      {/* J1564（K86・K96）：Google 翻訳・DeepL は入力欄が y≈190。ここは見出しの下の説明4行で入力欄が y≈520 まで下がっていた。
+          ツールの中に「いまは 標準語→○○。「⇄ 逆向き」を押すと…」が既にあるので、同じ内容の2文目はツールの下へ移す（文面は同じ・順序だけ）。凍結面は従来どおり上に置く */}
+      {!frozen && (
+        <div className="text-center space-y-2">
+          <p className="text-sm text-sub leading-relaxed">
+            標準語の文を入れれば{area}のことば「{dialect}」に、
+            「⇄ 逆向き」を押せば<b>{dialect}を標準語に</b>変換します。
+          </p>
+          {introRest}
+        </div>
+      )}
 
       {ANSWER_SECTIONS[slug]?.position === "after" && <AnswerCard sec={ANSWER_SECTIONS[slug]} />}
 
@@ -322,7 +344,13 @@ export default async function TranslateDialectPage({ params }: Props) {
           SC実測で勝っているのは /translate/<地域> なので、同じ地域の別ツールへ送るのが最短。 */}
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">
-          🧭 {area}の{dialect}を、もう少し
+          {!frozen && dialectHasArea(dialect, area) ? (
+            <>🧭 {dialect}を、もう少し</>
+          ) : (
+            <>
+              🧭 {area}の{dialect}を、もう少し
+            </>
+          )}
         </h2>
         <div className="grid gap-2">
           {qSlug && (
@@ -365,7 +393,8 @@ export default async function TranslateDialectPage({ params }: Props) {
           📚 {dialect}とは（{area}）
         </h2>
         <p className="text-sm leading-relaxed">{DIALECT_NOTES[dialect]}</p>
-        {alias && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
+        {/* J1564：変換ツールの下の導入文に同じ一文が既にある面（凍結面を除く）では繰り返さない */}
+        {alias && frozen && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
       </section>
 
       {/* 「○○弁 一覧」「<言葉> 方言」「○○弁 例文」で検索している人の受け皿。
