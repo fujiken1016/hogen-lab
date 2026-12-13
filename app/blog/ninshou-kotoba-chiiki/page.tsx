@@ -64,8 +64,8 @@ export default function Page() {
           <tbody>
               <tr className="border-b border-line align-top">
                 <td className="py-2 pr-3 font-bold whitespace-nowrap">おら／おれ</td>
-                <td className="py-2 pr-3">東日本（東北〜関東・甲信越）</td>
-                <td className="py-2 pr-3">「おれ」の変化した形とされる</td>
+                <td className="py-2 pr-3">「おら」は東日本（東北〜関東・甲信越）。「おれ」は男性の自称として全国で使う</td>
+                <td className="py-2 pr-3">「おら」は「おれ」の変化した形とされる</td>
               </tr>
               <tr className="border-b border-line align-top">
                 <td className="py-2 pr-3 font-bold whitespace-nowrap">わし</td>
@@ -81,23 +81,15 @@ export default function Page() {
         </table>
       </div>
       <p className="text-sm text-sub leading-relaxed -mt-2 mb-5">※分布は大づかみの傾向で、例外は多くあります。</p>
-      <CompareFig
-        cols={[
-          { head: "東日本に多い", items: ["おら", "おれ"] },
-          { head: "西日本に多い", items: ["わし", "うち"] },
-        ]}
-        ariaLabel="一人称の見取り図。東日本に多いのはおら・おれ、西日本に多いのはわし・うち。"
-        caption="図：一人称の大づかみな傾向（※概念図。地図ではなく、例外も多い）"
-      />
 
       <WordCard
         word="おら／おれ"
-        dialect="東日本"
-        meaning="自分。東北から関東・甲信越にかけて広く使われる"
+        dialect="おら＝東日本"
+        meaning="自分。「おら」は東北から関東・甲信越にかけて広く使われる。「おれ」は全国で使う男性の自称"
         example="おら、まだ行ったことねぇんだ"
       >
-        「おら」は「おれ」の変化した形とされます。東日本を中心に分布し、
-        年配層では男女とも使う地域があります。
+        「おら」は「おれ」の変化した形とされます。「おら」は東日本を中心に分布し、
+        「おれ」は地域を問わず男性が使い、女性も使うという注記のある県もあります（次の節で扱います）。
       </WordCard>
 
       <WordCard

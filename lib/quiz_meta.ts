@@ -209,6 +209,26 @@ export function dictEntry(dialect: string, word: string | null): WordEntry | und
   return ws.find((w) => w.word.length >= 3 && w.word !== word && word.endsWith(w.word));
 }
 
+
+/**
+ * 辞典の見出し語 w が、検定の出題語（qWords）の答えを明かしてしまうか。
+ * 出題語は「机をかく」「ゴミをなげる」「この席とっとっと？」のように句や語尾つきで書いてあるので、
+ * 完全一致だけで外すと、見出し語「かく」「なげる」「とっとっと」が意味つきで一覧に並び、
+ * 検定のネタバレになる（J1575 の監査で35方言のうち約20語が該当）。
+ * 句の末尾または先頭が見出し語と一致するもの、先頭の「〜」や末尾の「？！」だけが違うものを外す。
+ */
+function revealsQuizWord(w: string, qWords: Set<string>): boolean {
+  const wn = w.replace(/^[〜～]/, "").replace(/[？?！!。]+$/, "");
+  if (wn.length < 2) return qWords.has(w);
+  for (const q of qWords) {
+    const qn = q.replace(/^[〜～]/, "").replace(/[？?！!。]+$/, "");
+    if (qn === wn) return true;
+    if (qn.length > wn.length && (qn.endsWith(wn) || qn.startsWith(wn))) return true;
+    if (qn.length > wn.length && wn.length >= 3 && qn.includes(wn)) return true;
+  }
+  return false;
+}
+
 /**
  * その方言だけに収録がある語（他34方言の辞典に立項が無い語）。
  * 検定の出題語は**除く**（このページで意味まで並べると検定のネタバレになるため）。
@@ -226,7 +246,7 @@ export function exclusiveWords(dialect: string): WordEntry[] {
   for (const w of wordsOf(dialect)) {
     if (seen.has(w.word)) continue;
     seen.add(w.word);
-    if (quizWords.has(w.word)) continue;
+    if (quizWords.has(w.word) || revealsQuizWord(w.word, quizWords)) continue;
     if ((idx.get(w.word) ?? []).length !== 1) continue;
     out.push(w);
   }
@@ -273,7 +293,7 @@ export function sharedWords(dialect: string): { word: string; others: string[] }
   for (const w of wordsOf(dialect)) {
     if (seen.has(w.word)) continue;
     seen.add(w.word);
-    if (quizWords.has(w.word)) continue;
+    if (quizWords.has(w.word) || revealsQuizWord(w.word, quizWords)) continue;
     const others = (idx.get(w.word) ?? []).filter((d) => d !== dialect);
     if (others.length > 0) out.push({ word: w.word, others });
   }
@@ -292,6 +312,60 @@ export function sharedWords(dialect: string): { word: string; others: string[] }
  *  - homographs()   … 同じ語形が他の方言では違う意味で立項されている語（検定のひっかけ）
  * どちらも「35方言の辞典を横断して初めて出る情報」で、/translate/[slug] には無い。
  * ──────────────────────────────────────────────────────────────── */
+
+/**
+ * 2つの語釈が「同じ意味」か。
+ * 以前は正規化した文字列の完全一致だけで比べていたので、「とても」と「とても・すごく」、
+ * 「お腹がすいた」と「おなかがすいた」まで『意味が違う』に数えていた（J1575 の監査で、長崎弁の
+ * 『語釈が食い違う29語』の大半が実は同じ意味だった）。語釈を「・、／」で区切った断片のどれかが
+ * 同じ（または一方がもう一方を含む）なら同じ意味とみなす。ひとつも重ならないものだけを
+ * 『他の方言では意味がずれる語』に数える。
+ */
+const MEANING_EQUIV: [RegExp, string][] = [
+  [/お腹/g, "おなか"],
+  [/頑張/g, "がんば"],
+  [/嗅ぐ/g, "かぐ"],
+  [/慌/g, "あわ"],
+  [/崩す/g, "くずす"],
+  [/ビリ/g, "びり"],
+];
+function meaningTokens(s: string): string[] {
+  let t = normMeaning(s);
+  for (const [re, to] of MEANING_EQUIV) t = t.replace(re, to);
+  return t
+    .split(/[・、,，／/]/)
+    .map((x) => x.replace(/(ことだ|です|だ|する|いる)$/, ""))
+    .filter((x) => x.length > 0);
+}
+/** どの語釈にも出てくる言い回し（これだけの一致は『同じ意味』の根拠にしない）。例：「◯◯から見た本土」 */
+function stripGeneric(s: string): string {
+  return s.replace(/から見た|からみた|のこと|ような|という|として/g, "");
+}
+
+/** 2つの文字列に共通する連続部分の最長の長さ */
+function longestCommon(a: string, b: string): number {
+  let best = 0;
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j < b.length; j++) {
+      let k = 0;
+      while (i + k < a.length && j + k < b.length && a[i + k] === b[j + k]) k++;
+      if (k > best) best = k;
+    }
+  }
+  return best;
+}
+function sameMeaning(a: string, b: string): boolean {
+  const A = meaningTokens(a);
+  const B = meaningTokens(b);
+  for (const x of A) {
+    for (const y of B) {
+      if (x === y) return true;
+      if (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x))) return true;
+      if (longestCommon(stripGeneric(x), stripGeneric(y)) >= 3) return true; // 「ふざけて騒ぐ」と「ふざける」など
+    }
+  }
+  return false;
+}
 
 /** 語釈の表記ゆれを吸収する（括弧の補足・句点・空白を落とす） */
 function normMeaning(s: string): string {
@@ -357,7 +431,7 @@ export function homographs(
     const diff: { dialect: string; meaning: string }[] = [];
     for (const o of others) {
       const e = wordsOf(o).find((w) => w.word === word);
-      if (e && normMeaning(e.meaning) !== normMeaning(m.meaning)) {
+      if (e && !sameMeaning(e.meaning, m.meaning)) {
         diff.push({ dialect: o, meaning: e.meaning });
       }
     }

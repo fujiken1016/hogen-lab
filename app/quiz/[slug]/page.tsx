@@ -566,20 +566,20 @@ export default async function QuizDialectPage({ params }: Props) {
             ⚠️ 同じ語形でも、他の方言では意味が違う語（{homos.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
-            語形は{dialect}と同じでも、他の方言では語釈が違う{homos.length}語。
+            語形は{dialect}と同じでも、他の方言の語釈と重ならない{homos.length}語。「とても」と「とても・すごく」のような言い換えの違いは数えていません。
           </p>
           <figure className="overflow-x-auto">
             <BarChart
               id="fig-homograph"
-              title={`${dialect}と他の方言で語形が同じ語のうち、意味が食い違うものの数`}
-              desc={`語形が同じ${shared.length}語のうち、語釈まで一致するものが${shared.length - homos.length}語、語釈が食い違うものが${homos.length}語。`}
+              title={`${dialect}と他の方言で語形が同じ語のうち、語釈が重ならないものの数`}
+              desc={`語形が同じ${shared.length}語のうち、語釈が重なるものが${shared.length - homos.length}語、語釈が重ならないものが${homos.length}語。`}
               bars={[
-                { label: "語形が同じで、語釈も一致", value: Math.max(0, shared.length - homos.length), color: "var(--indigo)" },
-                { label: "語形は同じだが、語釈が違う", value: homos.length, color: "var(--primary-deep)" },
+                { label: "語形が同じで、語釈も重なる", value: Math.max(0, shared.length - homos.length), color: "var(--indigo)" },
+                { label: "語形は同じだが、語釈が重ならない", value: homos.length, color: "var(--primary-deep)" },
               ]}
             />
             <figcaption className="text-sm text-sub leading-relaxed pt-2">
-              図{figHomo}：語形が重なる{shared.length}語のうち、語釈が食い違うのは{homos.length}語。
+              図{figHomo}：語形が重なる{shared.length}語のうち、語釈が重ならないのは{homos.length}語。
             </figcaption>
           </figure>
           {/* 2つの語釈を左右に並べて見比べる中身なので表にする（§3-2「比べるものは表」）。
@@ -590,7 +590,7 @@ export default async function QuizDialectPage({ params }: Props) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[440px] text-sm border-collapse">
               <caption className="sr-only">
-                {dialect}と他の方言で語釈が食い違う{homos.length}語
+                {dialect}と他の方言で語釈が重ならない{homos.length}語
               </caption>
               <thead>
                 <tr className="border-b border-line text-left align-bottom">
@@ -700,7 +700,7 @@ export default async function QuizDialectPage({ params }: Props) {
           </li>
           {homos.length > 0 && (
             <li className="text-sm leading-relaxed">
-              {dialect}検定でいちばん間違えやすいのは、同じ語形で意味が違う{homos.length}語です。
+              同じ語形で他の方言と意味が重ならない語が{homos.length}語あります。他県の人との会話で取り違えやすい語です。
             </li>
           )}
         </ul>

@@ -14,9 +14,15 @@ const ORDER = ["kaisetsu", "column", "gengogaku", "ranking", "gogen", "guide"];
 const BY_KEY = Object.fromEntries(Object.values(MAP).map((m) => [m.key, m]));
 
 /** 記事ごとの画像。公開順の番号で6枚をローテーション＝一覧で同じ画像が隣り合わない。一覧・記事・関連で同じ画像になる */
+// 回転で当たった画像が記事の主題と食い違う記事だけ、画像を指定する。
+// J1575：九州の記事に「富士山のある町並み」(column) が当たっていた。隣り合う記事と同じ画像にならない gogen に替える。
+const KEY_OVERRIDE: Record<string, string> = {
+  "kyushu-hogen-gradation": "gogen",
+};
+
 export function eyeFor(slug: string) {
   const i = ARTICLES.findIndex((a) => a.slug === slug);
-  const m = i < 0 ? MAP["解説"] : BY_KEY[ORDER[i % ORDER.length]];
+  const m = i < 0 ? MAP["解説"] : BY_KEY[KEY_OVERRIDE[slug] ?? ORDER[i % ORDER.length]];
   return {
     src: `/eye/${m.key}-1280.webp`,
     small: `/eye/${m.key}-640.webp`,

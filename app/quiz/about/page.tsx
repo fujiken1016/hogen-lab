@@ -239,6 +239,8 @@ export default function QuizAboutPage() {
           </li>
           <li className="text-sm leading-relaxed">
             <strong>「同じ語形で意味が違う」は、辞典に立項がある方言だけを比べた結果</strong>です。
+            語釈を「・」「、」で区切った言い換えのどれかが重なれば同じ意味として数え、
+            ひとつも重ならないものだけを「意味が違う」に入れています（「とても」と「とても・すごく」は同じ意味）。
             同じ語形が地方で別の意味になるのは方言では珍しくなく、どちらかが誤りという話ではありません。
             出身地が違う人と話が食い違うのは、たいていこの型です。
           </li>
@@ -258,7 +260,7 @@ export default function QuizAboutPage() {
           </li>
           <li className="text-sm leading-relaxed">
             <strong>語形が同じ語の内訳</strong>＝他の方言と語形が重なる語のうち、
-            語釈まで一致するものと食い違うものの数です。
+            語釈が重なるものと重ならないものの数です。
           </li>
           <li className="text-sm leading-relaxed">
             <strong>近隣方言との重なり</strong>＝同じ地方の方言と、辞典が同じ語形を立てている語の数です。
@@ -308,7 +310,7 @@ export default function QuizAboutPage() {
             }))}
           />
           <figcaption className="text-sm text-sub leading-relaxed pt-2">
-            図2：他の方言と語形が同じなのに語釈が食い違う語が多い順に{topHomo.length}方言。
+            図2：他の方言と語形が同じなのに語釈が重ならない語が多い順に{topHomo.length}方言。
             ここが多い方言ほど、出身地が違う人との会話がすれ違います。
           </figcaption>
         </figure>
@@ -316,7 +318,7 @@ export default function QuizAboutPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-sm border-collapse">
             <caption className="text-left text-sm text-sub leading-relaxed pb-2">
-              方言ごとの収録語数・その方言にしか立項が無い語・他の方言と語形が重なる語・語形は同じで語釈が違う語（収録語数の多い順）
+              方言ごとの収録語数・その方言にしか立項が無い語・他の方言と語形が重なる語・語形は同じで語釈が重ならない語（収録語数の多い順）
             </caption>
             <thead>
               <tr className="border-b border-line text-left align-bottom">

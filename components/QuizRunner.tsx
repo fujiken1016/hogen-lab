@@ -125,7 +125,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
           <span>✓ 約1分</span>
           <span>✓ 登録不要</span>
         </div>
-        <button onClick={start} className="btn-primary text-lg px-10 py-4 w-full sm:w-auto min-h-[52px]">
+        <button onClick={start} className="btn-primary text-lg px-6 sm:px-10 py-4 w-full sm:w-auto min-h-[52px]">
           {dialect}検定をはじめる
         </button>
         {/* 2026-09-14: ここにあった出題方針・判定の但し書き（131字）は35方言の検定すべてに
