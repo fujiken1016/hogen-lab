@@ -38,18 +38,28 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-2xl font-bold">2. アクセス解析ツールについて</h2>
         <p>
-          当サイトは、サービス向上のためアクセス解析ツール（Google Analytics等）を利用する場合があります。
-          これらのツールはトラフィックデータの収集のためにCookieを使用します。
-          このデータは匿名で収集されており、個人を特定するものではありません。
-          Cookieを無効にすることで収集を拒否できますので、お使いのブラウザの設定をご確認ください。
+          当サイトは、サービス向上のため Google LLC のアクセス解析ツール「Google アナリティクス（GA4）」を利用しています。
+          ページを開くと、利用者のブラウザから Google に次の情報が送られます。
+        </p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>送られる情報：閲覧したページのURLと日時、参照元、クリックしたリンク、診断・クイズ・変換などの機能を使った回数と区分（診断の開始・完了、クイズの完了など。回答の中身や入力した文章は送りません）、ブラウザ・端末の種類・画面の大きさ・言語、おおよその地域、Cookieなどに保存される識別子</li>
+          <li>送り先：Google LLC（米国）</li>
+          <li>利用目的：どのページや機能がどれだけ使われているかを数え、内容の改善に使うこと</li>
+          <li>氏名・メールアドレス・住所・電話番号は送りません。個人を特定する目的でも使いません。</li>
+        </ul>
+        <p>
+          計測を止めたい場合は、
+          <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-primary-text underline">Google アナリティクス オプトアウト アドオン</a>
+          を入れるか、ブラウザのCookie設定でブロックしてください。止めても、当サイトの機能はそのまま使えます。
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-2xl font-bold">3. 広告について</h2>
+        <h2 className="text-2xl font-bold">3. 広告・フォント・アフィリエイトについて</h2>
         <p>
-          当サイトは、第三者配信の広告サービス（Google AdSense等）を利用する場合があります。
-          広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。
+          当サイトは、第三者配信の広告サービス「Google AdSense」を利用しています。
+          広告の表示・クリックの状況、閲覧したページ、Cookieなどの識別子、ブラウザ・端末の情報、IPアドレスが Google LLC に送られます。目的は、広告の配信と成果の測定です。
+          広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用します。
           パーソナライズ広告は、Googleの「広告設定」で無効にできます。詳しくはGoogleのポリシーと規約をご覧ください。
         </p>
         <p className="flex flex-wrap gap-x-4">
@@ -61,13 +71,20 @@ export default function PrivacyPage() {
           </a>
         </p>
         <p>
+          画面の文字には Google Fonts を使っています。ページを開くと、フォントのファイルを Google のサーバー（fonts.googleapis.com・fonts.gstatic.com）から読み込むため、利用者の端末のIPアドレス・ブラウザの情報が Google LLC に伝わります。目的は、文字の表示です。
+        </p>
+        <p>
           Amazonのアソシエイトとして、方言ラボは適格販売により収入を得ています。
         </p>
         <p>
-          また、「読みもの」記事には楽天アフィリエイト等による広告リンクを掲載しており、該当箇所には「PR」と明示しています。
+          また、「読みもの」記事の一部には楽天アフィリエイト・バリューコマース等による広告リンクを掲載しており、該当箇所には「PR」と明示しています。
           リンク経由で商品が購入された場合、当サイトが売上の一部を報酬として受け取ることがありますが、購入者の支払額が変わることはありません。
           商品の販売・発送・サポートは各販売事業者が行います。
         </p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>楽天（ページを開いたとき）：商品の画像を楽天グループ株式会社の画像サーバーから読み込むため、利用者の端末のIPアドレス・ブラウザの情報が楽天に伝わります。目的は画像の表示です。</li>
+          <li>各社（リンクを押したとき）：Amazon・楽天・バリューコマースなど各社のサイトに移り、購入の成果を測るために、各社がCookieなどの識別子を使います。扱いは各社のポリシーに従います。</li>
+        </ul>
       </section>
 
       <section className="space-y-2">
@@ -95,7 +112,7 @@ export default function PrivacyPage() {
         <p>本ポリシーの内容は、法令の変更やサービス内容の変更に応じて、予告なく改定されることがあります。</p>
       </section>
 
-      <p className="text-sm text-sub">制定日: 2026年8月2日</p>
+      <p className="text-sm text-sub">制定日: 2026年8月2日　最終改定: 2026年12月14日<br />運営：フジケン（個人事業主）</p>
       <p>
         <Link href="/" className="inline-flex min-h-[48px] items-center text-primary-text font-bold hover:underline">← トップにもどる</Link>
       </p>
