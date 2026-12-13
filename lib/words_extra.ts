@@ -4974,6 +4974,46 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "にがる",
       "meaning": "（お腹などが）しくしく痛む",
       "example": "腹がにがるけえ今日は休む。"
+    },
+    {
+      "word": "さみい",
+      "meaning": "寒い",
+      "example": "今日はさみいのう。"
+    },
+    {
+      "word": "ねぶたい",
+      "meaning": "眠い",
+      "example": "昼ごはんのあとはねぶたいのう。"
+    },
+    {
+      "word": "ええ",
+      "meaning": "いい",
+      "example": "この店、ええのう。"
+    },
+    {
+      "word": "なして",
+      "meaning": "どうして・なぜ",
+      "example": "なして遅れたんね？"
+    },
+    {
+      "word": "こまい",
+      "meaning": "小さい",
+      "example": "こまい財布じゃのう。"
+    },
+    {
+      "word": "じゃっかぁしい",
+      "meaning": "うるさい",
+      "example": "じゃっかぁしいけぇ、静かにしんさい。"
+    },
+    {
+      "word": "きちゃない",
+      "meaning": "汚い",
+      "example": "部屋がきちゃないのう。"
+    },
+    {
+      "word": "こすい",
+      "meaning": "ずるい",
+      "example": "それはこすいで。"
     }
   ],
   "北海道弁": [
@@ -5336,6 +5376,21 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "るいべ",
       "meaning": "凍った鮭を薄く切った刺身",
       "example": "冬はるいべが最高だべさ。"
+    },
+    {
+      "word": "なして",
+      "meaning": "どうして・なぜ",
+      "example": "なして来なかったの？"
+    },
+    {
+      "word": "やばちい",
+      "meaning": "汚い",
+      "example": "手がやばちいから洗ってきな。"
+    },
+    {
+      "word": "へくさい",
+      "meaning": "ださい・かっこ悪い",
+      "example": "その帽子、ちょっとへくさいかも。"
     }
   ],
   "津軽弁": [
@@ -7331,6 +7386,16 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "こわい",
       "meaning": "疲れた・体がだるい",
       "example": "一日畑さ出てだがら、なんぼがこわい。"
+    },
+    {
+      "word": "おどげでなえ",
+      "meaning": "容易でない・大変だ",
+      "example": "雪かぎは、おどげでなえなや。"
+    },
+    {
+      "word": "かだる",
+      "meaning": "話す・仲間に加わる",
+      "example": "おら達の話さ、かだってけろ。"
     }
   ],
   "大分弁": [
@@ -7843,7 +7908,7 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
   "熊本弁": [
     {
       "word": "たいぎゃ",
-      "meaning": "とても",
+      "meaning": "とても、本当に",
       "example": "今日はたいぎゃ暑かね。"
     },
     {
@@ -8747,6 +8812,31 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "のぼせもん",
       "meaning": "お調子者・熱中しやすい人",
       "example": "うちの兄ちゃんは、祭りとなるとのぼせもんになっとよ。"
+    },
+    {
+      "word": "いっちょん",
+      "meaning": "全然・ちっとも",
+      "example": "いっちょん分からんかった。"
+    },
+    {
+      "word": "きゃーなえる",
+      "meaning": "ひどく疲れる",
+      "example": "今日は仕事がきつうして、きゃーなえたばい。"
+    },
+    {
+      "word": "しゃっちで",
+      "meaning": "何が何でも・無理にでも",
+      "example": "しゃっちで行くって言いよらしたよ。"
+    },
+    {
+      "word": "こまか",
+      "meaning": "小さい",
+      "example": "こまか子が走りよるばい。"
+    },
+    {
+      "word": "つんたか",
+      "meaning": "冷たい",
+      "example": "このお茶、つんたかね。"
     }
   ],
   "鹿児島弁": [
@@ -9866,6 +9956,31 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "うちなーぐち",
       "meaning": "沖縄の言葉・沖縄方言",
       "example": "おじーとおばーは、家ではうちなーぐちで話してるよー。"
+    },
+    {
+      "word": "いちゅん",
+      "meaning": "行く",
+      "example": "あした、海にいちゅん。"
+    },
+    {
+      "word": "にんずん",
+      "meaning": "寝る",
+      "example": "きょうは早くにんずん。"
+    },
+    {
+      "word": "んーずん",
+      "meaning": "見る",
+      "example": "あの映画、んーずんどー。"
+    },
+    {
+      "word": "こーゆん",
+      "meaning": "買う",
+      "example": "お土産をこーゆん。"
+    },
+    {
+      "word": "かちゅん",
+      "meaning": "書く",
+      "example": "手紙をかちゅん。"
     }
   ],
   "福島弁": [
@@ -10343,6 +10458,11 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "くさし",
       "meaning": "怠け者",
       "example": "あいづはくさしで、すぐさぼるがら。"
+    },
+    {
+      "word": "どしょなし",
+      "meaning": "臆病者",
+      "example": "どしょなしだから、お化け屋敷には入らねえ。"
     }
   ],
   "茨城弁": [
@@ -10795,6 +10915,56 @@ export const EXTRA_WORDS: Record<string, WordEntry[]> = {
       "word": "おにんこ",
       "meaning": "おにぎり",
       "example": "運動会さおにんこ持ってったんだ。"
+    },
+    {
+      "word": "ちっちぇ",
+      "meaning": "小さい",
+      "example": "ちっちぇ靴だなあ。"
+    },
+    {
+      "word": "おもしー",
+      "meaning": "面白い",
+      "example": "この漫画、おもしーよ。"
+    },
+    {
+      "word": "せまこい",
+      "meaning": "狭い",
+      "example": "この部屋、せまこいなあ。"
+    },
+    {
+      "word": "めごい",
+      "meaning": "かわいい",
+      "example": "めごい子だっぺ。"
+    },
+    {
+      "word": "おがし",
+      "meaning": "おかしい・恥ずかしい",
+      "example": "人前で話すのはおがしいなあ。"
+    },
+    {
+      "word": "おじる",
+      "meaning": "降りる",
+      "example": "次の駅でおじっぺ。"
+    },
+    {
+      "word": "いぐべ",
+      "meaning": "行こう",
+      "example": "みんなで海さいぐべ。"
+    },
+    {
+      "word": "んだがら",
+      "meaning": "だから",
+      "example": "んだがら言ったっぺ。"
+    },
+    {
+      "word": "ゆんべ",
+      "meaning": "昨夜",
+      "example": "ゆんべは遅くまで起きてたっぺ。"
+    },
+    {
+      "word": "えし",
+      "meaning": "おまえ",
+      "example": "えしはどこさ行ぐのや。"
     }
   ],
   "新潟弁": [
