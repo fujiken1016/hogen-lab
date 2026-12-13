@@ -375,6 +375,9 @@ function extrasFor(text: string, from: string, spans: [number, number][]): Extra
   return found.sort((a, b) => a.at - b.at).map((f) => f.x).slice(0, 8);
 }
 
+/** A/B 凍結面の変換先（lib/ab_frozen.ts の kyoto・kansai に対応する方言名）。判定が終わったら空にしてよい（J1564） */
+const AB_FROZEN_TO: ReadonlySet<string> = new Set(["京都弁", "大阪弁"]);
+
 /**
  * 本体。最長一致で左から走査し、辞典に載っている語だけを置き換える。
  * 置き換えた位置は飛ばすので、置換結果に再度置換がかかることはない。
@@ -425,6 +428,11 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
         break;
       }
     }
+    // J1564：「ありがとう」の後ろに「ございます／ございました」が続くとき、「ありがとう」だけを方言の礼の語に替えると
+    // 「ありがとないございます」「おしょうしなございます」「おおきにございます」のように語が壊れる（実測：標準語→11方言）。
+    // その場合は「ありがとう」を替えない（後ろの「ございます」を方言が持っていればそちらだけ置き換わる＝「ありがとうがんす」）。
+    // 🔴 A/B 凍結面（/translate/kyoto・kansai ＝ 京都弁・大阪弁。lib/ab_frozen.ts）の変換結果は判定が終わるまで変えない。
+    if (matched && matched.key === "ありがとう" && !AB_FROZEN_TO.has(to) && text.startsWith("ござい", i + matched.key.length)) matched = null;
     // 辞典に無いときだけ、文の途中でも安全な定型句（「ありがとう。」→「おおきに。」の型）を当てる
     if (!matched) {
       for (const [k, entry] of soft) {
