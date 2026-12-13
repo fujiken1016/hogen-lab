@@ -108,7 +108,33 @@ const CONTEXT_GUARD: Record<string, (prev: string, next: string) => boolean> = {
   える: (prev) => !BOUNDARY_RE.test(prev),
   すい: (prev) => prev === "や",
   おい: (_prev, next) => next === "し",
+  // J1570：「さらに」（標準語）の「さら」＝新しい（阿波弁・讃岐弁・神戸弁）が当たって「新しいに」になる
+  さら: (_prev, next) => next === "に",
 };
+/** 漢字（その直前に短いかな見出しが続くとき、送りがな・活用語尾の一部であることが多い）。J1570 */
+const KANJI_RE = /[\u4E00-\u9FFF々〆]/;
+/**
+ * J1570：標準語の文（方言→標準語に標準語まじりの文を入れた場合）に当たって語を壊す短い見出し。
+ * 実測＝ブログ本文2,600文を35方言で「方言→標準語」に通し、短い（3字以下・かなのみ）見出しが当たった箇所（大分弁「きな」＝黄色が「大きな」を「大黄色」／和歌山弁「わせ」＝私の家が「合わせて」を壊す／
+ * 仙台弁「んだ」＝うん が「選んだ・読んだ」を「選うん」／飛騨弁「のま」＝雪崩 が「そのまま」を壊す ほか）。
+ * この見出しは、前が文頭・空白・句読点・括弧・中黒のときだけ当てる（単独で書かれた方言の語）。凍結面の京都弁・大阪弁は従来どおり。
+ */
+const BOUNDARY_ONLY_KEYS: ReadonlySet<string> = new Set([
+  "んだ", "かに", "ける", "こえ", "めた", "のま", "わせ", "てき", "たく", "われ", "はな", "きな", "きなか", "せる", "あたる", "かく", "がい", "いが", "たう", "らく", "かみ", "うい",
+  "ふつ", "かす", "だから",
+]);
+/** 短い見出し（かなのみ・2字以下）が漢字の直後に当たる＝送りがな・活用語尾の一部（「合わせ」「思われ」「選んだ」「聞こえ」）。方言の語なら漢字の直後には来にくい。J1570 */
+const KANA2_RE = /^[ぁ-ゖァ-ヺー]{1,2}$/;
+function shortKeyInStandardWord(key: string, text: string, i: number): boolean {
+  const prev = text[i - 1] ?? "";
+  if (KANA2_RE.test(key) && KANJI_RE.test(prev)) return true;
+  if (BOUNDARY_ONLY_KEYS.has(key)) {
+    if (BOUNDARY_RE.test(prev)) return false;
+    if (key === "んだ" && prev === "だ" && text[i - 2] === "ん") return false; // 「んだんだ」（くり返しの同意）
+    return true;
+  }
+  return false;
+}
 const MAX_KEY = 12;
 
 /** A/B 凍結面の方言名（lib/ab_frozen.ts の kyoto・kansai に対応する京都弁・大阪弁）。判定が終わったら空にしてよい（J1564）。
@@ -389,6 +415,12 @@ function extrasFor(text: string, from: string, spans: [number, number][]): Extra
       if (key.length <= SHORT_KEY_MAX && SHORT_HIRA_RE.test(key)) {
         if (KANA_RE.test(text[at - 1] ?? "") || insideStandardWord(text, at, key.length)) continue;
       }
+      // J1570：標準語の語・活用の一部に当たる短い見出し（「大きな」の「きな」・「合わせ」の「わせ」・「語のうち」の「のう」）は、意味だけの案内にも出さない。凍結面の京都弁・大阪弁は従来どおり。
+      if (!AB_FROZEN_TO.has(from)) {
+        if (shortKeyInStandardWord(key, text, at)) continue;
+        const guard = CONTEXT_GUARD[key];
+        if (guard && guard(text[at - 1] ?? "", text[end] ?? "")) continue;
+      }
       if (found.some((f) => f.x.word === key)) break;
       taken.push([at, end]);
       found.push({ at, x: { word: key, meaning: w.meaning, example: w.example ?? "", dict: from } });
@@ -484,6 +516,7 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
     if (matched && matched.entry.own && from !== STANDARD && !AB_FROZEN_TO.has(from)) {
       const rule = CONTEXT_GUARD[matched.key];
       if (rule && rule(text[i - 1] ?? "", text[i + matched.key.length] ?? "")) matched = null;
+      else if (shortKeyInStandardWord(matched.key, text, i)) matched = null; // J1570
     }
     // 辞典に無いときだけ、文の途中でも安全な定型句（「ありがとう。」→「おおきに。」の型）を当てる
     if (!matched) {

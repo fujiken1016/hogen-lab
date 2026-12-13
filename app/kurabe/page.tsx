@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ToolHero } from "@/components/ToolHero";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ShareBar from "@/components/ShareBar";
 import TypeAvatar from "@/components/TypeAvatar";
 import { REGIONS, SHINDAN_PHRASES, SHINDAN_QUESTIONS, STANDARD } from "@/lib/data";
@@ -134,6 +134,17 @@ function KurabePage() {
   const [phraseKey, setPhraseKey] = useState<string | null>(null);
   const [pick, setPick] = useState<{ dialect: string; text: string } | null>(null);
 
+  // J1570：画面（ひとこと選択 → 全国一覧 → 結果）が切り替わるたびに先頭へ戻す。
+  // 長い一覧の途中で方言をタップすると、短い結果画面の途中（フッター付近）に残って、結果のカードが画面の上に消えていた（375px実測）。
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+  }, [phraseKey, pick]);
+
   function selectPhrase(key: string) {
     track("kurabe_start", { phrase: key });
     setPhraseKey(key);
@@ -260,6 +271,9 @@ function KurabePage() {
   return (
     <div className="max-w-3xl mx-auto space-y-5 typo-ja">
       <div className="text-center space-y-2">
+        <button onClick={() => setPhraseKey(null)} className="btn-ghost text-sm min-h-[48px]">
+          ← 別のひとことを選ぶ
+        </button>
         <p className="text-sm text-sub tracking-widest">全国方言くらべ</p>
         <h1 className="font-display font-bold text-2xl sm:text-3xl">「{phraseKey}」は、どう言う？</h1>
         <p className="text-sub text-sm">

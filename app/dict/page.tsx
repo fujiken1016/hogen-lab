@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DIALECTS, DICT_COUNTS, FREE_INPUT_KEY, STANDARD, speak, unlockBadge, safeParseArray, lsSet } from "@/lib/data";
 import { PageDates } from "@/components/PageDates";
@@ -96,6 +97,18 @@ export default function DictPage() {
       <div className="text-center space-y-2">
         <h1 className="section-title">📖 みんなの方言辞書</h1>
         <p className="text-sub text-sm">地元の言い回しを投稿して辞書を育てよう（現在はこの端末内に保存されます）</p>
+      </div>
+
+      {/* J1570：「辞書」で検索して着地した人は意味を引きに来ている。このページは投稿用なので、引く場所（各方言ページの言葉一覧）を先頭で案内する */}
+      <div className="card p-4 text-sm leading-relaxed text-center space-y-2">
+        <p>
+          言葉の<strong>意味を調べたい</strong>ときは、方言ごとのページの言葉一覧（意味と例文つき・
+          <span className="whitespace-nowrap">全{DICT_COUNTS.dialects}方言</span>・
+          <span className="whitespace-nowrap">{DICT_COUNTS.total.toLocaleString()}語</span>）で引けます。
+        </p>
+        <Link href="/translate" className="btn-secondary inline-flex items-center min-h-[48px]">
+          🗣️ 方言を選んで言葉一覧を見る
+        </Link>
       </div>
 
       {seeds.length > 0 && (
