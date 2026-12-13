@@ -67,9 +67,9 @@ export default function CharPage() {
               {isOpen ? secret.tagline : "その正体は、出会った者にしか明かされない——"}
             </p>
             {isOpen ? (
-              <p className="text-white/70 text-sm leading-relaxed max-w-md mx-auto">{secret.desc}</p>
+              <p className="text-white/85 text-sm leading-relaxed max-w-md mx-auto">{secret.desc}</p>
             ) : (
-              <p className="text-white/60 text-sm leading-relaxed max-w-md mx-auto">
+              <p className="text-white/80 text-sm leading-relaxed max-w-md mx-auto">
                 方言診断の結果発表の瞬間、ごくまれに降臨する幻のキャラ。
                 <br />
                 狙って出すことはできません。出会えるかは、その日の言霊しだい。
@@ -162,10 +162,10 @@ export default function CharPage() {
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-goldgrad tracking-tight">
             {name}
-            <span className="text-sm align-top text-white/60 ml-1">ⓒ</span>
+            <span className="text-sm align-top text-white/60 ml-1" aria-hidden="true">ⓒ</span>
           </h1>
           <p className="text-sm opacity-90">
-            {type.emoji} {type.dialect}担当 —「{type.tagline}」
+            {type.emoji} {type.dialect}担当 —「{type.tagline.replace(/「/g, "『").replace(/」/g, "』")}」
           </p>
         </div>
         <div className="p-6 space-y-5 -mt-3 bg-white rounded-t-2xl relative">
@@ -288,7 +288,7 @@ export default function CharPage() {
           順位20〜76で当たっていたため、正しい受け皿へ確実に送る（新規URLは作らない）。 */}
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">
-          🧭 {area && `${area}の`}
+          🧭 {area && !type.dialect.startsWith(area.replace(/[県府都道]$/, "")) && `${area}の`}
           {type.dialect}
           を、もっと知る
         </h2>
