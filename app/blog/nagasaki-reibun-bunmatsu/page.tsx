@@ -302,6 +302,14 @@ export default function Page() {
         </Link>
       </P>
 
+      <P>
+        長崎弁の「はしる」（傷がずきずき痛む・しみる）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、出雲・岡山・山口の同じ形と並べています。
+      </P>
+
+      <P>
+        長崎弁の「いが」「こどん」は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、赤ちゃんと子どもの語として並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

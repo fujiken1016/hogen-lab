@@ -290,6 +290,14 @@ export default function Page() {
         山口弁の「ほうとくない」「いびしい」（汚い）は、<Link href="/blog/kitanai-hogen-kochanai-kokitanee-babachii" className="text-primary-text underline underline-offset-2">「汚い」の方言の記事</Link>で、他の方言と並べています。
       </P>
 
+      <P>
+        山口弁の「めげる」「やぶれる」（壊れる）は、<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
+      <P>
+        山口弁の「はしる」（傷がずきずき痛む）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、出雲・岡山・長崎の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

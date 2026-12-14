@@ -159,6 +159,10 @@ export default function Page() {
         四国4方言の語が、辞典の見出しでどこまで重なるかは、<Link href="/blog/shikoku-4hogen-tosa-dake-chigau" className="text-primary-text underline underline-offset-2">四国4方言の語の重なりを6組数えた記事</Link>にまとめています。
       </P>
 
+      <P>
+        讃岐弁には、壊れるの「めげる」と、壊すの「めぐ」があります。<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言22語を形で分けた記事</Link>で、ほかの方言と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

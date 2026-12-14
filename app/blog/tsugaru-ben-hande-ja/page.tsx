@@ -316,6 +316,10 @@ export default function Page() {
         津軽弁の「ねぷて」（眠い）と「ありがたくなる」（眠くなる）は、<Link href="/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru" className="text-primary-text underline underline-offset-2">「眠い・寝る」の方言の記事</Link>で、他の方言と並べています。
       </P>
 
+      <P>
+        津軽弁の「わらはんど」（子どもたち）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、南部弁の「わらし」と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

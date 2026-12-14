@@ -278,6 +278,14 @@ const SPECIFIC_SECOND: Record<string, { slug: string; reason: string }> = {
     slug: "kitanai-hogen-kochanai-kokitanee-babachii",
     reason: "「うたちい」は汚い・気持ち悪いの意味。汚いの方言14語を、形ごとに分けました。",
   },
+  南部弁: {
+    slug: "akachan-kodomo-hogen-oboko-yaya-warabe",
+    reason: "「おぼっこ」は赤ちゃん、「わらし」は子ども。赤ちゃん・子どもの方言20語を、形ごとに分けました。",
+  },
+  飛騨弁: {
+    slug: "mabushii-hogen-hidoroi-ababai-matsupoi",
+    reason: "「ひどるい」はまぶしいの意味。信州・出雲・土佐にも同じ形があります。辞典の14語を数えました。",
+  },
 };
 
 /** 地方ごとの受け皿（DIALECT_SPECIFIC が無いとき／2枠目に使う） */

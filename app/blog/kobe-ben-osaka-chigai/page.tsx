@@ -388,6 +388,10 @@ export default function Page() {
         「ごうわく」（腹が立つ）の仲間は、<Link href="/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu" className="text-primary-text underline underline-offset-2">「腹が立つ・怒る」の方言の記事</Link>で、名古屋・伊勢・大阪・鳥取と並べています。
       </P>
 
+      <P>
+        神戸弁の「めげる」「じゃみる」（どちらも壊れる）は、<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言の記事</Link>で、岡山・山口・讃岐・阿波の「めげる」と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

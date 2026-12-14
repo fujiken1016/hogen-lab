@@ -320,6 +320,14 @@ export default function Page() {
         「汚い」の方言（きちゃない）は、<Link href="/blog/kitanai-hogen-kochanai-kokitanee-babachii" className="text-primary-text underline underline-offset-2">「汚い」の方言の記事</Link>で、辞典の14語を形で分けています。
       </P>
 
+      <P>
+        出雲弁の「ひどろしい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言の記事</Link>で、信州・飛騨・土佐の同じ形と並べています。
+      </P>
+
+      <P>
+        出雲弁の「はしる」（傷がずきずき痛む）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、岡山・山口・長崎の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

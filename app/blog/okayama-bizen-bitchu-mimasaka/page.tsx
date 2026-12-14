@@ -338,6 +338,14 @@ export default function Page() {
         「つかーせー」（ください）は、<Link href="/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse" className="text-primary-text underline underline-offset-2">「〜してください」の方言の記事</Link>で、他の地方の言い方と並べています。
       </P>
 
+      <P>
+        岡山弁の「めげる」（壊れる）は、<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言の記事</Link>で、近畿・中国・四国の同じ形と並べています。
+      </P>
+
+      <P>
+        岡山弁には、ぴりぴり痛む「はしる」と、腹が鈍く痛む「にがる」があります。<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言13語を痛み方で分けた記事</Link>で、ほかの方言と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

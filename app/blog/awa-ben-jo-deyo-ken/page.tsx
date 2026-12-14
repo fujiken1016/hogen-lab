@@ -303,6 +303,14 @@ export default function Page() {
         「〜つかい」（〜してください）は、<Link href="/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse" className="text-primary-text underline underline-offset-2">「〜してください」の方言の記事</Link>で、他の地方の言い方と並べています。
       </P>
 
+      <P>
+        阿波弁の「めげる」「くだける」（壊れる）は、<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
+      <P>
+        阿波弁の「あばばい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言14語を形で分けた記事</Link>で、伊勢弁・讃岐弁の似た形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

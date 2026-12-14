@@ -280,6 +280,10 @@ export default function Page() {
         土佐弁の「ねぶたい」（眠い）は、<Link href="/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru" className="text-primary-text underline underline-offset-2">「眠い・寝る」の方言の記事</Link>で、和歌山・広島・長崎の同じ形と並べています。
       </P>
 
+      <P>
+        土佐弁の「ひどろい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言の記事</Link>で、信州・飛騨・出雲の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -270,6 +270,14 @@ export default function Page() {
         隣の兵庫県の、播州・但馬・淡路・丹波と神戸の言葉は、<Link href="/blog/hyogo-ben-banshu-tajima-awaji-tanba" className="text-primary-text underline underline-offset-2">「兵庫弁」は一つじゃないという記事</Link>にあります。
       </P>
 
+      <P>
+        大阪弁の「ややこ」（赤ちゃん）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、福島弁の「やや」と並べています。
+      </P>
+
+      <P>
+        大阪弁の「いてまう」（痛い目に合わせる）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、痛みを言う語とは分けて書いています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -357,6 +357,10 @@ export default function Page() {
         仙台弁の「おばんです」「おあした」は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、東北と山陰のこんばんはを並べています。
       </P>
 
+      <P>
+        仙台弁の「おぼこ」（赤ちゃん）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、南部・山形の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

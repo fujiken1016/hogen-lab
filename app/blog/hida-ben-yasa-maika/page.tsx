@@ -293,6 +293,14 @@ export default function Page() {
         飛騨弁の「あば」（さようなら）は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、新潟・信州の同じ形と並べています。
       </P>
 
+      <P>
+        飛騨弁の「ひどるい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言の記事</Link>で、信州・出雲・土佐の同じ形と並べています。
+      </P>
+
+      <P>
+        飛騨弁の「ぼぼ」「にかご」（どちらも赤ちゃん）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

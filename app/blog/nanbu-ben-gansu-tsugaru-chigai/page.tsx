@@ -284,6 +284,14 @@ export default function Page() {
         津軽弁で落花生を指す「かんとまめ」は、<Link href="/blog/kantomame-tsugaru-ben-rakkasei-peanuts" className="text-primary-text underline underline-offset-2">津軽弁の資料4つで書き方を確かめた記事</Link>にあります。南部弁の「けろ」「けんだ」（ください）は、<Link href="/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse" className="text-primary-text underline underline-offset-2">「〜してください」の方言の記事</Link>で他の地方と並べています。
       </P>
 
+      <P>
+        南部弁の「おぼっこ」（赤ちゃん）と「わらし」（子ども）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、ほかの方言と並べています。
+      </P>
+
+      <P>
+        南部弁の「まつぽい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言の記事</Link>で、福島弁の似た形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -348,6 +348,10 @@ export default function Page() {
         「ごがわく」（腹が立つ）は、<Link href="/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu" className="text-primary-text underline underline-offset-2">「腹が立つ・怒る」の方言の記事</Link>で、ごうがわく系の5語と並べています。
       </P>
 
+      <P>
+        名古屋弁の「こわける」（壊れる）は、<Link href="/blog/kowareru-hogen-megeru-kowakeru-bokkosu" className="text-primary-text underline underline-offset-2">「壊れる」「壊す」の方言の記事</Link>で、神戸・岡山・山口・讃岐・阿波の「めげる」と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

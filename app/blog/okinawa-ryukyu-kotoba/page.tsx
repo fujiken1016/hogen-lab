@@ -57,6 +57,10 @@ export default function Page() {
         「はいさい」「はいたい」などの挨拶は、<Link href="/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara" className="text-primary-text underline underline-offset-2">挨拶の方言の記事</Link>で、全国の38語と並べています。
       </P>
 
+      <P>
+        沖縄方言の「わらばー」（子ども）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、津軽・南部の「わら」の形と並べています。
+      </P>
+
       <Note title="方言か、言語か">
         言語と方言の線引きに、言語学的な絶対基準はありません。
         通じ合えるかどうかで見れば別言語に近く、歴史的な系統で見れば日本語と同じ祖先から分かれた姉妹です。
