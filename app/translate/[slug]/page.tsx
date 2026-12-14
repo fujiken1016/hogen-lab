@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CrossSite from "@/components/CrossSite";
 import ToolReads from "@/components/ToolReads";
+import ToolReadCard from "@/components/ToolReadCard";
 import TranslateTool from "@/components/TranslateTool";
 import { DIALECT_NOTES, wordsOf } from "@/lib/data";
 import { aliasParen, aliasSentence, aliasSentenceShort } from "@/lib/dialect_alias";
@@ -74,6 +75,9 @@ const REGION_HUB: Record<string, { href: string; label: string }> = {
 //   ⚠️ この1点以外の既存判断（CROSS_SITE_SLUGS / VOICE_SLUGS を広げない等）は変えていない。
 
 /** J1488：Q&A を出さない面＝A/B 効果判定中の対照面（EXPERIMENTS.md）。判定が終わるまで従来の出力のまま */
+const READ_CARD_SLUGS: ReadonlySet<string> = new Set([
+  "kobe", "nagasaki", "shizuoka", "okayama", "tsugaru", "kumamoto", "hokkaido", "yamagata", "hiroshima",
+]);
 const AI_FAQ_EXCLUDE: ReadonlySet<string> = new Set(["kyoto", "kansai"]);
 
 type Props = { params: Promise<{ slug: string }> };
@@ -289,6 +293,9 @@ export default async function TranslateDialectPage({ params }: Props) {
       {ANSWER_SECTIONS[slug]?.position === "top" && <AnswerCard sec={ANSWER_SECTIONS[slug]} frozen={frozen} />}
 
       <TranslateTool dialect={dialect} slug={slug} quizSlug={qSlug ?? undefined} voice={VOICE_SLUGS.has(slug)} frozen={frozen} />
+
+      {/* J1809：変換結果の直後に「この地域のことばを読む」1枚（固定高・記事へ）。対象地域だけ・凍結面（kyoto・kansai）には出さない */}
+      {!frozen && READ_CARD_SLUGS.has(slug) && <ToolReadCard dialect={dialect} slug={slug} />}
 
       {/* J1558（K104）：変換した直後に、その方言の相棒キャラが一言あいさつ→診断へ。凍結面（kyoto・kansai）には出さない */}
       {!frozen && type && <TranslateMascotGuide dialect={dialect} slug={slug} />}
