@@ -434,19 +434,53 @@ function extrasFor(text: string, from: string, spans: [number, number][]): Extra
  * 本体。最長一致で左から走査し、辞典に載っている語だけを置き換える。
  * 置き換えた位置は飛ばすので、置換結果に再度置換がかかることはない。
  */
+/** 入力（1文）が丸ごと標準語のひとことなら、その方言の言い方で返す。違えば null */
+function wholeConvert(text: string, to: string, idx: Map<string, IndexEntry>, keepStop = false): ConvertResult | null {
+  const { core, tail } = trimTail(text);
+  const whole = core ? wholeIndexFor(to).get(core) : undefined;
+  if (!whole || idx.has(core)) return null;
+  const hit: Hit = { source: core, ...whole };
+  // 複数文のなかの1文（keepStop）は、「〜」で終わる言い方でも文の切れ目の「。」を残す（「ありがとね〜。助かった」）
+  const rest = (keepStop ? /[。！!？?]$/ : /[。！!？?〜～]$/).test(whole.target) ? "" : tail;
+  const segments: Segment[] = [{ text: whole.target, hit }];
+  if (rest) segments.push({ text: rest });
+  return { output: whole.target + rest, segments, hits: [hit], suggestions: [] };
+}
+
 export function convert(text: string, from: string, to: string, opts?: { extras?: boolean }): ConvertResult {
   const idx = indexFor(from, to);
 
   // 入力が丸ごと「ありがとう」「疲れた」のような標準語のひとことなら、その方言の言い方をそのまま返す
   if (to !== STANDARD) {
-    const { core, tail } = trimTail(text);
-    const whole = core ? wholeIndexFor(to).get(core) : undefined;
-    if (whole && !idx.has(core)) {
-      const hit: Hit = { source: core, ...whole };
-      const rest = /[。！!？?〜～]$/.test(whole.target) ? "" : tail;
-      const segments: Segment[] = [{ text: whole.target, hit }];
-      if (rest) segments.push({ text: rest });
-      return { output: whole.target + rest, segments, hits: [hit], suggestions: [] };
+    const w = wholeConvert(text, to, idx);
+    if (w) return w;
+    // J1840（J519 の決定を変更）：複数文のとき、1文が丸ごと定型句ならその文だけ方言の言い方に置き換える
+    //   （「今日は寒いね。明日会える？」→「今日は〜。明日会える？」）。文の途中の一部には当てない（J519 の壊れ方は再発させない）。
+    //   理由＝実LINE文20本×8方言で1語でも置き換わる率が低く、体感価値が出ないため。凍結面の京都弁・大阪弁は 12/18 まで従来どおり。
+    if (from === STANDARD && !AB_FROZEN_TO.has(to)) {
+      const pieces = text.match(/[^。．！!？?\n]*[。．！!？?\n]*/g)?.filter((x) => x.length > 0) ?? [];
+      if (pieces.length >= 2) {
+        const parts = pieces.map((pc) => {
+          const lead = pc.match(/^\s*/)?.[0] ?? "";
+          const w2 = wholeConvert(pc, to, idx, true);
+          if (w2) return { r: w2, lead };
+          return { r: null as ConvertResult | null, lead: "" };
+        });
+        if (parts.some((x) => x.r)) {
+          const segs: Segment[] = [];
+          const hs: Hit[] = [];
+          let out = "";
+          pieces.forEach((pc, k) => {
+            const r = parts[k].r ?? convert(pc, from, to, opts);
+            const lead = parts[k].r ? parts[k].lead : "";
+            if (lead) segs.push({ text: lead });
+            out += lead + r.output;
+            segs.push(...r.segments);
+            hs.push(...r.hits);
+          });
+          return { output: out, segments: segs, hits: hs, suggestions: [] };
+        }
+      }
     }
   }
   const segments: Segment[] = [];

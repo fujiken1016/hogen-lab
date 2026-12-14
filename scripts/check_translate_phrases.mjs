@@ -62,20 +62,30 @@ for (const d of DIALECTS) {
     if (r.hits.length && r.output !== g && !(r.hits.length === 1 && r.hits[0].source === g)) { partial++; phrases.add(g); }
   }
 }
-// E 回帰（J519・2026-11-15）: 文の途中で「ひとこと丸ごと」の定型句が差し込まれない
-//   例＝「久しぶりに会えて」→「久しぶりだべさ！に会えて」、「ありがとうございます」→「ありがとね〜ございます」
+// E 回帰（J519・2026-11-15 → J1840・2026-12-14 で規則を変更）:
+//   旧＝定型句は入力が丸ごとそのひとことのときだけ。新＝「1文が丸ごと定型句」なら、複数文の中でもその文だけ方言の言い方にする。
+//   変わらないこと＝文の“途中”には差し込まない。例＝「久しぶりに会えて」→「久しぶりだべさ！に会えて」、「ありがとうございます」→「ありがとね〜ございます」
+//   検査＝定型句の置換は、必ず「1文のコア（句読点を除いた文）と一致」している。一致しない（文の一部）置換は NG。
+//   覆した決定＝J519（理由：実LINE文20本×8方言で1語でも置換される率が36%に頭打ち→J1840 で77%へ。memory/hogen_translate_rule_J1840.md）
 const E_SENTENCES = ["とても疲れたので、早く家に帰りたい。ありがとう。", "今日は本当に寒いね。", "久しぶりに会えてうれしい。",
   "このラーメンはとてもおいしい。", "ありがとうございます。", "疲れたけど楽しかった。", "寒いね、早く帰ろう。",
-  "おいでよ、一緒に遊ぼう。", "そんなことしたらダメだよ。", "じゃあね、また明日。", "本当にありがとう。助かった。"];
+  "おいでよ、一緒に遊ぼう。", "そんなことしたらダメだよ。", "じゃあね、また明日。", "本当にありがとう。助かった。",
+  "今日は寒いね。明日会える？", "ありがとう。助かったよ。", "疲れた。もう帰りたい。", "久しぶり！元気にしてた？",
+  "ごめん、遅れる。じゃあね。", "ありがとうございます。じゃあね。"];
+const SPLIT = /[^。．！!？?\n]*[。．！!？?\n]*/g;
+const coreOf = (x) => x.trim().replace(/[。．.、,！!？?〜～\s]+$/, "");
 let eCases = 0;
 for (const d of DIALECTS) {
   for (const t of E_SENTENCES) {
     eCases++;
     const r = convert(t, STANDARD, d);
+    const cores = new Set((t.match(SPLIT) ?? []).map(coreOf));
     for (const h of r.hits) {
       if (h.origin !== "定型句") continue;
-      if (/[〜～！!？?、]/.test(h.target) || h.target.includes(h.source) || h.target.length > h.source.length + 1) {
-        fail(`E ${d} 「${t}」→「${r.output}」（定型句「${h.source}→${h.target}」が文中に入った）`);
+      // 文のコアと一致しない定型句＝文の一部に差し込まれた
+      //   ただし従来から文中に当ててよい「語ひとつ」の定型句（softPhrases・J519 以降）は、従来の形の検査（伸ばし・感嘆符・長さ）を通ればよい
+      if (!cores.has(h.source) && (/[〜～！!？?、]/.test(h.target) || h.target.includes(h.source) || h.target.length > h.source.length + 1)) {
+        fail(`E ${d} 「${t}」→「${r.output}」（定型句「${h.source}→${h.target}」が文の途中に入った）`);
       }
     }
   }
