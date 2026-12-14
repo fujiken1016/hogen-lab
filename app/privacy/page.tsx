@@ -117,6 +117,16 @@ export default function PrivacyPage() {
         <Link href="/" className="inline-flex min-h-[48px] items-center text-primary-text font-bold hover:underline">← トップにもどる</Link>
       </p>
       <PageDates route="/privacy" type="WebPage" name="プライバシーポリシー | 方言ラボ" />
+
+      <section className="space-y-2" id="sl-consent-note">
+        <h2 className="text-2xl font-bold">Cookie等の同意と撤回</h2>
+        <p>
+          アクセス解析（Google アナリティクス）と広告（Google AdSense）は、画面下の案内で「同意する」を押したあとにだけ読み込みます。「同意しない」を選ぶか、何も選ばないあいだは、どちらも読み込みません。選んだ結果は、お使いのブラウザの localStorage（キー名 sl_consent）に保存します。変えたいときは、下のリンクから選び直せます。
+        </p>
+        <p>
+          <a href="#" data-sl-consent-open className="underline">同意の設定を開く（撤回もここから）</a>
+        </p>
+      </section>
     </article>
   );
 }
