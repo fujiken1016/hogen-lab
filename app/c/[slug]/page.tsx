@@ -102,7 +102,7 @@ export default function CharPage() {
     return (
       <div className="max-w-xl mx-auto text-center space-y-4 py-16">
         <div className="text-5xl">🔍</div>
-        <h1 className="text-3xl font-bold">このキャラは見つかりませんでした</h1>
+        <h1 className="text-3xl font-bold text-balance">このキャラは見つかりませんでした</h1>
         <Link href="/#zukan" className="btn-primary inline-flex">図鑑にもどる</Link>
       </div>
     );
@@ -234,7 +234,7 @@ export default function CharPage() {
             <div className="flex flex-wrap gap-1.5">
               {words.map((w) => (
                 <span key={w.word} className="chip bg-indigo/10 text-indigo" title={w.example}>
-                  {w.word} <span className="opacity-60">= {w.meaning}</span>
+                  {w.word} <span className="text-sub">= {w.meaning}</span>
                 </span>
               ))}
             </div>

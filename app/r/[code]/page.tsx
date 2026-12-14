@@ -24,7 +24,7 @@ export default function ResultViewPage() {
     return (
       <div className="max-w-xl mx-auto text-center space-y-4 py-16">
         <div className="text-5xl">🤔</div>
-        <h1 className="text-3xl font-bold">このコードは見つかりませんでした</h1>
+        <h1 className="text-3xl font-bold text-balance">このコードは見つかりませんでした</h1>
         <p className="text-sub text-sm">リンクが欠けているかも。送り主にもう一度確認してみてください。</p>
         <Link href="/shindan" className="btn-primary inline-flex">自分の診断をはじめる</Link>
       </div>
