@@ -13021,6 +13021,30 @@
       "cycle": 109,
       "note": "旧語釈「うるさい・わずらわしい」は裏づけが取れなかったため、語釈を「忙しい・せわしない」に差し替え（例文も差し替え）。『大分県方言類集』p154「ヤゼネー（形）多忙」（郡名の略号（玖＝玖珠郡ほか）つき。OCRは「ヤゼ子ー」）＝Wikipedia「大分弁」の「忙しい」「せわしない」と一致。「うるさい」を裏づける出典は、同書・Wikipedia・Web検索のいずれでも見つからなかった（J1209で食い違いを開示→J1215で解消）",
       "src": "国立国会図書館 次世代デジタルライブラリー『大分県方言類集』土肥健之助編（1902）資料ID 992549 p154（2026-12-03 全文OCR取得）／Wikipedia「大分弁」 https://ja.wikipedia.org/wiki/大分弁（2026-12-03 取得）"
+    },
+    {
+      "word": "ひだるか",
+      "dialect": "博多弁",
+      "status": "multi",
+      "cycle": 120,
+      "note": "goo 全国方言辞典に「ひだるか＝ひもじい・空腹だ」が熊本・佐賀の方言として収録。博多弁としての記載は確認できず＝複数地方で使う語。出題・断定には使わない",
+      "src": "https://dictionary.goo.ne.jp/leaf/dialect/3403/m0u/（熊本）・https://dictionary.goo.ne.jp/leaf/dialect/3244/m0u/（佐賀）／2026-12-22 実測"
+    },
+    {
+      "word": "ちみたい",
+      "dialect": "讃岐弁",
+      "status": "unconfirmed",
+      "cycle": 120,
+      "note": "香川県立図書館『さぬきのおもしろ方言集』は「冷たい」を「ひやこい」とし、「ちみたい」は載らない（「ちみきる」はつねる）。goo・Wikipedia でも確認できず。削除せず未確認のまま残す",
+      "src": "https://www.library.pref.kagawa.lg.jp/know/local/local_8001 ／2026-12-22 実測"
+    },
+    {
+      "word": "じゃじゃぶり",
+      "dialect": "長崎弁",
+      "status": "unconfirmed",
+      "cycle": 120,
+      "note": "goo・Wikipedia（長崎弁・佐世保弁・五島・壱岐）で語が見つからない。未確認のまま残す",
+      "src": "WebSearch 2026-12-22（goo・Wikipedia・長崎県）ヒットなし"
     }
   ]
 }
