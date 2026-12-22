@@ -11,6 +11,21 @@ import { ARTICLES } from "@/lib/articles";
 import { DIALECTS, QUIZZES, TodayWord, allBadges, allWords, getBadges, todayWord } from "@/lib/data";
 import { MASCOT_NAMES, TYPES } from "@/lib/types";
 
+// 図鑑の名前が語の途中で折れないように、折ってよい位置を指定する（J1988）
+const MASCOT_BREAKS = "ツッコミ|にゃん吉 はんなり|コン吉 めんたい|熱男 じょっぱり|りんご坊 でっかいどう|グマ 伊達|すずめ 金しゃち|メガネ 兄貴|ライオン えんむすび|宮司 麦わら|土佐犬 シーサー|ちゃん 秋田犬|まる さくらんぼ|職人 コシヒカリ|とき丸 加賀の|雅ねこ ちゃっきり|坊や 港町|ベレー猫 きびだんご|猿吉 うどん|番長 みかん|湯あがり姫 もっこす|グマ 尾曲がり|マドロス猫 わんこそば|犬 あかべこ|どん きときと|雷鳥 おかげ犬|みち助 熊野|パンダ 因幡の|しろうさぎ ふぐ提灯|志士 踊りだぬき|囃子 湯けむり|モンキー".split(" ");
+const mascotLabel = (name: string) => {
+  const hit = MASCOT_BREAKS.find((b) => b.replace("|", "") === name);
+  if (!hit) return name;
+  const [head, tail] = hit.split("|");
+  return (
+    <>
+      {head}
+      {"\u200b"}
+      {tail}
+    </>
+  );
+};
+
 const TICKER = [
   "なんしよっと？",
   "めっちゃええやん",
@@ -272,8 +287,8 @@ export default function HomeClient() {
                 <div className="flex justify-center">
                   <TypeAvatar uniq type={t} size={92} bg />
                 </div>
-                <div className="text-sm font-bold text-primary-text leading-tight mt-1 -mx-1 line-clamp-2 min-h-[2.5em] [word-break:auto-phrase]">
-                  {MASCOT_NAMES[t.slug]}
+                <div className="text-sm font-bold text-primary-text leading-tight mt-1 -mx-1 line-clamp-2 min-h-[2.5em] [word-break:keep-all] [overflow-wrap:anywhere]" data-no-phrase>
+                  {mascotLabel(MASCOT_NAMES[t.slug])}
                 </div>
                 <div className="text-sm text-sub -mx-1">{t.dialect}</div>
               </Link>
