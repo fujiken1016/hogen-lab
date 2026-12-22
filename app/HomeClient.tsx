@@ -122,15 +122,15 @@ export default function HomeClient() {
             <span>✓ 全10問</span>
             <span>✓ 登録不要</span>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="relative inline-block">
-              <Link href="/shindan" className="btn-primary cta-glow text-lg px-12 py-4">
+          <div className="flex flex-col items-stretch gap-4 max-w-sm sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="relative sm:inline-block">
+              <Link href="/shindan" className="btn-primary cta-glow text-lg px-12 py-4 !flex justify-center sm:!inline-flex">
                 診断をはじめる
               </Link>
-              <span className="stamp w-14 h-14 text-sm absolute -top-5 -right-6">無料</span>
+              <span className="stamp w-14 h-14 text-sm absolute -top-5 -right-2 sm:-right-6">無料</span>
             </div>
             {/* 検索流入の最多群は「〜弁 変換」。変換が目的の来訪者用の第2導線（GSC実測 2026-08） */}
-            <Link href="/translate" className="btn-secondary min-h-[48px] inline-flex items-center px-6 text-sm">
+            <Link href="/translate" className="btn-secondary min-h-[48px] inline-flex items-center justify-center px-6 text-sm">
               方言に変換してみる →
             </Link>
           </div>
