@@ -13045,6 +13045,30 @@
       "cycle": 120,
       "note": "goo・Wikipedia（長崎弁・佐世保弁・五島・壱岐）で語が見つからない。未確認のまま残す",
       "src": "WebSearch 2026-12-22（goo・Wikipedia・長崎県）ヒットなし"
+    },
+    {
+      "word": "さすけね",
+      "dialect": "福島弁",
+      "status": "ok",
+      "cycle": 123,
+      "note": "福島県公式「もっと知って ふくしま!」が「だいじょうぶ・問題ない」の福島の方言として紹介（例「これくらいさすけねえ」）＝辞典の意味と一致",
+      "src": "https://www.pref.fukushima.lg.jp/site/movie-now/ch-shitte-sasukene.html（WebSearch 2026-12-25）"
+    },
+    {
+      "word": "おぼこい",
+      "dialect": "名古屋弁",
+      "status": "unconfirmed",
+      "cycle": 123,
+      "note": "名古屋市の解説・Wikipedia「名古屋弁」に言及なし。JLectは高知（四国）の語として掲載。名古屋弁と断定できない＝未確認のまま残す",
+      "src": "https://www.jlect.com/entry/3889/obokoi ／ WebSearch 2026-12-25"
+    },
+    {
+      "word": "ぬくとい",
+      "dialect": "静岡弁",
+      "status": "unconfirmed",
+      "cycle": 123,
+      "note": "静岡の方言資料（県立図書館パスファインダー等）の本文に届かず、語の裏づけなし。未確認のまま残す",
+      "src": "WebSearch 2026-12-25（ヒットなし）"
     }
   ]
 }
