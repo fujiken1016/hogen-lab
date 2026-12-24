@@ -17,6 +17,7 @@ import { shake } from "@/lib/shake";
 import { COPY_FAIL_MS, COPY_OK_MS, useCopy } from "@/lib/clipboard";
 import { track } from "@/lib/ga";
 import { shareBlock } from "@/lib/share_text";
+import { shareUrls } from "@/lib/types";
 import { convert, exampleFor, type ConvertResult } from "@/lib/translate_dict";
 
 const BASE = "https://hogen.mainichi-lab.com";
@@ -133,6 +134,21 @@ export default function TranslateTool({
           `辞典に載っている語を置き換えるツールです #方言ラボ #${shownPair.to}変換`,
         ])
       : undefined;
+
+  // J2060：訳文の直下から送る。端末の共有シートが使えなければ LINE の共有画面を開く
+  function sendResult() {
+    const native = !!navigator.share;
+    const body = shareBlockText ?? "";
+    track("share", {
+      method: native ? "native" : "line",
+      content_type: window.location.pathname,
+      share_style: "wordle",
+      placement: "result_top",
+    });
+    // 共有シートを閉じた場合も reject されるので握りつぶす
+    if (native) navigator.share({ text: body, url }).catch(() => {});
+    else window.open(shareUrls(body, url).line, "_blank", "noopener,noreferrer");
+  }
 
   return (
     <div className="space-y-4">
@@ -252,18 +268,21 @@ export default function TranslateTool({
 
           {/* J1508：DeepL・Google 翻訳は、訳文のすぐ下にコピーと読み上げを置く。ここは結果の下に長い説明が続いて、
               コピーが最下部（シェアの中）にしか無く、しかも「結果だけ」をコピーする手段が無かった。 */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <button
               onClick={async () => {
                 track("translate_copy_output", { dialect: dialect ?? shownPair.to });
                 await runOutCopy(result.output);
               }}
-              className="btn-secondary text-sm min-h-[48px] px-2 inline-flex items-center justify-center gap-1.5"
+              className="btn-secondary text-sm min-h-[48px] !px-1 !gap-1 !whitespace-nowrap inline-flex items-center justify-center gap-1"
             >
-              {outCopy === "ok" ? "✓ コピー済み" : outCopy === "fail" ? "⚠️ 失敗" : "📋 コピー"}
+              {outCopy === "ok" ? "✓ 完了" : outCopy === "fail" ? "⚠️ 失敗" : "コピー"}
             </button>
-            <button onClick={() => speak(result.output)} className="btn-secondary text-sm min-h-[48px] px-2">
-              🔊 読み上げ
+            <button onClick={() => speak(result.output)} className="btn-secondary text-sm min-h-[48px] !px-1 !gap-1 !whitespace-nowrap">
+              読み上げ
+            </button>
+            <button onClick={sendResult} className="btn-secondary text-sm min-h-[48px] !px-1 !gap-1 !whitespace-nowrap">
+              送る
             </button>
           </div>
           {outCopy !== "idle" && (
