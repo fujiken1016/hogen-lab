@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -105,6 +106,7 @@ export default function Page() {
         { id: "s4", label: "辞典の神戸弁は、どこの言葉か" },
         { id: "s5", label: "Wikipedia の語彙で、辞典にない語" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -342,6 +344,34 @@ export default function Page() {
         関西の他の地域との比べ方は、
         <Link href="/blog/tohoku-kansai-hakata" className={LINK}>東北弁・関西弁・博多弁を比べた記事</Link>
         にも書いています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        大阪弁との違いの記事なので、日常で使う言い方を、辞典の神戸弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="神戸弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "ばり", "とても・すごく", "この店のラーメン、ばりうまいで。"],
+          ["とても", "ごっつ", "とても、すごく", "この店のラーメン、ごっつうまいで。"],
+          ["大丈夫", "べっちょない", "大丈夫・問題ない", "そんなん、べっちょないべっちょない。"],
+          ["違う", "ちゃう", "違う・そうではない", "それちゃうって、こっちやって。"],
+          ["じゃあ", "ほんなら", "それなら・じゃあ", "ほんなら、また明日な。"],
+          ["いくら", "なんぼ", "いくら（値段）", "おっちゃん、これなんぼ？"],
+          ["つまらない", "しょーもない", "つまらない", "しょーもない冗談言うとらんと勉強しー。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「じぶん」は「自分」ではなく「あなた」です（例文「じぶん、どこの学校行っとん？」）。「いける」は「行ける」ではなく「大丈夫・問題ない」、「まどう」は「弁償する」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/kobe" className={LINK}>神戸弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -106,6 +107,7 @@ export default function Page() {
         { id: "s4", label: "辞典の茨城弁を、東北の方言と照らすと" },
         { id: "s5", label: "辞典の茨城弁は、どこの言葉か" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -319,6 +321,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        東北との近さの記事なので、日常の返事・大丈夫・たくさん、といった言い方を、辞典の茨城弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="茨城弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["いい加減", "ごじゃっぺ", "いい加減・でたらめ", "ごじゃっぺばっか言ってんじゃねえよ。"],
+          ["大丈夫", "だいじ", "大丈夫", "転んだのけ？だいじけ？"],
+          ["そうだろう", "んだっぺ", "そうだろう", "んだっぺ、おれの言ったとおりだ。"],
+          ["たくさん・とても", "うんと", "たくさん・とても", "今年は柿がうんと採れたっぺよ。"],
+          ["少し", "ちっと", "少し", "ちっと待っててくろ。"],
+          ["行こう", "いぐべ", "行こう", "みんなで海さいぐべ。"],
+          ["だから", "んだがら", "だから", "んだがら言ったっぺ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「だいじ」は「大事」ではなく「大丈夫」で、「だんじぶ」も同じ意味で載っています（例文「転んだのけ？だいじけ？」）。「じゃんぼ」は茨城弁では「葬式」で、津軽弁の「髪の毛」とは別の語です。「ちく」は嘘、「しみじみ」は「しっかり・ちゃんと」（例文「遊んでばっかいねーで、しみじみ勉強しろよ。」）です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/ibaraki" className={LINK}>茨城弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

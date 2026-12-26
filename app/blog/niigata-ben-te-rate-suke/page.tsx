@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -105,6 +106,7 @@ export default function Page() {
         { id: "s4", label: "辞典の新潟弁は、どこの言葉と重なるか" },
         { id: "s5", label: "辞典の新潟弁は、どこの言葉か" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -298,6 +300,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        文末の記事なので、挨拶・返事・疲れた、といった一語の言い方を、辞典の新潟弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="新潟弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["調子はどう", "なじらね", "どう？・いかがですか", "最近、体の調子なじらね？"],
+          ["どういたしまして", "なじょもなじょも", "いえいえ・どういたしまして", "「ありがとねー」「なじょもなじょも」"],
+          ["ごめんね", "かんべんね", "ごめんね", "待たせてしもて、かんべんね。"],
+          ["疲れた", "なんぎー", "疲れた・つらい", "階段ばっか登って、あーなんぎー。"],
+          ["とても", "ばか", "とても・すごく（強調）", "この枝豆、ばかうんめぇて。"],
+          ["冷たい", "しゃっこい", "冷たい", "この川の水、しゃっこいて！"],
+          ["じゃあね", "あば", "じゃあね・さようなら", "あば、また明日な。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「だんだんどーも」は、辞典の出雲弁・伊予弁・鳥取弁にある「だんだん＝ありがとう」とは別で、辞典の新潟弁の語釈は「ごめんください・どうもどうも」です（例文「だんだんどーも、また寄らせてもろたて。」）。「せつない」は「切ない」ではなく「体がつらい・苦しい」、「かもう」は「構う」ではなく「からかう」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/niigata" className={LINK}>新潟弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

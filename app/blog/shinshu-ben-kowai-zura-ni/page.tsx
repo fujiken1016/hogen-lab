@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("shinshu-ben-kowai-zura-ni")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s4", label: "誘うときの言い方は4つ" },
         { id: "s5", label: "辞典の信州弁は、どこの言葉と重なるか" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -236,6 +237,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「こわい」の記事なので、感謝・謝罪・疲れた・さようなら、といった別の場面の言い方を、辞典の信州弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="信州弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["感謝", "おかたしけ", "心から感謝しています", "手伝ってくれて、おかたしけ。"],
+          ["ごめんなさい", "かにや", "ごめんなさい", "遅れちまって、かにやかにや。"],
+          ["とても疲れた", "ごしたい", "とても疲れた", "今日はごしたいから、先に寝るわ。"],
+          ["疲れた・大変", "えらい", "疲れた、大変だ", "今日は仕事でえらいだに。"],
+          ["とても", "めた", "やたら・とても", "このそば、めたうまいだに。"],
+          ["大丈夫", "あんじゃない", "心配ない・大丈夫", "そのくらいの傷ならあんじゃないよ。"],
+          ["さようなら", "あばね", "さようなら、バイバイ", "ほんなら、あばね、また明日。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「とぶ」は「飛ぶ」ではなく「走る」で、例文は「遅刻するで、とんでけ！」です。「いただきました」は食べ始めの挨拶ではなく「ごちそうさまでした」です。「おかたしけ」（心から感謝）と「かにや」（ごめんなさい）は、どちらも短い語ですが、場面は逆です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/shinshu" className={LINK}>信州弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

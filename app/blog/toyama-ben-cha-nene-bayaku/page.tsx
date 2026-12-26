@@ -7,7 +7,7 @@ import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
 import { CompareFig } from "@/components/ArticleFigs";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("toyama-ben-cha-nene-bayaku")!;
 
@@ -67,6 +67,7 @@ export default function Page() {
         { id: "s4", label: "「ねね」「ばやく」「だら」を、Wikipedia と見比べる" },
         { id: "s5", label: "辞典の富山弁は、どこの言葉と重なるか" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -238,6 +239,34 @@ export default function Page() {
         北陸の隣の新潟弁の文末は、
         <Link href="/blog/niigata-ben-te-rate-suke" className={LINK}>新潟弁の「〜て」を数えた記事</Link>
         で読めます。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ちゃ」の記事なので、挨拶・返事・だるい、といった日常の言い方を、辞典の富山弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="富山弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "きのどくな", "ありがとう・恐縮です", "こんなにもろて、きのどくな〜。"],
+          ["こんにちは", "まいどはや", "こんにちは・どうも", "まいどはや、ちょっこし寄ってかれ。"],
+          ["いいえ", "なーん", "いいえ・全然（〜ない）", "「重かったろ？」「なーん、平気やちゃ」"],
+          ["大丈夫", "つかえん", "大丈夫・構わない", "明日でもつかえんよ、急がんでいいちゃ。"],
+          ["だるい", "だやい", "だるい・おっくうだ", "今日はなんか体がだやいわ。"],
+          ["新鮮な", "きときと", "新鮮な・生きがいい", "この刺身、きときとやちゃ。"],
+          ["ばか", "だら", "ばか・あほ", "なん言うとんが、だらやなぁ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「きのどくな」は「気の毒」ではなく「ありがとう・恐縮です」です。「だいてやる」は「抱いてやる」ではなく「おごってやる」（例文「今日はおれがだいてやるから、遠慮せんと食べられ。」）。「つかえん」は「使えない」ではなく「大丈夫・構わない」、「あたる」は「当たる」ではなく「もらう」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/toyama" className={LINK}>富山弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

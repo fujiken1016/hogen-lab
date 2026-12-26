@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("wakayama-ben-ise-chikai")!;
 
@@ -63,6 +63,7 @@ export default function Page() {
         { id: "s4", label: "大阪弁との重なりは、2語だけ" },
         { id: "s5", label: "語尾を数える：「わ」「よ」「で」と、「ら」「のし」" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -240,6 +241,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        伊勢弁との重なりの記事なので、日常の言い方を、辞典の和歌山弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="和歌山弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["たくさん", "ようさん", "たくさん", "みかん、ようさんもろたで。"],
+          ["全然", "でんでん", "全然", "宿題、でんでんやってないわ。"],
+          ["疲れた", "しんだい", "疲れた、だるい", "今日は一日歩いてしんだいわ。"],
+          ["つらい", "せこい", "つらい、苦しい", "坂道を自転車で登ったらせこいわ。"],
+          ["いいよ", "かまん", "かまわない・いいよ", "先に食べてもろてかまんで。"],
+          ["帰る", "いんでくる", "帰る", "暗うなってきたし、もういんでくるわ。"],
+          ["また来てね", "おいなーよ", "また来てね", "ほいたら、またおいなーよ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「つむ」は「混む、渋滞する」です（例文「今日は42号線がようつんでるわ。」）。辞典の伊予弁では同じ「つむ」が「（髪を）切る」で載っています。「ほる」は「掘る」ではなく「捨てる」、「おっさん」は「お坊さん（和尚さん）」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/wakayama" className={LINK}>和歌山弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

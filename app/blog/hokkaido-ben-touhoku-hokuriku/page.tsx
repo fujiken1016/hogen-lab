@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -83,6 +84,7 @@ export default function Page() {
         { id: "s4", label: "出典を確認できたのは56語" },
         { id: "s5", label: "文末の「べ」「しょ」「かい」と「なまら」" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -260,6 +262,34 @@ export default function Page() {
         「おだつ」（調子に乗る）のように、地域をまたいで使われる語は、
         <Link href="/blog/chousi-ni-noru-hogen" className={LINK}>「調子に乗る」の方言を全国で並べた記事</Link>
         で見られます。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「なまら」だけでなく、別れ際・気にしないで・大変だ、といった日常の言い方を、辞典から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="北海道弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "なまら", "とても、すごく", "このラーメン、なまらうまいべさ！"],
+          ["じゃあね", "したっけ", "それじゃあ・じゃあね", "したっけ、また明日ね〜。"],
+          ["気にしないで", "なんも", "いいえ、気にしないで", "なんもなんも、気にしないでいいっしょ"],
+          ["寒い", "しばれる", "凍えるほど寒い", "今朝はしばれるね〜、水道凍るんでないかい。"],
+          ["かわいい", "めんこい", "かわいい", "この子犬、なまらめんこいべさ"],
+          ["どうしたの", "なした", "どうしたの", "なした？顔色悪いんでないかい。"],
+          ["大変だ", "ゆるくない", "大変だ、楽ではない", "毎朝の雪かきはゆるくないわ"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「はく」は、辞典の語釈が「手袋を身につける」で、例文は「しばれるから手袋はいて行きなさい」です。靴や靴下の話とは限りません。「なんも」は「何も」ではなく「いいえ、気にしないで」です。「なして」（どうして・なぜ）と「なした」（どうしたの）は一字違いで、聞き返す形が変わります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/hokkaido" className={LINK}>北海道弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

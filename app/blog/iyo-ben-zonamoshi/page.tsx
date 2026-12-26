@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -89,6 +90,7 @@ export default function Page() {
         { id: "s3", label: "辞典の例文の語尾を数えると" },
         { id: "s4", label: "辞典の伊予弁は、どこの言葉か" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -272,6 +274,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ぞなもし」の記事なので、いま使う側の言い方を、辞典の伊予弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="伊予弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "だんだん", "ありがとう", "ようしてくれて、だんだん。"],
+          ["どういたしまして", "いーえのことよ", "どういたしまして", "お礼を言われたら、いーえのことよって返すんよ。"],
+          ["いいよ", "かまん", "かまわない・いいよ", "そんなん気にせんでかまんよ。"],
+          ["たくさん", "ようけ", "たくさん", "みかんようけもろたけん、持って帰りや。"],
+          ["とても", "がいに", "ものすごく", "今日はがいに暑いわい。"],
+          ["面倒くさい", "たいぎい", "面倒くさい・だるい", "雨やけん、外出るのたいぎいわい。"],
+          ["だから", "ほじゃけん", "だから", "ほじゃけん、早う行こうって言うたのに。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「いたむ」は「痛む」ではなく「壊れる」です（例文「古い時計がとうとういたんでしもた」）。「たちまち」は「すぐに」ではなく「とりあえず」、「おせ」は「大人」、「つむ」は「（髪を）切る」です。「つむ」は辞典の和歌山弁だと「混む、渋滞する」で、同じ語でも意味が違います。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/iyo" className={LINK}>伊予弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

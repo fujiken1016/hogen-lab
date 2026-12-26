@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -96,6 +97,7 @@ export default function Page() {
         { id: "s4", label: "「〜しなさい」は3つの旧国で形が違う" },
         { id: "s5", label: "研究は「3国の対立は多くない」と言う" },
         { id: "s6", label: "変換ツールの出力は、どの地域向けか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -299,6 +301,34 @@ export default function Page() {
         語尾や活用が直らない理由は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にあります。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「すごく」の4語は別の節にあるので、ここでは別の場面の言い方を、辞典の岡山弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="岡山弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["だめだ", "おえん", "だめだ・いけない", "そがんことしたらおえんが。"],
+          ["大丈夫", "せわーねー", "大丈夫、心配ない", "けがはもうせわーねーけー、心配すな。"],
+          ["たくさん", "ぎょうさん", "たくさん", "桃をぎょうさんもろうたんじゃ。"],
+          ["しんどい", "えれー", "しんどい、疲れた", "坂道上ってきて、えれーわ。"],
+          ["怖い", "きょうてー", "怖い・恐ろしい", "夜のあの道はきょうてーけえ通らんのじゃ。"],
+          ["ばか", "あんごー", "ばか・あほう", "あんごーなこと言うなや。"],
+          ["だから", "じゃけえ", "だから", "雨が降りょーるんじゃけえ、傘持ってけー。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「いぬ」は「犬」ではなく「帰る・去る」、「おごる」は「奢る」ではなく「叱る、怒る」です（例文「宿題を忘れて先生におごられたが。」）。「うつる」は「似合う」、「のせる」は「傘に入れる」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/okayama" className={LINK}>岡山弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

@@ -7,7 +7,7 @@ import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
 import { CompareFig } from "@/components/ArticleFigs";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("izumo-ben-zuzu-tohoku")!;
 
@@ -65,6 +65,7 @@ export default function Page() {
         { id: "s5", label: "語尾を数える：「わ」が31文" },
         { id: "s6", label: "ズーズー弁が飛び地になった理由は、3つの説がある" },
         { id: "s7", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s8", label: "よくある質問" },
         { id: "s9", label: "まとめ" },
       ]} />
@@ -265,6 +266,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        東北との重なりの記事なので、日常の挨拶・だめ・たくさん、といった言い方を、辞典の出雲弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="出雲弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "だんだん", "ありがとう", "いつもお世話になーまして、だんだんね。"],
+          ["元気ですか", "まめなかね", "元気ですか", "おばちゃん、まめなかね？まめにしちょーかね。"],
+          ["だめ", "いけん", "だめ・よくない", "そげなことしちゃいけんわ。"],
+          ["ばか", "だらず", "ばか・あほ", "そげなことすーだないが、このだらずが。"],
+          ["たくさん", "えっぱい", "たくさん", "みかんをえっぱいもらったわ。"],
+          ["冷たい", "ちべたい", "冷たい", "井戸の水はちべたいねえ。"],
+          ["大きい", "いかい", "大きい", "畑でいかい大根がとれたわ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「めーわくする」は「迷惑する」ではなく「ありがたく思う、恐縮する」です（例文「わざわざ来てもろてめーわくするわ。」）。「ためらう」は「体を労わる、養生する」、「ごす」は「くれる、〜してくれる」、「しわい」は「つらい、しんどい」です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/izumo" className={LINK}>出雲弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s8">よくある質問</H2>

@@ -7,7 +7,7 @@ import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
 import { StepFig } from "@/components/ArticleFigs";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("tsugaru-ben-hande-ja")!;
 
@@ -68,6 +68,7 @@ export default function Page() {
         { id: "s5", label: "津軽と南部は、別の言葉" },
         { id: "s6", label: "辞典の津軽弁は、どこの言葉と重なるか" },
         { id: "s7", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s8", label: "よくある質問" },
         { id: "s9", label: "まとめ" },
       ]} />
@@ -257,6 +258,34 @@ export default function Page() {
         同じ東北の仙台弁の文末は、
         <Link href="/blog/sendai-ben-ccha-dakara" className={LINK}>仙台弁の「〜っちゃ」を数えた記事</Link>
         で読めます。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        挨拶・おいしい・かわいい・だめ、といった場面ごとに、辞典の津軽弁から7語を引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="津軽弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "ありがとごす", "ありがとうございます", "手伝ってけで、ありがとごす"],
+          ["おはよう", "おはようごす", "おはようございます", "おはようごす、今日も寒いの。"],
+          ["とても", "たんげ", "すごく、とても", "今日はたんげさみな"],
+          ["だめ", "まいね", "だめだ、いけない", "そったらことしてまいねじゃ"],
+          ["おいしい", "め", "おいしい", "このりんご、め！"],
+          ["かわいい", "めごい", "かわいい", "めごいわらしだっきゃ"],
+          ["じゃあね", "へば", "じゃあね", "へばな、また明日。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「め」は「目」ではなく「おいしい」で、例文は「このりんご、め！」です。「ける」は「蹴る」ではなく「あげる・くれる」（例文「余ったりんご、おめさける。」）。「じゃんぼ」は津軽弁では髪の毛ですが、辞典の茨城弁には「葬式」の意味で載っています。「ありがとごす」と「ありがどごす」は、辞典に両方の形があります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/tsugaru" className={LINK}>津軽弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s8">よくある質問</H2>

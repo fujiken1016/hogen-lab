@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("yamagata-ben-basama-zuntsa-yaroko")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s3", label: "「山形弁」は1つではない" },
         { id: "s4", label: "文の終わりの形と、例文の数" },
         { id: "s5", label: "変換ツールで、呼び方はどう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -217,6 +218,34 @@ export default function Page() {
         山形弁の「うだる」「かます」は、
         <Link href="/blog/yamagata-udaru-kamasu" className={LINK}>山形弁の「うだる」「かます」を読んだ記事</Link>
         にあります。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        人の呼び方の記事なので、ここでは呼び方以外の日常の言い方を、辞典の山形弁から7語引きました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="山形弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "おしょうしな", "ありがとう", "わざわざ来てけで、おしょうしな。"],
+          ["相づち", "んだ", "そうだ・そうだね（相づち）", "んだんだ、おれもそう思ってだず。"],
+          ["おいしい", "んめ", "おいしい", "今年の米はとりわけんめな。"],
+          ["かわいい", "めんごい", "かわいい", "この猫っこ、なんぼめんごいごど。"],
+          ["大丈夫", "さすけね", "差し支えない・大丈夫", "そのぐらいの傷ならさすけね。"],
+          ["だめだ", "やくたね", "役に立たない、だめだ", "そったなやり方じゃやくたねぞ"],
+          ["怒る", "ごしゃぐ", "怒る・叱る", "宿題さねど、母ちゃんにごしゃがれっぞ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「ありがとう」が辞典に2語あります。「おしょうしな」は注記なし、「もっけだ」は「（庄内）」と注記された語です。山形県のどこで聞くかで変わる可能性がありますが、辞典の注記から言えるのはここまでです。「け」は「食べろ」（辞典の注記は「「く」は食べる」）で、例文は「遠慮さねで、ほれ、け！」。「うだる」は捨てる、「かます」はかき混ぜる、です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/yamagata" className={LINK}>山形弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>
