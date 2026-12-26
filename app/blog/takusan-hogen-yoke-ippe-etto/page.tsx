@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("takusan-hogen-yoke-ippe-etto")!;
 
