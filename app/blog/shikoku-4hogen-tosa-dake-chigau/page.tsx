@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("shikoku-4hogen-tosa-dake-chigau")!;
 
@@ -62,6 +62,7 @@ export default function Page() {
         { id: "s3", label: "四国の中と外、どちらと重なるか" },
         { id: "s4", label: "共通の語と、土佐弁が重なる5語" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う場面を、4方言で並べる" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -199,6 +200,35 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う場面を、4方言で並べる</H2>
+      <P>
+        「とても」「帰る」「面倒」といった日常の場面ごとに、辞典の阿波弁・讃岐弁・伊予弁・土佐弁で、どの語が載っているかを並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="四国4方言の日常の場面と、辞典の語・語釈（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "阿波弁", "讃岐弁", "伊予弁", "土佐弁"]}
+        rows={[
+          ["とても", "ごっつい（とても、すごい）", "がいに（とても、すごく）", "がいに（ものすごく）", "こじゃんと（とても・たくさん）"],
+          ["帰る", "いぬ（帰る）", "いぬ（帰る）", "いんでこーわい（帰りますね）", "いぬる（帰る）"],
+          ["面倒", "たいそう（面倒くさい）", "たいぎい（面倒くさい・億劫だ）", "たいぎい（面倒くさい・だるい）", "おっこう（面倒、大ごと）"],
+          ["大丈夫・かまわない", "かんまん（かまわない、大丈夫）", "辞典に無し", "かまん（かまわない・いいよ）", "だいじない（差し支えない、大丈夫だ）"],
+          ["疲れた", "しんだい（疲れた、だるい）", "辞典に無し", "辞典に無し", "だれる（疲れる）"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「辞典に無し」は、その方言で使わないという意味ではなく、方言ラボの辞典に見出しが無いということです。「いぬ」は、辞典の阿波弁・讃岐弁では「帰る」、土佐弁は「いぬる」の形で「帰る」です。伊予弁の辞典には「いぬ」そのものの見出しは無く、「いんでこーわい（帰りますね）」が載っています。「たいぎい」は讃岐弁・伊予弁に同じ形で載っていて、阿波弁は「たいそう」、土佐弁は「おっこう（面倒、大ごと）」と、同じ場面でも見出しの形が分かれます。「だれる」は、辞典の土佐弁では「疲れる」（例文「今日はこじゃんとだれたにゃあ。」）で、標準語の「だれる」（だらける）と読むと取り違えます。
+      </P>
+      <P>
+        ここにない語は、各県の変換ツール（
+        <Link href="/translate/awa" className="text-primary-text underline underline-offset-2">阿波弁</Link>・
+        <Link href="/translate/sanuki" className="text-primary-text underline underline-offset-2">讃岐弁</Link>・
+        <Link href="/translate/iyo" className="text-primary-text underline underline-offset-2">伊予弁</Link>・
+        <Link href="/translate/tosa" className="text-primary-text underline underline-offset-2">土佐弁</Link>
+        ）に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

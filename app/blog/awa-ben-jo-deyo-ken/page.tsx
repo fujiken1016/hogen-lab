@@ -7,7 +7,7 @@ import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
 import { CompareFig } from "@/components/ArticleFigs";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("awa-ben-jo-deyo-ken")!;
 
@@ -68,6 +68,7 @@ export default function Page() {
         { id: "s4", label: "辞典の阿波弁は、どこの言葉と重なるか" },
         { id: "s5", label: "意味別に見る、阿波弁の言葉" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -247,6 +248,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        お礼への返し・大丈夫・疲れた・夕方、といった日常の言い方を、辞典の阿波弁から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="阿波弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["どういたしまして", "どちらいか", "どういたしまして", "「ありがとうよ」「どちらいか」"],
+          ["大丈夫", "いける", "大丈夫、問題ない", "これ、まだ食べてもいける？"],
+          ["疲れた", "しんだい", "疲れた、だるい", "今日は仕事が忙しゅうて、ほんましんだいわ。"],
+          ["おもしろい", "おもっしょい", "おもしろい", "阿波踊りはほんまにおもっしょいでよ。"],
+          ["暖かい", "ぬくい", "暖かい", "今日はぬくいけん散歩日和じゃ。"],
+          ["夕方", "ばんげ", "夕方、晩", "ばんげになったら涼しゅうなるけん。"],
+          ["お願い", "〜つかい", "〜してください", "ちょっと待っとってつかい。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「いぬ」は「犬」ではなく「帰る」（例文「暗うなってきたけん、そろそろいぬわ。」）で、辞典の大阪弁・神戸弁・岡山弁・讃岐弁にも「帰る」で載っています。「かく」は「描く・書く」ではなく「（机などを）担いで運ぶ」（例文「机かくの、ちょっと手伝って。」）で、辞典の大分弁の「かく」は「担ぐ・持ち上げる」です。「あばばい」は「まぶしい」（例文「朝日があばばいなぁ。」）で、辞典の伊勢弁にも同じ語釈で載っています。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/awa" className="text-primary-text underline underline-offset-2">阿波弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

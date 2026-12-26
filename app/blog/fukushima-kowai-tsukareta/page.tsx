@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -89,6 +90,7 @@ export default function Page() {
         { id: "s3", label: "辞典107語のうち、使用地域がわかる12語" },
         { id: "s4", label: "「こわい」は怖いだけでなく、疲れたの意味もある" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -287,6 +289,34 @@ export default function Page() {
         東北の方言の見比べは、
         <Link href="/blog/tohoku-kansai-hakata" className={LINK}>東北弁・関西弁・博多弁の比較記事</Link>
         も参考になります。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        大丈夫・こんばんは・ください・冷たい、といった日常の言い方を、辞典の福島弁から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="福島弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["大丈夫", "さすけね", "大丈夫・差し支えない", "そのぐらい汚れたって、さすけね。"],
+          ["どうしよう", "なじょすっぺ", "どうしよう", "雨降ってきたぞ、なじょすっぺ。"],
+          ["こんばんは", "おばんです", "こんばんは", "おばんです、今日も冷えっない。"],
+          ["最高だ", "こでらんにぇ", "たまらない・最高だ", "風呂上がりのビールはこでらんにぇなぁ。"],
+          ["ください", "くなんしょ", "ください", "そのりんご、ふたつくなんしょ。"],
+          ["冷たい", "ひゃっこい", "冷たい", "この井戸水、ひゃっこくてんめえなぁ。"],
+          ["かわいい", "めんげ", "かわいい", "めんげ犬っこだごど。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「あやまった」は「謝った」ではなく「困った・参った」（例文「財布忘れできて、いやーあやまったなぁ。」）です。「ずねー」は「大きい」（例文「今年のかぼちゃはずねーなぁ。」）です。「ばっち」は「末っ子」（例文「うちのばっちはまーだ甘えん坊だ。」）で、辞典の秋田弁にも同じ語釈で載っています。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/fukushima" className="text-primary-text underline underline-offset-2">福島弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

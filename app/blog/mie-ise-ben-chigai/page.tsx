@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -83,6 +84,7 @@ export default function Page() {
         { id: "s4", label: "「おだっとる」が変換されない理由" },
         { id: "s5", label: "文末の「に」は、伊勢弁の目印" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -265,6 +267,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        気にしないで・おいでよ・冷たい・すぐに、といった日常の言い方を、辞典の伊勢弁から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="伊勢弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["かまわない", "だんない", "かまわない・差し支えない", "気にせんでもだんないに。"],
+          ["満腹で苦しい", "ずつない", "（満腹などで）苦しい", "食べすぎてずつないわ。"],
+          ["おいでよ", "おいない", "いらっしゃい、おいでよ", "また近くまで来たら遊びにおいないな。"],
+          ["冷たい", "ひやかい", "冷たい", "井戸の水はひやかいなあ。"],
+          ["〜だから", "やもんで", "〜だから", "雨やもんで、洗濯もん入れといたに。"],
+          ["すぐに", "じっき", "すぐに", "じっき戻るで、ここで待っとって。"],
+          ["くすぐったい", "こそばい", "くすぐったい", "背中こそばいで、やめてさ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「えらい」は、辞典の伊勢弁では「疲れた」（例文「今日はほんまえらいわ。」）です。辞典の京都弁の「えらい」は「とても・大変」で、同じ字で意味が変わります。「ござる」は「いらっしゃる（尊敬語）」（例文「先生がうちにござったんさ。」）で、辞典の出雲弁にも「いらっしゃる、来られる」で載っています。「つる」は「吊る」ではなく「（机を二人で）運ぶ」で、信州弁・名古屋弁にも載っています。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/ise" className="text-primary-text underline underline-offset-2">伊勢弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

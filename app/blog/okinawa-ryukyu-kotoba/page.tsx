@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, WordCard, Sources, ShindanCta } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 
 const article = getArticle("okinawa-ryukyu-kotoba")!;
@@ -173,6 +174,34 @@ export default function Page() {
         ここで挙げた語を実際の文で見たいときは、
         <Link href="/translate/okinawa" className="text-primary-text underline underline-offset-2">沖縄方言 変換</Link>に標準語の文を入れてみてください。
         変換されるのは辞典に載っている語で、語尾や活用は標準語のまま残ります。
+      </P>
+
+      <H2>日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ちゅら」「めんそーれ」「にふぇーでーびる」のほかに、旅先で耳にする日常の言い方を、辞典の沖縄方言から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="沖縄方言の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["こんにちは（男性）", "はいさい", "こんにちは（男性。女性は「はいたい」）", "はいさい！ちゃーがんじゅーね？"],
+          ["こんにちは（女性）", "はいたい", "こんにちは（女性の挨拶）", "はいたい、ちゃーがんじゅーね？"],
+          ["とても", "でーじ", "とても・大変", "今日はでーじ暑いさー。"],
+          ["おいしい", "まーさん", "おいしい", "この沖縄そば、でーじまーさん！"],
+          ["あれまあ", "あきさみよー", "あれまあ！（驚き）", "あきさみよー！財布忘れてきたさー。"],
+          ["相づち", "だからよー", "そうだよね（同意の相槌）", "「今日暑いね」「だからよー」"],
+          ["おしゃべり", "ゆんたく", "おしゃべり、雑談", "近所のおばーとゆんたくそーたん。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「はいさい」は男性、「はいたい」は女性の挨拶で、辞典の語釈も分かれています。「てーげー」は辞典で「だいたい、適当」（例文「てーげーにしとけばいいさー。」）です。「あんまさん」は「体がだるい」（例文「夏バテでちょっとあんまさんさー。」）で、「あんまー」（お母さん）とは別の語です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/okinawa" className="text-primary-text underline underline-offset-2">沖縄方言の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2>まとめ</H2>

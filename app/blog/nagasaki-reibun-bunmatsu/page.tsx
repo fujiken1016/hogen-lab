@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
@@ -84,6 +85,7 @@ export default function Page() {
         { id: "s5", label: "「〜とる」と「〜よる」の言い分け" },
         { id: "s6", label: "変換ツールに入れると、どこまで変わるか" },
         { id: "s7", label: "長崎弁の例文を作るときの手順" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s8", label: "よくある質問" },
         { id: "s9", label: "まとめ" },
       ]} />
@@ -271,6 +273,34 @@ export default function Page() {
         この手順は、辞典の例文の形を並べ直したものです。
         長崎の人が自然だと感じるかどうかは、この記事では確かめていません。
         地元の人に見てもらえる場合は、その指摘を優先してください。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        語尾の「ばい」「たい」の次に、日常の言い方を知りたい人向けに、辞典の長崎弁から7語だけ並べました。
+        （2026年12月26日・方言ラボの辞典）
+      </P>
+      <CompactTable
+        caption="長崎弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "ばり", "とても", "このちゃんぽん、ばりうまか。"],
+          ["疲れた", "きつか", "疲れた、しんどい", "今日は仕事のきつかったー。"],
+          ["いいえ", "うんにゃ", "いいえ・違う", "うんにゃ、そがんことなかよ。"],
+          ["それなら", "あいば", "それなら・それでは", "あいばね、また明日！"],
+          ["どうして", "なして", "どうして・なぜ", "なして昨日は来んやったと？"],
+          ["驚く", "たまがる", "驚く・びっくりする", "急に声かけられてたまがったばい。"],
+          ["歩き回る", "さるく", "歩き回る・ぶらつく", "休みの日は長崎ん街ばさるいてまわる。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「ねまる」は長崎弁では「（食べ物が）腐る」（例文「この牛乳、ねまっとるけん飲まれんよ。」）です。辞典の南部弁・新潟弁・富山弁・飛騨弁では「座る」の意味で、博多弁は長崎と同じ「腐る」です。「でけん」は「できない」と読み違えやすい語ですが、辞典の語釈は「だめだ・してはいけない」（例文「廊下ば走ったらでけんよ。」）です。「つ」は一字で「かさぶた」（例文「膝んつばはがしたらいかんよ。」）で、辞典の熊本弁にも「かさぶた」で載っています。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/nagasaki" className="text-primary-text underline underline-offset-2">長崎弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s8">よくある質問</H2>
