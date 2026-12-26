@@ -13093,6 +13093,54 @@
       "cycle": 124,
       "note": "伊勢市立図書館の児童向け配布資料が『伊勢のことばクイズ』の出題語として掲載（かんぴんたん／道がつんどる／おおきんな）＝伊勢の語であることは公的資料で確認。ただし資料は解答欄が空で意味の記載なし＝辞典の語釈は未照合。未確認のまま残す（断定・出題に使わない）",
       "src": "伊勢市立伊勢図書館『伊勢の方言（伊勢弁）について調べよう』(2019.6) https://iselib.city.ise.mie.jp/lib/files/jidou_iseben.pdf（2026-12-26 開封）"
+    },
+    {
+      "word": "けっこい",
+      "dialect": "伊予弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：jlect は静岡の語として収録・Wikipedia/Wiktionary 伊予弁に無し",
+      "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "びびんこ",
+      "dialect": "土佐弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：高知大『高知方言ガイド』等に項目なし",
+      "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "いんちゃん",
+      "dialect": "名古屋弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：名古屋市・Wikipedia に記載なし",
+      "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "ちんちょか",
+      "dialect": "長崎弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：長崎市公式の方言ページに無し",
+      "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "んまそい",
+      "dialect": "富山弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：富山県方言番付表の記事等に無し",
+      "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "まんまんしゃん",
+      "dialect": "博多弁",
+      "status": "unconfirmed",
+      "cycle": 125,
+      "note": "第125回 WebSearch 未確認：辞書サイト1件（幼児語・仏様）のみで一次に近い出典なし",
+      "src": "WebSearch(標準) 2026-12-27"
     }
   ]
 }
