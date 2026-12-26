@@ -127,6 +127,32 @@ export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {
         <p className="text-sm text-sub leading-relaxed text-center">
           言葉の一覧（意味・例文つき）は、方言ごとのページにまとめています。
         </p>
+        {/* J2088（K78）：このページに既にある数（方言数・辞典の語数・言い比べ例数）を数字ボックスと表にした。新しい事実なし */}
+        <div className="stats">
+          <div className="stat"><b>{n}方言</b><span>{names}</span></div>
+          <div className="stat"><b>{cfg.dialects.reduce((a, x) => a + wordsOf(x.name).length, 0)}語</b><span>この{n}方言の辞典の語数</span></div>
+          <div className="stat"><b>{phraseRows.length}例</b><span>言い比べに並べたひとこと</span></div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-sub border-b border-line">
+                <th scope="col" className="py-2 pr-3">方言</th>
+                <th scope="col" className="py-2 pr-3">地域</th>
+                <th scope="col" className="py-2 pr-3">辞典の語数</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cfg.dialects.map((x) => (
+                <tr key={x.name} className="border-b border-line align-top">
+                  <th scope="row" className="py-2.5 pr-3 font-bold text-left">{x.name}</th>
+                  <td className="py-2.5 pr-3 text-sub break-words">{x.area}</td>
+                  <td className="py-2.5 pr-3">{wordsOf(x.name).length}語</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {cfg.dialects.map((x) => (
             <div key={x.name} className="card p-4 space-y-1">

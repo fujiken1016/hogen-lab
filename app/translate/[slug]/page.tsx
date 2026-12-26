@@ -343,7 +343,27 @@ export default async function TranslateDialectPage({ params }: Props) {
         <h2 className="font-bold text-2xl">📝 {dialect}でよく使う言い換え（{pairs.length}）</h2>
         {/* J1573：押せない一覧が、押せるボタンと同じ「角丸の枠」で出ていて、タップしても何も起きなかった。
             このページの語一覧と同じ罫線の行にする（凍結面の京都弁・大阪弁は従来の枠のまま）。 */}
-        <ul className={frozen ? "grid sm:grid-cols-2 gap-2" : "grid sm:grid-cols-2 sm:gap-x-6"}>
+        {!frozen && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="text-left text-sub border-b border-line">
+                  <th scope="col" className="py-2 pr-3">標準語</th>
+                  <th scope="col" className="py-2 pr-3">{dialect}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pairs.map((p) => (
+                  <tr key={p.key} className="border-b border-line align-top">
+                    <th scope="row" className="py-2.5 pr-3 font-normal text-left text-sub break-words">{p.standard}</th>
+                    <td className="py-2.5 pr-3 break-words"><b className="text-primary-text">{p.dialect}</b></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {frozen && <ul className="grid sm:grid-cols-2 gap-2">
           {pairs.map((p) => (
             <li
               key={p.key}
@@ -354,7 +374,7 @@ export default async function TranslateDialectPage({ params }: Props) {
               <b className="text-primary-text break-words">{p.dialect}</b>
             </li>
           ))}
-        </ul>
+        </ul>}
         <p className="text-sm text-sub leading-relaxed">
           ※ 方言ラボの辞書データに収録している言い方です。方言は地域・世代で差があり、
           ここに載っている形が唯一の言い方というわけではありません。
@@ -414,6 +434,14 @@ export default async function TranslateDialectPage({ params }: Props) {
           📚 {dialect}とは（{area}）
         </h2>
         <p className="text-sm leading-relaxed">{DIALECT_NOTES[dialect]}</p>
+        {/* J2088（K78）：このページに既にある数だけを数字ボックスにした（新しい事実なし）。凍結面（kyoto・kansai）には出さない */}
+        {!frozen && (
+          <div className="stats">
+            <div className="stat"><b>{wordCount}語</b><span>辞典に収録した{dialect}</span></div>
+            <div className="stat"><b>{pairs.length}件</b><span>上の「よく使う言い換え」</span></div>
+            <div className="stat"><b>{words.filter((w) => w.example).length}語</b><span>例文つきで読める語</span></div>
+          </div>
+        )}
         {/* J1564：変換ツールの下の導入文に同じ一文が既にある面（凍結面を除く）では繰り返さない */}
         {alias && frozen && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
       </section>
