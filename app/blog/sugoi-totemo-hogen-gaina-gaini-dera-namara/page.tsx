@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
@@ -91,6 +92,14 @@ export default function Page() {
         北海道弁は「なまら」（例：なまらうまいっしょ、このラーメン）と「たいした」の2語、津軽弁は「たんげ」、
         仙台弁と福島弁は「いぎなり」です。仙台弁の「いぎなり」は「とても、または急に」と、2つの意味で載っています。
         沖縄方言の「いっぺー」は「とても・たくさん」で、土佐弁と茨城弁の「うんと」も同じく「とても、たくさん」の意味です。
+      </P>
+
+      <H2>聞いた言葉から、地方の見当をつける</H2>
+      <P>
+        会話で聞いた語を引きたい人向けの早見です。なまら＝北海道弁、たんげ＝津軽弁、いぎなり＝仙台弁・福島弁、でら・どえりゃあ＝名古屋弁、もんげー＝岡山弁、いっぺー＝沖縄方言。いずれも上の辞典の記録で、ほかの地方で使わないという意味ではありません。
+      </P>
+      <P>
+        自分で使うなら、辞典の例文は友達どうしの口調が中心です。目上の人や仕事の相手には「とても」のままが無難です。文ごと言い換えたいときは、<Link href="/translate" className="text-primary-text underline underline-offset-2">方言の変換ツール</Link>に標準語を入れて確かめられます。
       </P>
 
       <Note title="数え方">

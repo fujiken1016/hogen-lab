@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
@@ -98,6 +99,14 @@ export default function Page() {
         土佐弁の「きおう」（例：そんなにきおわんでも間に合うき）、博多弁の「あせがる」（例：そげんあせがらんでも間に合うばい）、
         秋田弁の「うるだぐ」（例：時間あるがら、そんなにうるだぐな）です。
         3つの例文は、どれも「急がなくても大丈夫」と相手をなだめる場面に使われていました。
+      </P>
+
+      <H2>言われたら、急かされている？</H2>
+      <P>
+        「ちゃっと支度しやあ」「ちゃっちゃどやれっ」は、相手に動作を早くしてほしいときの例文です。一方、「ざんじ行くき」「じっき戻るで」は、自分がすぐ動くと伝える例文でした。同じ「早く・すぐ」でも、誰が急ぐのかは文で見分けます。
+      </P>
+      <P>
+        逆に「急がなくていい」と返したいなら、土佐弁の「そんなにきおわんでも間に合うき」、博多弁の「そげんあせがらんでも間に合うばい」が辞典の例文にあります。ほかの言い方は<Link href="/translate" className="text-primary-text underline underline-offset-2">方言の変換ツール</Link>で試せます。
       </P>
 
       <Note title="数え方">

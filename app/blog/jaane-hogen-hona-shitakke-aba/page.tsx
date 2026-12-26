@@ -167,6 +167,14 @@ export default function Page() {
         同じ限界は、<Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を数えた記事</Link>にまとめています。
       </P>
 
+      <H2>別れぎわに返すひとこと</H2>
+      <P>
+        辞典の例文は「へばな、また明日」「したっけ、また明日ね〜」「ほんなら、あばな〜」のように、次に会う約束とセットの形が多く見られます。言われたら「またね」と返せば十分です。
+      </P>
+      <P>
+        どれもくだけた別れの言葉です。目上の人や取引先には「失礼します」を使ってください。
+      </P>
+
       <H2 id="s6">よくある質問</H2>
       <ul className="list-disc pl-6 mb-4 text-base leading-[1.95] space-y-1.5">
         {FAQ.map((f) => (
