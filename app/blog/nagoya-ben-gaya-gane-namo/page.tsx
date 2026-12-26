@@ -6,6 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("nagoya-ben-gaya-gane-namo")!;
 
@@ -95,6 +96,7 @@ export default function Page() {
         { id: "s4", label: "尾張北部・瀬戸・知多では言い方が違う" },
         { id: "s5", label: "辞典の名古屋弁は、どこの言葉と重なるか" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -302,6 +304,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        名古屋弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="名古屋弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "でら", "とても、すごく", "この味噌カツ、でらうまいがね！"],
+          ["もっと強く", "どえりゃあ", "非常に、ものすごく", "この手羽先、どえりゃあうみゃあがや。"],
+          ["疲れた", "えらい", "疲れた、しんどい", "今日は一日中歩いて、でらえらいわ。"],
+          ["怖い", "おそがい", "怖い", "夜のこの道、暗くておそがいわ。"],
+          ["いらっしゃい", "いりゃあせ", "いらっしゃい", "遠慮せんと、はよこっちいりゃあせ。"],
+          ["もうだめ", "まあかん", "もうだめだ", "終電行ってまった、まあかんわ。"],
+          ["ばかばかしい", "とろくさい", "ばかばかしい、のろまだ", "とろくさいこと言っとらんと、はよやりゃあ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「えらい」は、辞典の語釈が「疲れた、しんどい」です。「偉い」の意味ではありません。静岡弁・山口弁・飛騨弁にも、同じ見出しがあります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/nagoya" className={LINK}>名古屋弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

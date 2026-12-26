@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("tosa-ben-zeyo-chiya-ki")!;
 
@@ -62,6 +62,7 @@ export default function Page() {
         { id: "s3", label: "進行の「ゆう」と、完了の「ちゅう」" },
         { id: "s4", label: "「おまん」「おんしゃ」など、人を指す言葉" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -220,6 +221,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        土佐弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="土佐弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "こじゃんと", "とても・たくさん", "夕べはこじゃんと飲んだちや。"],
+          ["本当に", "まっこと", "本当に", "まっこと、今日はえい天気やにゃあ。"],
+          ["疲れた", "だれる", "疲れる", "今日はこじゃんとだれたにゃあ。"],
+          ["大丈夫", "だいじない", "差し支えない、大丈夫だ", "熱も下がったき、もうだいじないぜよ。"],
+          ["すぐに", "ざんじ", "すぐに", "待っちょきや、ざんじ行くき。"],
+          ["それなら", "ほいたら", "それなら・じゃあ", "ほいたら、また明日。"],
+          ["案外・思ったより", "ぞんがい", "案外、思ったより", "ぞんがい早う着いたねや。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「えずい」は、土佐弁の辞典の語釈が「ひどい、恐ろしい」です。博多弁にも同じ見出しがあり、そちらは「怖い」です。「あげる」は、土佐弁では「吐く」の意味です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/tosa" className={LINK}>土佐弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

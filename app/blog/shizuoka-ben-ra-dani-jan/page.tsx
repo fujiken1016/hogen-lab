@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("shizuoka-ben-ra-dani-jan")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s3", label: "「だに」「じゃん」「だっけ」「で」" },
         { id: "s4", label: "信州弁と、いちばん重なる" },
         { id: "s5", label: "変換ツールで、語尾はどう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -220,6 +221,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        静岡弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="静岡弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "ばか", "とても・すごく", "このみかん、ばかうまい。"],
+          ["疲れた", "えらい", "疲れた・つらい", "今日は歩きすぎてえらいわ。"],
+          ["かわいい・きれい", "けっこい", "きれい・かわいい", "あの子、けっこいだら？"],
+          ["おはよう", "いあんばいです", "おはよう（挨拶）", "いあんばいです、今日もいい天気だねえ。"],
+          ["仕方ない", "しょんない", "仕方ない", "もう終わっちゃったもんで、しょんないら。"],
+          ["だから", "だもんで", "だから・なので", "道が混んどっただもんで、遅れちゃった。"],
+          ["怖い", "おそんガい", "恐ろしい、怖い", "夜道は一人だとおそんガいら。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「ばか」は、辞典の語釈が「とても・すごく」で、「ばかうまい」は「とてもおいしい」の意味です。悪口ではありません。「えらい」は疲れた・つらい、「がんこ」はすごく・とても、の意味です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/shizuoka" className={LINK}>静岡弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

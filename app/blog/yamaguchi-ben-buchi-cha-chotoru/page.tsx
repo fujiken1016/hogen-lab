@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("yamaguchi-ben-buchi-cha-chotoru")!;
 
@@ -62,6 +62,7 @@ export default function Page() {
         { id: "s3", label: "「ぶち」は新しい言葉" },
         { id: "s4", label: "辞典の語は、中国・四国と九州のどちらと重なるか" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -238,6 +239,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        山口弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="山口弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["いらっしゃいませ", "おいでませ", "いらっしゃいませ", "おいでませ、山口へ。"],
+          ["ごめんなさい", "めんたし", "ごめんなさい", "めんたし、遅うなってしもうて。"],
+          ["おはよう", "おはようございました", "おはようございます（山口独特の挨拶）", "先生、おはようございました！"],
+          ["とても", "ぶち", "とても、すごく", "今日はぶち暑いっちゃ。"],
+          ["もっと強く", "ぶり", "とても（「ぶち」よりさらに強い強調）", "今日はぶり寒いっちゃ。"],
+          ["疲れた", "えらい", "疲れた、しんどい", "今日は仕事でぶちえらいわ。"],
+          ["だめ", "いけん", "だめだ、いけない", "そがーな事したらいけんよ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「おはようございました」は、辞典の語釈が「おはようございます（山口独特の挨拶）」です。過去の出来事を言う文ではありません。「えらい」は疲れた・しんどい、の意味です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/yamaguchi" className={LINK}>山口弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

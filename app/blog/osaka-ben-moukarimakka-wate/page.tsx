@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("osaka-ben-moukarimakka-wate")!;
 
@@ -62,6 +62,7 @@ export default function Page() {
         { id: "s3", label: "「どつく」「いてこます」は、昔の商人の言葉か" },
         { id: "s4", label: "神戸弁・京都弁との重なりと、語尾" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -218,6 +219,33 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        大阪弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から6語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="大阪弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["本当", "ほんま", "本当", "え、それほんまの話なん？"],
+          ["とても", "めっちゃ", "とても、非常に", "このたこ焼き、めっちゃうまいやん。"],
+          ["だめ", "あかん", "だめ", "そんなことしたらあかんで。"],
+          ["仕方ない", "しゃあない", "仕方がない", "終わったことはしゃあないわ、切り替えよ。"],
+          ["商売の挨拶", "まいど", "どうも（商売人の挨拶）", "まいど！今日もええもん入ってまっせ。"],
+          ["かまわない", "かまへん", "かまわない、問題ない", "別にかまへんで、気にせんとき。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「なおす」は、辞典の語釈が「片付ける・元の場所にしまう」です。「直す」の意味ではありません。「ほかす」は捨てる、「いぬ」は帰る、です。「しばく」は「叩く」で、「茶ぁしばく」の形でお茶をしに行く意味にもなります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/kansai" className={LINK}>大阪弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

@@ -6,6 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("sendai-ben-ccha-dakara")!;
 
@@ -98,6 +99,7 @@ export default function Page() {
         { id: "s4", label: "辞典の仙台弁を、東北の方言と照らすと" },
         { id: "s5", label: "辞典の仙台弁は、どこの言葉か" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -306,6 +308,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        仙台弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="仙台弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["同意", "だから", "そうだよね！（強い同意）", "「あの店うまいよね」「だから〜！」"],
+          ["とても", "いぎなり", "とても、すごく", "この牛タン、いぎなりうめえな！"],
+          ["かわいい", "めんこい", "かわいい", "隣の家の赤ちゃん、めんこいごだ〜。"],
+          ["こんばんは", "おばんです", "こんばんは", "おばんです、今日もしばれるねっちゃ。"],
+          ["また明日", "おあした", "また明日（別れの挨拶）", "んで、おあした！"],
+          ["怖い", "おっかね", "怖い", "夜の山道はおっかねがら行がね。"],
+          ["恥ずかしい", "おしょすい", "恥ずかしい", "みんなの前で転んでおしょすかった"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「こわい」は、辞典の語釈が「疲れた、体がだるい」です。「怖い」の意味ではありません。怖いは「おっかね」で言います。「だから」は怒っていない同意の言葉です。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/sendai" className={LINK}>仙台弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

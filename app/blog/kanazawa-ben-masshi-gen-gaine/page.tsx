@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("kanazawa-ben-masshi-gen-gaine")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s4", label: "「だら」「あたる」を、Wikipedia と見比べる" },
         { id: "s5", label: "辞典の金沢弁は、どこの言葉と重なるか" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -229,6 +230,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        金沢弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="金沢弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "あんやと", "ありがとう", "いつもあんやとねー。"],
+          ["恐縮を込めたありがとう", "きのどくな", "ありがとう（恐縮を込めた感謝）", "まー、こんなにもろて、きのどくなー。"],
+          ["丁寧なありがとう", "ごきみっつぁん", "（丁寧な）ありがとう", "あらぁ、ごきみっつぁんな。"],
+          ["こんにちは", "こんね", "こんにちは", "こんね、お邪魔しますわ。"],
+          ["だめ", "だちゃかん", "だめだ", "ほんなことしとったら、だちゃかんて。"],
+          ["とても", "がんこ", "とても・すごく", "今日はがんこ寒いわ。"],
+          ["つらい", "てきない", "つらい・しんどい", "熱っぽくて、なんかてきないがや。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「がんこ」は、辞典の語釈が「とても・すごく」で、「がんこ寒い」は「とても寒い」の意味です。頑固者のことではありません。静岡弁にも、同じ見出しがあります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/kanazawa" className={LINK}>金沢弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

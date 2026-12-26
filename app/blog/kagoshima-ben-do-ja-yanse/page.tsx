@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("kagoshima-ben-do-ja-yanse")!;
 
@@ -65,6 +65,7 @@ export default function Page() {
         { id: "s4", label: "「おい」「おはん」と、「どん」の付く語" },
         { id: "s5", label: "ほかの方言と、見出し語が重ならない" },
         { id: "s6", label: "変換ツールで、語尾はどう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -253,6 +254,34 @@ export default function Page() {
         同じ限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        鹿児島弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="鹿児島弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ありがとう", "あいがとさげもした", "ありがとうございました", "せわんなりもした。あいがとさげもした。"],
+          ["こんにちは", "こんちゃらごあす", "こんにちは", "こんちゃらごあす、よか天気でごあすなー。"],
+          ["ようこそ", "おじゃったもんせ", "いらっしゃいませ・ようこそ", "鹿児島に、よう、おじゃったもんせ。"],
+          ["とても", "わっぜ", "とても・すごく", "こん店のラーメン、わっぜうんまかど。"],
+          ["本当に", "まこて", "本当に", "まこてよか眺めじゃなあ。"],
+          ["だめ", "やっせん", "だめだ", "そげんこっじゃ、やっせんど。"],
+          ["疲れた", "ひんだり", "だるい・疲れた", "一日歩きどおしでひんだりじゃ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「おやっとさあ」は、辞典の語釈が「お疲れ様（万能挨拶）」です。「だれる」は「疲れる」の意味で、土佐弁にも同じ見出しがあります。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/kagoshima" className={LINK}>鹿児島弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s7">よくある質問</H2>

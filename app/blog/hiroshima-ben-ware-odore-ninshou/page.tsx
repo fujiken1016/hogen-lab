@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, BigNums, SentenceList, CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("hiroshima-ben-ware-odore-ninshou")!;
 
@@ -68,6 +68,7 @@ export default function Page() {
         { id: "s5", label: "「ぶち」の仲間は、どれくらいあるか" },
         { id: "s6", label: "辞典の広島弁は、どこの言葉と重なるか" },
         { id: "s7", label: "変換ツールに入れると、どう変わるか" },
+        { id: "sx", label: "日常でよく使う語を、辞典で引く" },
         { id: "s8", label: "よくある質問" },
         { id: "s9", label: "まとめ" },
       ]} />
@@ -289,6 +290,34 @@ export default function Page() {
         この限界は、
         <Link href="/blog/hogen-henkan-kawaranai" className={LINK}>方言変換で文が変わらない理由を420通りで数えた記事</Link>
         にまとめています。
+      </P>
+
+      <H2 id="sx">日常でよく使う語を、辞典で引く</H2>
+      <P>
+        「ありがとう」「とても」「だめ」「疲れた」。
+        広島弁で、この種の言葉をすぐ知りたい人向けに、辞典の見出し語から7語を並べました（2026年12月26日・方言ラボの辞典）。
+      </P>
+      <CompactTable
+        caption="広島弁の日常語と、辞典の語釈・例文（2026年12月26日・方言ラボの辞典）"
+        heads={["場面", "語", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["とても", "ぶち", "とても・すごく", "このお好み焼き、ぶちうまいのぉ。"],
+          ["本当に", "げに", "本当に", "げに今日は暑いのう。"],
+          ["だめ", "つまらん", "いけない、だめだ", "そがぁなことをしちゃあつまらんよ。"],
+          ["疲れた", "くたぶれる", "疲れる", "今日はよう歩いてくたぶれたわ。"],
+          ["面倒・だるい", "たいぎい", "面倒くさい・だるい", "夜勤明けじゃけえ、たいぎいわ〜。"],
+          ["怖い", "きょーとい", "恐ろしい、こわい", "夜のトンネルはきょーといのう。"],
+          ["来なさい", "きんさい", "来なさい、おいで", "また家に遊びにきんさいよ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「つまらん」は、辞典の語釈が「いけない、だめだ」です。「面白くない」の意味ではありません。「いきる」は、広島弁では「蒸し暑い」です。大阪弁の「いきる」（調子に乗る・粋がる）とは意味が違います。
+      </P>
+      <P>
+        ここにない語は、
+        <Link href="/translate/hiroshima" className={LINK}>広島弁の変換ツール</Link>
+        に標準語を入れると、辞典にある言い方で出ます。
       </P>
 
       <H2 id="s8">よくある質問</H2>
