@@ -129,6 +129,12 @@ const DIALECT_DATA = [
 
 // ---------------------------------------------------------------------------
 async function main() {
+  // 浅い clone（--depth）や git の無い環境では履歴が無く、全ページの公開日がビルド日に化ける
+  // （2026-12-26 に方言別72面で発生）。その場合はコミット済みの page_dates.json をそのまま使う。
+  if (git(["rev-parse", "--is-shallow-repository"]).trim() !== "false") {
+    console.warn("page_dates: git 履歴が揃っていないため再生成しない（浅い clone / git なし）");
+    return;
+  }
   const dates = {};
 
   for (const [route, paths] of Object.entries(STATIC_ROUTES)) {

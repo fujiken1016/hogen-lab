@@ -1,31 +1,31 @@
 {
  "/": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-07-04",
+  "modified": "2026-12-22"
  },
  "/about": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/aishou": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/blog": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-12",
+  "modified": "2026-12-13"
  },
  "/blog/ainugo-chimei": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-23"
  },
  "/blog/aisatsu-hogen-ohayo-konnichiwa-konbanwa-sayonara": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/akachan-kodomo-hogen-oboko-yaya-warabe": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/akita-kadaru-tagu": {
   "published": "2026-11-04",
@@ -45,7 +45,7 @@
  },
  "/blog/chousi-ni-noru-hogen": {
   "published": "2026-11-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/dame-hogen-akan-ikan-iken-oen": {
   "published": "2026-11-30",
@@ -53,7 +53,7 @@
  },
  "/blog/doushite-naze-hogen-nashite-naigote-nandeyanen": {
   "published": "2026-12-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/fukushima-kowai-tsukareta": {
   "published": "2026-11-23",
@@ -61,15 +61,15 @@
  },
  "/blog/fuzakeru-hogen-ichibiru-hotaeru-chibakeru": {
   "published": "2026-12-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/ganko-iji-waru-hogen-igosso-mokkosu-ikezu": {
   "published": "2026-12-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/gobi-bunmatsu-hogen-ichiran-bai-cha-do-ni": {
   "published": "2026-12-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-12"
  },
  "/blog/gomen-hogen-kannin-kani-kinodoku": {
   "published": "2026-12-03",
@@ -81,7 +81,7 @@
  },
  "/blog/haragatatsu-hogen-goseyakeru-gogawaku-gosha-gu": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/hayaku-sugu-hogen-chatto-shanshan-zanji": {
   "published": "2026-12-09",
@@ -89,7 +89,7 @@
  },
  "/blog/hazukashii-hogen-shoshi-mendoshii-megose": {
   "published": "2026-12-05",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/hida-ben-yasa-maika": {
   "published": "2026-12-03",
@@ -97,7 +97,7 @@
  },
  "/blog/higashi-nishi-kyoukai": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-12-04"
  },
  "/blog/hiroshima-ben-ware-odore-ninshou": {
   "published": "2026-11-28",
@@ -105,35 +105,35 @@
  },
  "/blog/hisashiburi-hogen-yattokame-shibaraku": {
   "published": "2026-12-03",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/hitei-kei-chiiki": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-29"
  },
  "/blog/hogen-accent-chizu": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-16"
  },
  "/blog/hogen-chizu-chousa": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-12-13"
  },
  "/blog/hogen-fuda-kiki": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-16"
  },
  "/blog/hogen-henkan-kawaranai": {
   "published": "2026-11-16",
-  "modified": "2026-12-26"
+  "modified": "2026-12-03"
  },
  "/blog/hogen-keigo-chiiki": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-23"
  },
  "/blog/hogen-oto-no-chigai": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-25"
  },
  "/blog/hokkaido-ben-touhoku-hokuriku": {
   "published": "2026-11-23",
@@ -141,15 +141,15 @@
  },
  "/blog/hontou-ni-hogen-honma-honto-makkoto": {
   "published": "2026-12-03",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/hyogo-ben-banshu-tajima-awaji-tanba": {
   "published": "2026-12-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/hyoujungo-dato-omotteta": {
   "published": "2026-08-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-04"
  },
  "/blog/ibaraki-ben-tohoku-kanto": {
   "published": "2026-11-25",
@@ -157,7 +157,7 @@
  },
  "/blog/iiyo-kamawan-hogen-kamamin-daijinai-sasukene": {
   "published": "2026-12-09",
-  "modified": "2026-12-26"
+  "modified": "2026-12-09"
  },
  "/blog/itai-hogen-hashiru-yameru-nigaru": {
   "published": "2026-12-14",
@@ -177,7 +177,7 @@
  },
  "/blog/jan-shin-hogen": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-23"
  },
  "/blog/kagoshima-ben-do-ja-yanse": {
   "published": "2026-12-01",
@@ -189,19 +189,19 @@
  },
  "/blog/kantomame-tsugaru-ben-rakkasei-peanuts": {
   "published": "2026-12-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-12"
  },
  "/blog/kawaii-hogen-ranking": {
   "published": "2026-08-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/kawaisou-hogen-mejoke-mogose-gurashika": {
   "published": "2026-12-05",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/kitanai-hogen-kochanai-kokitanee-babachii": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/kobe-ben-osaka-chigai": {
   "published": "2026-11-23",
@@ -209,15 +209,15 @@
  },
  "/blog/kowai-hogen-kyoutee-ezui": {
   "published": "2026-11-29",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/kowareru-hogen-megeru-kowakeru-bokkosu": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/kudasai-hogen-kero-nanshou-tsukaasai-yanse": {
   "published": "2026-12-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/kumamoto-ben-bai-tai-ken": {
   "published": "2026-12-01",
@@ -225,27 +225,27 @@
  },
  "/blog/kusuguttai-hogen-kosobai-kochoba": {
   "published": "2026-11-30",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/kyoto-kotoba-dosu-haru": {
   "published": "2026-11-23",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/kyushu-hogen-gradation": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/mabushii-hogen-hidoroi-ababai-matsupoi": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/mechakucha-hogen-waya-gocha-bayaku": {
   "published": "2026-12-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/media-to-hogen": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-12-02"
  },
  "/blog/mendokusai-hogen-taigii-yodakii": {
   "published": "2026-11-30",
@@ -269,15 +269,15 @@
  },
  "/blog/nani-shiteru-hogen-shiyoru-shitoru": {
   "published": "2026-12-03",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/naze-hogen-umareru": {
   "published": "2026-08-12",
-  "modified": "2026-12-26"
+  "modified": "2026-12-01"
  },
  "/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru": {
   "published": "2026-12-14",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/niigata-ben-te-rate-suke": {
   "published": "2026-11-25",
@@ -285,11 +285,11 @@
  },
  "/blog/ninshou-kotoba-chiiki": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-12-13"
  },
  "/blog/odoroku-hogen-tamagaru-obukeru-wai": {
   "published": "2026-12-05",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/oide-hogen-kinsai-kinshai-nasai": {
   "published": "2026-12-03",
@@ -297,7 +297,7 @@
  },
  "/blog/oishii-hogen-umai-ume-maasan": {
   "published": "2026-12-05",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/oita-ben-bai-tai-nai-shikoku": {
   "published": "2026-12-03",
@@ -313,7 +313,7 @@
  },
  "/blog/onaji-kotoba-imi-chigau": {
   "published": "2026-11-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/osaka-ben-moukarimakka-wate": {
   "published": "2026-11-29",
@@ -321,7 +321,7 @@
  },
  "/blog/samui-hogen-shibareru-sabui-hiisan": {
   "published": "2026-12-03",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/sanuki-okiru-makeru": {
   "published": "2026-11-01",
@@ -337,7 +337,7 @@
  },
  "/blog/shindan-guide": {
   "published": "2026-08-12",
-  "modified": "2026-12-26"
+  "modified": "2026-11-16"
  },
  "/blog/shinshu-ben-kowai-zura-ni": {
   "published": "2026-11-29",
@@ -349,7 +349,7 @@
  },
  "/blog/shizuoka-imani-oeru": {
   "published": "2026-11-04",
-  "modified": "2026-12-26"
+  "modified": "2026-12-13"
  },
  "/blog/sugoi-totemo-hogen-gaina-gaini-dera-namara": {
   "published": "2026-12-09",
@@ -357,27 +357,27 @@
  },
  "/blog/suteru-hogen-hokasu-nageru": {
   "published": "2026-11-29",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/suteru-hogen-hokasu-nageru-uccharu": {
   "published": "2026-12-10",
-  "modified": "2026-12-26"
+  "modified": "2026-12-12"
  },
  "/blog/tabisaki-kisei-hogen-irasshai-inu-gochisou": {
   "published": "2026-12-06",
-  "modified": "2026-12-26"
+  "modified": "2026-12-14"
  },
  "/blog/takusan-hogen-yoke-ippe-etto": {
   "published": "2026-11-30",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/tohoku-6hogen-kasanari": {
   "published": "2026-11-29",
-  "modified": "2026-12-26"
+  "modified": "2026-12-27"
  },
  "/blog/tohoku-kansai-hakata": {
   "published": "2026-08-12",
-  "modified": "2026-12-26"
+  "modified": "2026-11-24"
  },
  "/blog/tosa-ben-zeyo-chiya-ki": {
   "published": "2026-11-29",
@@ -385,7 +385,7 @@
  },
  "/blog/tottemo-hogen-henkan": {
   "published": "2026-11-11",
-  "modified": "2026-12-26"
+  "modified": "2026-12-13"
  },
  "/blog/tottori-ben-da-ja-sanin-sanyo": {
   "published": "2026-12-03",
@@ -417,7 +417,7 @@
  },
  "/blog/yamagata-udaru-kamasu": {
   "published": "2026-11-04",
-  "modified": "2026-12-26"
+  "modified": "2026-12-13"
  },
  "/blog/yamaguchi-ben-buchi-cha-chotoru": {
   "published": "2026-11-29",
@@ -425,342 +425,342 @@
  },
  "/blog/yobina-chiiki-sa": {
   "published": "2026-08-13",
-  "modified": "2026-12-26"
+  "modified": "2026-11-16"
  },
  "/contact": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/dict": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/disclaimer": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/doko": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/kawaii": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/kurabe": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/privacy": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-14"
  },
  "/quiz": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/quiz/about": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-09-14",
+  "modified": "2026-12-14"
  },
  "/quiz/akita": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/awa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/fukushima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/hakata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/hida": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/hiroshima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/hokkaido": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/ibaraki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/ise": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/iwate": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/iyo": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/izumo": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/kagoshima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/kanazawa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/kansai": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/kobe": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/quiz/kumamoto": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/kyoto": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/nagasaki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/nagoya": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/niigata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/oita": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/okayama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/okinawa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/sanuki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/sendai": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/shinshu": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/shizuoka": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/tosa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/tottori": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/quiz/toyama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/tsugaru": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/wakayama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/yamagata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/quiz/yamaguchi": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/shindan": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-14"
  },
  "/today": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-12"
  },
  "/translate": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-02",
+  "modified": "2026-12-13"
  },
  "/translate/akita": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/awa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/fukushima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/hakata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/hida": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/hiroshima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/hokkaido": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/ibaraki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/ise": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/iwate": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/iyo": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/izumo": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kagoshima": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kanazawa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kansai": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kobe": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/translate/kumamoto": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kyoto": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/kyushu": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-11-24",
+  "modified": "2026-12-27"
  },
  "/translate/nagasaki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/nagoya": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/niigata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/oita": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/okayama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/okinawa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/sanuki": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/sendai": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/shinshu": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/shizuoka": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/tohoku": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-11-24",
+  "modified": "2026-12-27"
  },
  "/translate/tosa": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/tottori": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-13"
  },
  "/translate/toyama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/tsugaru": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/wakayama": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/yamagata": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  },
  "/translate/yamaguchi": {
-  "published": "2026-12-26",
-  "modified": "2026-12-26"
+  "published": "2026-08-14",
+  "modified": "2026-12-14"
  }
 }
