@@ -136,6 +136,8 @@ function shortKeyInStandardWord(key: string, text: string, i: number): boolean {
   return false;
 }
 const MAX_KEY = 12;
+/** 凍結面（京都弁・大阪弁）にも効かせる CONTEXT_GUARD の見出し（J1570「さら」＝さらに）。他の守りは凍結中は従来どおり */
+const J1570_KEY = "さら";
 
 /** A/B 凍結面の方言名（lib/ab_frozen.ts の kyoto・kansai に対応する京都弁・大阪弁）。判定が終わったら空にしてよい（J1564）。
  *  変換先だけでなく変換元でも、この方言の変換結果は判定が終わるまで変えない（J1567） */
@@ -416,10 +418,11 @@ function extrasFor(text: string, from: string, spans: [number, number][]): Extra
         if (KANA_RE.test(text[at - 1] ?? "") || insideStandardWord(text, at, key.length)) continue;
       }
       // J1570：標準語の語・活用の一部に当たる短い見出し（「大きな」の「きな」・「合わせ」の「わせ」・「語のうち」の「のう」）は、意味だけの案内にも出さない。凍結面の京都弁・大阪弁は従来どおり。
-      if (!AB_FROZEN_TO.has(from)) {
+      // J1570 の守り（shortKeyInStandardWord・「さら」）は凍結面にも効かせる（判定とは無関係な誤変換の修正）。J1573 の守りは凍結中は従来どおり
+      {
         if (shortKeyInStandardWord(key, text, at)) continue;
         const guard = CONTEXT_GUARD[key];
-        if (guard && guard(text[at - 1] ?? "", text[end] ?? "")) continue;
+        if (guard && (!AB_FROZEN_TO.has(from) || key === J1570_KEY) && guard(text[at - 1] ?? "", text[end] ?? "")) continue;
       }
       if (found.some((f) => f.x.word === key)) break;
       taken.push([at, end]);
@@ -547,8 +550,8 @@ export function convert(text: string, from: string, to: string, opts?: { extras?
     //   讃岐弁・山口弁「やし」（ずるいこと）が「あやしい」「かやして」「雨やし」の中に当たる／信州弁「える」（選ぶ）が「冷える」の中に当たる／
     //   「使いやすい」の「すい」が「すっぱい」になる／鹿児島弁「おい」（おれ）が「おいしかった」を壊す。
     //   見出しとして単独で書かれたとき（前が文頭・空白・句読点）にだけ当てる。凍結面の京都弁・大阪弁は従来どおり。
-    if (matched && matched.entry.own && from !== STANDARD && !AB_FROZEN_TO.has(from)) {
-      const rule = CONTEXT_GUARD[matched.key];
+    if (matched && matched.entry.own && from !== STANDARD) {
+      const rule = !AB_FROZEN_TO.has(from) || matched.key === J1570_KEY ? CONTEXT_GUARD[matched.key] : undefined;
       if (rule && rule(text[i - 1] ?? "", text[i + matched.key.length] ?? "")) matched = null;
       else if (shortKeyInStandardWord(matched.key, text, i)) matched = null; // J1570
     }
