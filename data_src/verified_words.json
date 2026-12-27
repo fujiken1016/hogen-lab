@@ -13141,6 +13141,38 @@
       "cycle": 125,
       "note": "第125回 WebSearch 未確認：辞書サイト1件（幼児語・仏様）のみで一次に近い出典なし",
       "src": "WebSearch(標準) 2026-12-27"
+    },
+    {
+      "word": "たう",
+      "dialect": "広島弁",
+      "status": "ok",
+      "cycle": 126,
+      "note": "第126回 Jタウンネット(athome.co.jp/vox/jtown/all/58532)『「たう」は「手が届く」「板が届く」＝長さが足りる』・広島大学の語彙リストに「たう＝届く」",
+      "src": "WebSearch(標準) 2026-12-28"
+    },
+    {
+      "word": "あいそらしい",
+      "dialect": "金沢弁",
+      "status": "unconfirmed",
+      "cycle": 126,
+      "note": "第126回 WebSearch 未確認：金沢弁の資料に語釈なし",
+      "src": "WebSearch(標準) 2026-12-28"
+    },
+    {
+      "word": "おっじゃ",
+      "dialect": "富山弁",
+      "status": "unconfirmed",
+      "cycle": 126,
+      "note": "第126回 WebSearch 未確認：富山弁の資料に無し",
+      "src": "WebSearch(標準) 2026-12-28"
+    },
+    {
+      "word": "こぎゃん",
+      "dialect": "出雲弁",
+      "status": "unconfirmed",
+      "cycle": 126,
+      "note": "第126回 WebSearch 未確認：出雲方言指示詞コソア体系の報告のみ・こぎゃん自体の記載に届かず",
+      "src": "WebSearch(標準) 2026-12-28"
     }
   ]
 }
