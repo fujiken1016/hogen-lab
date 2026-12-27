@@ -315,7 +315,11 @@ export default function TranslateTool({
                   </div>
                   {h.example && <div className="text-sm text-sub break-words mt-0.5">用例：{h.example}</div>}
                   <div className="text-sm text-sub mt-0.5">
-                    出典：方言ラボの{h.origin}データ（{h.dict}）
+                    {h.dict === "宮崎弁" ? (
+                      <>出典：<a href="#words" className="underline">このページ下の「宮崎弁の言葉一覧」（出典 A〜F）</a></>
+                    ) : (
+                      <>出典：方言ラボの{h.origin}データ（{h.dict}）</>
+                    )}
                   </div>
                 </li>
               ))}
@@ -405,7 +409,11 @@ export default function TranslateTool({
                   </div>
                   {h.example && <div className="text-sm text-sub break-words mt-0.5">用例：{h.example}</div>}
                   <div className="text-sm text-sub mt-0.5">
-                    出典：方言ラボの{h.origin}データ（{h.dict}）
+                    {h.dict === "宮崎弁" ? (
+                      <>出典：<a href="#words" className="underline">このページ下の「宮崎弁の言葉一覧」（出典 A〜F）</a></>
+                    ) : (
+                      <>出典：方言ラボの{h.origin}データ（{h.dict}）</>
+                    )}
                   </div>
                 </li>
               ))}
