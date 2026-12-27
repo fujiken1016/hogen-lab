@@ -221,7 +221,7 @@ export function CompactTable({
                       key={heads[i]}
                       data-l={label}
                       className={
-                        "py-2 pr-3 max-md:rounded-full max-md:border max-md:border-line max-md:bg-paper/60 max-md:px-3 max-md:py-1 max-md:text-[13px] max-md:leading-snug max-md:before:mr-1.5 max-md:before:text-sub max-md:before:content-[attr(data-l)]" +
+                        "py-2 pr-3 max-md:rounded-full max-md:border max-md:border-line max-md:bg-paper/60 max-md:px-3 max-md:py-1 max-md:text-[14px] max-md:leading-snug max-md:before:mr-1.5 max-md:before:text-sub max-md:before:content-[attr(data-l)]" +
                         (chipGrid ? (chipHalf ? " max-md:flex max-md:basis-[calc(50%-0.375rem)] max-md:justify-between" : " max-md:flex max-md:basis-full max-md:justify-between") : "")
                       }
                     >
