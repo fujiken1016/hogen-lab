@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("hayaku-sugu-hogen-chatto-shanshan-zanji")!;
 
@@ -107,6 +108,27 @@ export default function Page() {
       </P>
       <P>
         逆に「急がなくていい」と返したいなら、土佐弁の「そんなにきおわんでも間に合うき」、博多弁の「そげんあせがらんでも間に合うばい」が辞典の例文にあります。ほかの言い方は<Link href="/translate" className="text-primary-text underline underline-offset-2">方言の変換ツール</Link>で試せます。
+      </P>
+
+      <H2 id="needs">早い・すぐの反対側の「ゆっくり」「遅い」の語も、辞典で引く</H2>
+      <P>
+        早くの反対側には、ゆっくり・のろいがあります。辞典には、急がなくていいと伝える語も載っています。6語を並べました。
+      </P>
+      <CompactTable
+        caption="ゆっくり・のろいの語（2026年12月28日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["ゆっくり", "ゆったど（津軽弁）", "ゆっくりと", "ゆったどながまってへ。"],
+          ["そろそろ・ゆっくり", "やわやわ（富山弁）", "そろそろ・ゆっくり", "やわやわ帰ろうかね。"],
+          ["ゆっくり・のびやかに", "おちらと（出雲弁）", "ゆっくり・のびやかに", "おちらとしていきなはい。"],
+          ["遅い・のろい", "へしない（富山弁）", "遅い・のろい", "歩くのがへしないから先行っとられ。"],
+          ["ぐずぐず・のろのろ", "しょろしょろ（静岡弁）", "ぐずぐず、のろのろしているさま", "しょろしょろしてると置いてくに。"],
+          ["のろまだ", "とろくさい（名古屋弁）", "ばかばかしい、のろまだ", "とろくさいこと言っとらんと、はよやりゃあ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        富山の「やわやわ」は、語釈が「そろそろ・ゆっくり」で、例文は「やわやわ帰ろうかね。」です。急ぐ語ではなく、ゆっくり動く語として載っています。名古屋の「とろくさい」は、語釈が「ばかばかしい、のろまだ」で、のろいだけでなく、ばかばかしいという意味も含みます。
       </P>
 
       <Note title="数え方">

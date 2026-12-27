@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("mendokusai-hogen-taigii-yodakii")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s3", label: "例文15文のうち9文が「雨」" },
         { id: "s4", label: "辞典に見出しがない方言を、Wikipedia で確かめる" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "needs", label: "「怠け者」「だらしない」「ぐずぐず」の語（辞典）" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -227,6 +228,28 @@ export default function Page() {
       </P>
       <P>
         聞き方は「また今度にする？」「体は大丈夫？」で十分です。仕事の返事としては軽く聞こえることがあるので、自分が使う場面は身内にとどめるのが無難です。
+      </P>
+
+      <H2 id="needs">面倒くさいの隣の「怠け者」「だらしない」「ぐずぐず」の語も、辞典で引く</H2>
+      <P>
+        面倒くさいの隣には、怠ける・だらしない・ぐずぐずする、という言い方があります。辞典には、この近い意味の語も載っています。7語を並べました。
+      </P>
+      <CompactTable
+        caption="怠け者・だらしない・ぐずぐずの語（2026年12月28日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["怠け者", "せっこぎ（南部弁）", "怠けること・怠け者", "せっこぎしねで手伝え。"],
+          ["怠け者", "ごくどう（土佐弁）", "怠け者", "昼まで寝ちゅうとはごくどうなやつじゃ。"],
+          ["だらしない人", "ずんだれ（鹿児島弁）", "だらしない人", "シャツば出したまんまじゃずんだれに見ゆっど。"],
+          ["服装がだらしない", "ずんだれる（博多弁）", "服装などがだらしなくなる", "ズボンのずんだれとるよ、直しんしゃい。"],
+          ["のろのろ", "しょろしょろ（静岡弁）", "ぐずぐず、のろのろしているさま", "しょろしょろしてると置いてくに。"],
+          ["駄々をこねる", "ぐぜる（博多弁）", "駄々をこねる、ぐずる", "弟が眠とうてぐぜりよる。"],
+          ["ぐずぐず言う", "ぐぜる（熊本弁）", "ぐずぐず言う", "子どんのいつまでもぐぜって寝らんとよ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        鹿児島の「ずんだれ」は、語釈が「だらしない人」で、人を指す名詞です。博多の「ずんだれる」は、語釈が「服装などがだらしなくなる」で、例文は「ズボンのずんだれとるよ、直しんしゃい。」と、服装の話に使われています。「ぐぜる」は博多と熊本の両方に載っていますが、語釈は博多が「駄々をこねる、ぐずる」、熊本が「ぐずぐず言う」で、少し違います。
       </P>
 
       <H2 id="s6">よくある質問</H2>

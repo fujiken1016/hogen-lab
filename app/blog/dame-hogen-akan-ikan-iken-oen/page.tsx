@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("dame-hogen-akan-ikan-iken-oen")!;
 
@@ -65,6 +65,7 @@ export default function Page() {
         { id: "s4", label: "「おえん」「まいね」「だちかん」など、少数の方言だけの言い方" },
         { id: "s5", label: "同じ形で、意味が違う「つまらん」" },
         { id: "s6", label: "変換ツールに入れると、どう変わるか" },
+        { id: "needs", label: "「大丈夫」「仕方ない」「いいえ」の語（辞典）" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -256,6 +257,28 @@ export default function Page() {
       </P>
       <P>
         初対面や目上の人に伝えるなら、方言の形をまねるより「ご遠慮ください」などの標準語が無難です。身内どうしで使う場合も、語気で受け取り方が変わります。
+      </P>
+
+      <H2 id="needs">「だめ」の反対側の「大丈夫」「仕方ない」「いいえ」の語も、辞典で引く</H2>
+      <P>
+        だめと言われたあとに返すのは、大丈夫・仕方ない・いいえ、といった言葉です。辞典には、この場面の語も別に載っています。7語を並べました。
+      </P>
+      <CompactTable
+        caption="大丈夫・仕方ない・いいえの語（2026年12月28日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["大丈夫", "さすけね（山形弁）", "差し支えない・大丈夫", "そのぐらいの傷ならさすけね。"],
+          ["大丈夫", "だいじ（茨城弁）", "大丈夫", "転んだのけ？だいじけ？"],
+          ["大丈夫", "じゃまない（金沢弁）", "大丈夫だ", "ほんなん、じゃまないじゃまない。"],
+          ["大丈夫・構わない", "つかえん（富山弁）", "大丈夫・構わない", "明日でもつかえんよ、急がんでいいちゃ。"],
+          ["大丈夫・問題ない", "べっちょない（神戸弁）", "大丈夫・問題ない", "そんなん、べっちょないべっちょない。"],
+          ["仕方ない", "しょんない（静岡弁）", "仕方ない", "もう終わっちゃったもんで、しょんないら。"],
+          ["いいえ", "うんにゃ（博多弁）", "いいや、いいえ", "うんにゃ、俺はやっとらんばい。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        金沢の「じゃまない」は、語釈が「大丈夫だ」で、「邪魔ではない」という意味ではありません。茨城の「だいじ」も語釈は「大丈夫」で、例文は「転んだのけ？だいじけ？」と、相手を気づかう場面です。神戸の「べっちょない」は、阿波にも同じ語釈（大丈夫・問題ない）で載っています。「だめ」の語の反対側にこうした語があると、「だめ」と「大丈夫」を取り違えにくくなります。
       </P>
 
       <H2 id="s7">よくある質問</H2>

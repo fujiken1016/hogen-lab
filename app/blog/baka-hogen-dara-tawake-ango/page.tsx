@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { ArticleTable, CompactTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("baka-hogen-dara-tawake-ango")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s3", label: "近畿の「あほ」「だぼ」と、強さの違い" },
         { id: "s4", label: "「アホ・バカ分布図」と、辞典の見方" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "needs", label: "「賢い」「お調子者」「いたずらっ子」の語（辞典）" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -218,6 +219,28 @@ export default function Page() {
       </P>
       <P>
         自分から使うのはおすすめしません。土地の人どうしの言い方をまねると、こちらの意図より強く聞こえることがあります。
+      </P>
+
+      <H2 id="needs">「ばか」の反対側の「賢い」と、近い「お調子者」「いたずらっ子」の語も、辞典で引く</H2>
+      <P>
+        ばかの反対側には賢い、近くにはお調子者やいたずらっ子があります。辞典には、この周りの語も載っています。7語を並べました。
+      </P>
+      <CompactTable
+        caption="賢い・お調子者・いたずらっ子の語（2026年12月28日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["賢い", "さがしい（秋田弁）", "賢い", "あい、さがしいわらしっこだごど。"],
+          ["利発・賢い", "はつめい（新潟弁）", "利発・賢い", "あそこの孫ははつめいらねぇ。"],
+          ["賢い・口が達者な", "べんこな（金沢弁）", "賢い・口が達者な", "まだ五つやのに、べんこなこと言うわ。"],
+          ["お利口だ", "かたい（金沢弁）", "お利口だ・聞き分けがよい", "ゆーこときいて、ほんとにかたい子やね。"],
+          ["お調子者", "もつけ（津軽弁）", "お調子者・ひょうきん者", "あいつはほんとにもつけだじゃ。"],
+          ["お調子者", "おだっくい（静岡弁）", "お調子者", "あいつはほんとにおだっくいだで、すぐ調子に乗るよ。"],
+          ["いたずらっ子", "ごんた（伊勢弁）", "いたずらっ子、わんぱく", "うちの子はほんまにごんたで困るわ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        津軽の「もつけ」は、辞典の語釈が「お調子者・ひょうきん者」で、例文は「あいつはほんとにもつけだじゃ。」です。ばかの語としてではなく、お調子者の語として載っています。金沢の「かたい」は、語釈が「お利口だ・聞き分けがよい」で、例文は「ゆーこときいて、ほんとにかたい子やね。」と、子どもをほめる場面です。「かたい」と聞いて、硬いという意味だけで受け取らないほうがよい語です。
       </P>
 
       <H2 id="s6">よくある質問</H2>
