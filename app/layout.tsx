@@ -3,6 +3,7 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import JaPhrase from "@/components/JaPhrase";
 import CtaRescan from "@/components/CtaRescan";
+import PwaTrack from "@/components/PwaTrack";
 import SiteFooter from "@/components/SiteFooter";
 import MainShell from "@/components/MainShell";
 import { FROZEN_PATHS } from "@/lib/ab_frozen";
@@ -24,6 +25,7 @@ export const viewport = {
 
 export const metadata: Metadata = {
   title: "方言ラボ | あなたの言葉は、何弁？",
+  manifest: "/manifest.webmanifest",
   description:
     "方言タイプ診断・友達との相性診断・方言翻訳・方言クイズ検定。日本の方言を遊んで学ぶ「ことばの粋」体験。",
 };
@@ -59,6 +61,7 @@ export default function RootLayout({
         <Script src="/oc.js" strategy="afterInteractive" />
         <Script src="/cta.js?v=20261204" strategy="afterInteractive" />
         <CtaRescan />
+        <PwaTrack />
         {/* Google AdSense（ca-pub-8289616283786904・mainichi-lab共通）
             next/script(afterInteractive)だとSSRのHTMLに出ないため、
             React 19のhead自動ホイストを使う素の<script>で入れる */}
