@@ -247,6 +247,7 @@ export default async function TranslateDialectPage({ params }: Props) {
   };
 
   const frozen = isFrozenTranslate(slug);
+  const ico = (e: string) => (frozen ? e + " " : ""); // 絵文字は A/B 凍結面（kyoto・kansai）だけ従来のまま
   const introRest = (
     <>
       {alias && <p className="text-sm text-sub leading-relaxed">{alias}</p>}
@@ -275,7 +276,7 @@ export default async function TranslateDialectPage({ params }: Props) {
         <Link href="/translate" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
           ← 方言変換（全{TRANSLATE_DIALECTS.length}方言）の一覧
         </Link>
-        <h1 className="section-title">🗣️ {H1_OVERRIDE[slug] ?? `${dialect} 変換`}</h1>
+        <h1 className="section-title">{ico("🗣️")}{H1_OVERRIDE[slug] ?? `${dialect} 変換`}</h1>
         {frozen ? (
           <p className="text-sub text-sm leading-relaxed">
             <b>標準語 ⇄ {dialect}</b> の<b>両方向</b>に変換できます。
@@ -319,7 +320,7 @@ export default async function TranslateDialectPage({ params }: Props) {
           新しいURLは作らない＝このページの中に書く。 */}
       {rev && (
         <section className="card p-5 space-y-2">
-          <h2 className="font-bold text-2xl">🔁 {revName}を標準語に変換するには</h2>
+          <h2 className="font-bold text-2xl">{ico("🔁")}{revName}を標準語に変換するには</h2>
           <p className="text-sm leading-relaxed">
             上のツールの中央にある「⇄ 逆向き」を押すと、向きが <b>{dialect} → 標準語</b> に変わります。
             聞き取れなかった{revName}の言い回しをそのまま貼り付ければ、
@@ -340,7 +341,7 @@ export default async function TranslateDialectPage({ params }: Props) {
       )}
 
       <section className="card p-5 space-y-3">
-        <h2 className="font-bold text-2xl">📝 {dialect}でよく使う言い換え（{pairs.length}）</h2>
+        <h2 className="font-bold text-2xl">{ico("📝")}{dialect}でよく使う言い換え（{pairs.length}）</h2>
         {/* J1573：押せない一覧が、押せるボタンと同じ「角丸の枠」で出ていて、タップしても何も起きなかった。
             このページの語一覧と同じ罫線の行にする（凍結面の京都弁・大阪弁は従来の枠のまま）。 */}
         {!frozen && (
@@ -386,10 +387,10 @@ export default async function TranslateDialectPage({ params }: Props) {
       <section className="card p-5 space-y-3">
         <h2 className="font-bold text-2xl">
           {!frozen && dialectHasArea(dialect, area) ? (
-            <>🧭 {dialect}を、もう少し</>
+            <>{ico("🧭")}{dialect}を、もう少し</>
           ) : (
             <>
-              🧭 {area}の{dialect}を、もう少し
+              {ico("🧭")}{area}の{dialect}を、もう少し
             </>
           )}
         </h2>
@@ -431,7 +432,7 @@ export default async function TranslateDialectPage({ params }: Props) {
 
       <section className="card p-5 space-y-2">
         <h2 className="font-bold text-2xl">
-          📚 {dialect}とは（{area}）
+          {ico("📚")}{dialect}とは（{area}）
         </h2>
         <p className="text-sm leading-relaxed">{DIALECT_NOTES[dialect]}</p>
         {/* J2088（K78）：このページに既にある数だけを数字ボックスにした（新しい事実なし）。凍結面（kyoto・kansai）には出さない */}
@@ -450,7 +451,7 @@ export default async function TranslateDialectPage({ params }: Props) {
           新しいURLは増やさず、既に勝っているこのページを厚くする（薄いページを量産しない）。 */}
       <section id="words" className="card p-5 space-y-3 scroll-mt-4">
         <h2 className="font-bold text-2xl">
-          📖 {dialect}の言葉一覧（{wordCount}語）
+          {ico("📖")}{dialect}の言葉一覧（{wordCount}語）
         </h2>
         <p className="text-sm text-sub leading-relaxed">
           方言ラボの辞典に収録している{dialect}の語を、意味と例文つきで全部載せています。
@@ -537,7 +538,7 @@ export default async function TranslateDialectPage({ params }: Props) {
 
       {showFaq && (
         <section className="card p-5 space-y-3">
-          <h2 className="font-bold text-2xl">❓ {dialect}変換のよくある質問</h2>
+          <h2 className="font-bold text-2xl">{ico("❓")}{dialect}変換のよくある質問</h2>
           {faqItems.map((f) => (
             <div key={f.q} className="space-y-1">
               <h3 className="font-bold text-base leading-snug">{f.q}</h3>
@@ -561,13 +562,13 @@ export default async function TranslateDialectPage({ params }: Props) {
           </Link>
         )}
         <Link href="/translate" className="btn-ghost">
-          🗣️ 全{TRANSLATE_DIALECTS.length}方言の変換
+          {ico("🗣️")}全{TRANSLATE_DIALECTS.length}方言の変換
         </Link>
         <Link href="/kurabe" className="btn-ghost">
-          🔤 全国方言くらべ
+          {ico("🔤")}全国方言くらべ
         </Link>
         <Link href="/dict" className="btn-ghost">
-          📖 方言辞典
+          {ico("📖")}方言辞典
         </Link>
       </div>
 

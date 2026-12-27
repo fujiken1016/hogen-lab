@@ -568,9 +568,11 @@ export function ArticleShell({ article, children }: { article: Article; children
               href={t.href}
               className="card p-3.5 min-h-[64px] flex items-center gap-2.5 hover:-translate-y-0.5 transition-transform"
             >
-              <span className="text-2xl shrink-0" aria-hidden>
-                {t.emoji}
-              </span>
+              {FROZEN_SLUGS.includes(article.slug) && (
+                <span className="text-2xl shrink-0" aria-hidden>
+                  {t.emoji}
+                </span>
+              )}
               <span className="min-w-0">
                 <span className="block text-sm font-bold leading-snug">{t.title}</span>
                 <span className="block text-sm text-sub mt-0.5">{t.desc}</span>

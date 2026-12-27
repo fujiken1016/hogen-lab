@@ -81,7 +81,7 @@ export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {
         <Link href="/translate" className="inline-flex min-h-[48px] items-center justify-center text-sm font-bold text-primary-text hover:underline">
           ← 方言変換の一覧
         </Link>
-        <h1 className="section-title">🗣️ {cfg.label} 変換</h1>
+        <h1 className="section-title">{cfg.label} 変換</h1>
         <p className="text-sub text-sm">標準語⇄{n}方言（{names}）を一度に変換</p>
       </div>
 
@@ -234,11 +234,11 @@ export default function RegionTranslatePage({ cfg }: { cfg: RegionConfig }) {
         ]}
         faq={faq}
         related={[
-          { href: cfg.articleHref, label: `📖 ${cfg.articleLabel}` },
-          { href: `/translate/${other.slug}`, label: `🗣️ ${other.label}` },
-          { href: "/translate", label: "🗣️ 全方言の変換" },
-          { href: "/quiz", label: "🏅 方言クイズ検定" },
-          { href: "/kurabe", label: "🔤 全国方言くらべ" },
+          { href: cfg.articleHref, label: `${cfg.articleLabel}` },
+          { href: `/translate/${other.slug}`, label: `${other.label}` },
+          { href: "/translate", label: "全方言の変換" },
+          { href: "/quiz", label: "方言クイズ検定" },
+          { href: "/kurabe", label: "全国方言くらべ" },
         ]}
       />
 

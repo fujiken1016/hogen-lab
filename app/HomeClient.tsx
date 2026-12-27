@@ -46,15 +46,15 @@ const TICKER = [
 ];
 
 const FEATURES = [
-  { href: "/doko", title: "この方言どこ？", desc: "全8問・約1分の方言あて", emoji: "🗾" },
-  { href: "/kawaii", title: "かわいい方言対決", desc: "8語のトーナメントで推しを決める", emoji: "💗" },
-  { href: "/kurabe", title: "全国方言くらべ", desc: "同じひとことの全国35通り", emoji: "🔤" },
-  { href: "/aishou", title: "相性チェッカー", desc: "コード2つで即・相性鑑定", emoji: "💞" },
-  { href: "/translate", title: "方言翻訳", desc: "AIが35方言を相互翻訳", emoji: "🗣️" },
-  { href: "/quiz", title: "クイズ検定", desc: "合格してバッジを集める", emoji: "🏅" },
-  { href: "/today", title: "今日の方言", desc: "1日1語、新しい出会い", emoji: "📅" },
-  { href: "/dict", title: "みんなの辞書", desc: "地元の言い回しを投稿", emoji: "📖" },
-  { href: "/blog", title: "読みもの", desc: "ランキング・言語学コラム", emoji: "📰" },
+  { href: "/doko", title: "この方言どこ？", desc: "全8問・約1分の方言あて", emoji: "" },
+  { href: "/kawaii", title: "かわいい方言対決", desc: "8語のトーナメントで推しを決める", emoji: "" },
+  { href: "/kurabe", title: "全国方言くらべ", desc: "同じひとことの全国35通り", emoji: "" },
+  { href: "/aishou", title: "相性チェッカー", desc: "コード2つで即・相性鑑定", emoji: "" },
+  { href: "/translate", title: "方言翻訳", desc: "AIが35方言を相互翻訳", emoji: "" },
+  { href: "/quiz", title: "クイズ検定", desc: "合格してバッジを集める", emoji: "" },
+  { href: "/today", title: "今日の方言", desc: "1日1語、新しい出会い", emoji: "" },
+  { href: "/dict", title: "みんなの辞書", desc: "地元の言い回しを投稿", emoji: "" },
+  { href: "/blog", title: "読みもの", desc: "ランキング・言語学コラム", emoji: "" },
 ];
 
 const STEPS = [
@@ -302,7 +302,7 @@ export default function HomeClient() {
                 <Link
                   href={`/c/${s.slug}`}
                   className="block !rounded-xl border-2 border-gold/70 p-2.5 text-center relative overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all"
-                  style={{ background: "linear-gradient(160deg, #241C3A, #3A2A5E)" }}
+                  style={{ background: "#2F2349" }}
                   title={opened ? s.name : "診断でごくまれに出現…"}
                 >
                   <span className="sparkle !text-gold text-sm" style={{ top: "6%", left: "10%" }}>✦</span>
@@ -358,7 +358,6 @@ export default function HomeClient() {
                 className="min-w-0 !rounded-xl border border-line shadow-[0_2px_10px_rgba(34,48,63,0.07)] p-3.5 flex items-center gap-3 hover:-translate-y-0.5 hover:shadow-lg transition-all"
                 style={{ background: ["#FFF3F0", "#EFF6F1", "#FFF8E6", "#F0F4FA", "#F6F0FA", "#FFF1F6"][i % 6] }}
               >
-                <span className="text-3xl shrink-0">{f.emoji}</span>
                 <span className="min-w-0">
                   <span className="font-bold text-sm block">{f.title}</span>
                   <span className="text-sm text-sub">{f.desc}</span>
@@ -392,7 +391,7 @@ export default function HomeClient() {
           )}
           <div className="card !rounded-xl p-4">
             <div className="text-sm font-bold mb-2">
-              🏅 獲得バッジ（{badges.length}/{badgeList.length}）
+              獲得バッジ（{badges.length}/{badgeList.length}）
             </div>
             <div className="flex flex-wrap gap-1.5 max-h-24 overflow-hidden">
               {badgeList.map((b) => (
@@ -433,9 +432,6 @@ export default function HomeClient() {
               href={`/blog/${a.slug}`}
               className="card !rounded-xl p-3.5 flex items-center gap-3 hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
-              <span className="text-3xl shrink-0" aria-hidden>
-                {a.emoji}
-              </span>
               <span className="min-w-0">
                 <span className="block font-bold text-sm leading-snug line-clamp-2">{a.title}</span>
                 <span className="block text-sm text-sub mt-1">

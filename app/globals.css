@@ -704,12 +704,9 @@ h2,
   animation: ctaGlow 2.4s ease-in-out infinite;
 }
 
-/* 金箔グラデーション文字（鑑定書・結果タイトル用） */
+/* 金色の文字（鑑定書・結果タイトル用） */
 .text-goldgrad {
-  background: linear-gradient(180deg, #f8e3a8 0%, #f0c85e 45%, #d09028 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f0c85e; /* J2089：グラデ文字をやめて単色の金に（AIっぽさ除去） */
 }
 
 /* 青海波パターン（和柄の質感づけ） */

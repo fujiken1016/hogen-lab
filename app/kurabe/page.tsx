@@ -13,20 +13,6 @@ import { typeByDialect } from "@/lib/types";
 import { ToolIntro } from "@/components/ToolIntro";
 import { PageDates } from "@/components/PageDates";
 
-const EMOJI: Record<string, string> = {
-  ありがとう: "🙏",
-  疲れた: "😮‍💨",
-  "本当に？": "👀",
-  とてもおいしい: "😋",
-  ダメだよ: "🙅",
-  "何してるの？": "🤔",
-  じゃあね: "👋",
-  とても良いね: "👍",
-  おいで: "🫱",
-  捨てておいて: "🗑️",
-  久しぶり: "🤝",
-  寒いね: "🥶",
-};
 
 /**
  * ページ下部の静的解説。数値は SHINDAN_QUESTIONS / SHINDAN_PHRASES から数えて出す。
@@ -120,11 +106,11 @@ function KurabeIntro() {
         },
       ]}
       related={[
-        { href: "/translate", label: "🗣️ 自由な文を方言に変換" },
-        { href: "/doko", label: "🗾 どこの言葉か当てる" },
-        { href: "/dict", label: "📚 方言辞典" },
-        { href: "/today", label: "📅 今日の方言" },
-        { href: "/shindan", label: "🔮 方言タイプ診断" },
+        { href: "/translate", label: "自由な文を方言に変換" },
+        { href: "/doko", label: "どこの言葉か当てる" },
+        { href: "/dict", label: "方言辞典" },
+        { href: "/today", label: "今日の方言" },
+        { href: "/shindan", label: "方言タイプ診断" },
       ]}
     />
   );
@@ -162,7 +148,7 @@ function KurabePage() {
       <div className="max-w-2xl mx-auto space-y-6 typo-ja">
         <ToolHero k="kurabe" slim alt="いろいろな色の吹き出しが並ぶ切り絵風イラスト" />
       <div className="text-center space-y-2">
-          <h1 className="section-title">🗾 全国方言くらべ</h1>
+          <h1 className="section-title">全国方言くらべ</h1>
           <p className="text-sub text-sm leading-relaxed">
             同じひとことが、全国35の方言でどう変わるか。まず、くらべたいひとことを選んでください。
           </p>
@@ -177,9 +163,6 @@ function KurabePage() {
                 background: ["#FFF3F0", "#EFF6F1", "#FFF8E6", "#F0F4FA", "#F6F0FA", "#FFF1F6"][i % 6],
               }}
             >
-              <span className="text-2xl shrink-0" aria-hidden>
-                {EMOJI[q.key] ?? "💬"}
-              </span>
               <span className="font-bold text-sm leading-snug">{q.key}</span>
             </button>
           ))}
@@ -189,8 +172,8 @@ function KurabePage() {
           ここに載っている形が唯一の言い方というわけではありません。
         </p>
         <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <Link href="/translate" className="btn-ghost">🗣️ 自由な文を方言に翻訳</Link>
-          <Link href="/doko" className="btn-ghost">🗾 この方言どこの言葉？</Link>
+          <Link href="/translate" className="btn-ghost">自由な文を方言に翻訳</Link>
+          <Link href="/doko" className="btn-ghost">この方言どこの言葉？</Link>
         </div>
         <KurabeIntro />
       </div>
@@ -211,7 +194,7 @@ function KurabePage() {
     // Wordle型: 自分が選んだ言い方は伏せ字。何弁だったかも出さない
     const shareBlockText = shareBlock([
       `全国方言くらべ「${phraseKey}」`,
-      `🗣️ 私の言い方は「${maskWord(pick.text)}」（${charLen(pick.text)}文字）`,
+      `私の言い方は「${maskWord(pick.text)}」（${charLen(pick.text)}文字）`,
       `同じ言い方を収録している地域は${same.length} あなたはどう言う？ #方言ラボ`,
     ]);
 
@@ -259,9 +242,9 @@ function KurabePage() {
           </button>
         </div>
         <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <Link href="/shindan" className="btn-ghost">🔮 方言タイプ診断</Link>
-          <Link href="/kawaii" className="btn-ghost">💗 かわいい方言トーナメント</Link>
-          <Link href="/doko" className="btn-ghost">🗾 この方言どこの言葉？</Link>
+          <Link href="/shindan" className="btn-ghost">方言タイプ診断</Link>
+          <Link href="/kawaii" className="btn-ghost">かわいい方言トーナメント</Link>
+          <Link href="/doko" className="btn-ghost">この方言どこの言葉？</Link>
         </div>
       </div>
     );
@@ -325,7 +308,7 @@ function KurabePage() {
         <button onClick={() => setPhraseKey(null)} className="btn-secondary min-h-[48px]">
           別のひとことをくらべる
         </button>
-        <Link href="/translate" className="btn-ghost">🗣️ 自由な文を方言に翻訳</Link>
+        <Link href="/translate" className="btn-ghost">自由な文を方言に翻訳</Link>
       </div>
       <KurabeIntro />
     </div>

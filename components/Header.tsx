@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { isFrozenPath } from "@/lib/ab_frozen";
 
 /**
  * ナビ方針（2026-08 見直し）
@@ -60,6 +61,7 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const frozenNav = isFrozenPath(pathname); // A/B 凍結面は旧版（絵文字つき）のまま
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   const panelLink = (n: Item) => (
@@ -71,7 +73,7 @@ export default function Header() {
         isActive(n.href) ? "bg-white/20 text-gold font-bold" : "bg-white/5 hover:bg-white/15 active:bg-white/20"
       }`}
     >
-      <span aria-hidden className="text-base leading-none">{n.emoji}</span>
+      {frozenNav && <span aria-hidden className="text-base leading-none">{n.emoji}</span>}
       <span className="leading-tight">{n.label}</span>
     </Link>
   );
@@ -138,11 +140,11 @@ export default function Header() {
           >
             <div className="max-w-5xl mx-auto px-4 py-3 space-y-3">
               <section>
-                <h2 className="text-lg tracking-widest text-gold font-bold px-1 pb-1.5">🎮 ツールで遊ぶ</h2>
+                <h2 className="text-lg tracking-widest text-gold font-bold px-1 pb-1.5">{frozenNav ? "🎮 " : ""}ツールで遊ぶ</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">{TOOLS.map(panelLink)}</div>
               </section>
               <section>
-                <h2 className="text-lg tracking-widest text-gold font-bold px-1 pb-1.5">📚 調べる・読む</h2>
+                <h2 className="text-lg tracking-widest text-gold font-bold px-1 pb-1.5">{frozenNav ? "📚 " : ""}調べる・読む</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">{READS.map(panelLink)}</div>
               </section>
               <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/70 pt-1 pb-1">

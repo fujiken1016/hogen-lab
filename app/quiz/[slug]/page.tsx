@@ -260,7 +260,7 @@ export default async function QuizDialectPage({ params }: Props) {
             <TypeAvatar type={type} size={72} />
           </div>
         )}
-        <h1 className="section-title">🏅 {dialect}検定</h1>
+        <h1 className="section-title">{dialect}検定</h1>
         <p className="text-sub text-sm leading-relaxed">
           {area}のことば「{dialect}」から全{questions.length}問。辞典の{dialect}
           {wordCount}語から出題します。
@@ -274,7 +274,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {/* 目次。検定を遊んだあとに「どこに何が書いてあるか」を1画面で示す。
           タップ標的は48px以上（design_guidelines §5-2）。 */}
       <nav aria-label="目次" className="card p-5 quiz-hero">
-        <h2 className="font-bold text-2xl">🧭 このページの目次</h2>
+        <h2 className="font-bold text-2xl">このページの目次</h2>
         <ol className="pt-1 list-decimal pl-5 marker:text-sub marker:text-sm">
           {toc.map((s) => (
             <li key={s.id}>
@@ -290,7 +290,7 @@ export default async function QuizDialectPage({ params }: Props) {
       </nav>
 
       <section id="about" className="card p-5 space-y-2">
-        <h2 className="font-bold text-2xl">📚 {dialect}とは（{area}）</h2>
+        <h2 className="font-bold text-2xl">{dialect}とは（{area}）</h2>
         <p className="text-sm leading-relaxed">{DIALECT_NOTES[dialect]}</p>
         {aliasSentence(dialect, area) && (
           <p className="text-sm text-sub leading-relaxed">{aliasSentence(dialect, area)}</p>
@@ -349,7 +349,7 @@ export default async function QuizDialectPage({ params }: Props) {
           閉じていてもHTMLには入っているので、検索エンジンからは本文として読める。 */}
       <section id="answers" className="card p-5 space-y-2">
         <h2 className="font-bold text-2xl">
-          📋 {dialect}検定の答え・解説・出典（{questions.length}語）
+          {dialect}検定の答え・解説・出典（{questions.length}語）
         </h2>
         {/* 2026-09-14: 出典照合の図とネタバレ注意の説明文は、どの方言でも同じ中身だったので
             /quiz/about に移した（数は上の1文に残している）。 */}
@@ -358,7 +358,7 @@ export default async function QuizDialectPage({ params }: Props) {
         </p>
         <details>
         <summary className="font-bold text-sm cursor-pointer min-h-[48px] flex items-center leading-relaxed text-primary-text underline underline-offset-2">
-          📋 {questions.length}語の答え・解説・出典を開く（ネタバレを含みます）
+          {questions.length}語の答え・解説・出典を開く（ネタバレを含みます）
         </summary>
         <div className="pt-3 space-y-4">
           <ol className="space-y-4">
@@ -460,7 +460,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {onlySyn.length > 0 && (
         <section id="only-syn" className="card p-5 space-y-3">
           <h2 className="font-bold text-2xl">
-            🔤 {dialect}だけの語で、他の方言に言い換えがあるもの（{onlySyn.length}語）
+            {dialect}だけの語で、他の方言に言い換えがあるもの（{onlySyn.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
             {wordCount}語中{onlyHereAll.length}語が{dialect}にしか立項の無い語。うち{onlySyn.length}語は、
@@ -507,7 +507,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {onlyNoSyn.length > 0 && (
         <section id="only-nosyn" className="card p-5 space-y-3">
           <h2 className="font-bold text-2xl">
-            🗝️ {dialect}だけの語で、言い換えが見つからないもの（{onlyNoSyn.length}語）
+            {dialect}だけの語で、言い換えが見つからないもの（{onlyNoSyn.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
             辞典に収録している他の方言の中に、同じ意味の語が見つからなかった{onlyNoSyn.length}語です（ほかの地方に無い、という意味ではありません）。
@@ -541,7 +541,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {shared.length > 0 && (
         <section id="shared" className="card p-5 space-y-3">
           <h2 className="font-bold text-2xl">
-            🗾 {dialect}と他の方言に共通する語（{shared.length}語）
+            {dialect}と他の方言に共通する語（{shared.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
             辞典が{dialect}以外にも立てている{shared.length}語。
@@ -563,7 +563,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {homos.length > 0 && (
         <section id="homograph" className="card p-5 space-y-3">
           <h2 className="font-bold text-2xl">
-            ⚠️ 同じ語形でも、他の方言では意味が違う語（{homos.length}語）
+            同じ語形でも、他の方言では意味が違う語（{homos.length}語）
           </h2>
           <p className="text-sm text-sub leading-relaxed">
             語形は{dialect}と同じでも、他の方言の語釈と重ならない{homos.length}語。「とても」と「とても・すごく」のような言い換えの違いは数えていません。
@@ -621,7 +621,7 @@ export default async function QuizDialectPage({ params }: Props) {
       {overlaps.length > 0 && (
         <section id="overlap" className="card p-5 space-y-2">
           <h2 className="font-bold text-2xl">
-            🧭 同じ{region}の方言と重なっている語
+            同じ{region}の方言と重なっている語
           </h2>
           <figure className="overflow-x-auto">
             <BarChart
@@ -687,7 +687,7 @@ export default async function QuizDialectPage({ params }: Props) {
           ここまでに出した実数だけで締める。新しい主張を足さない。
           最後に「次の1アクション」を1つだけ置く（article_quality_playbook M2）。 */}
       <section id="matome" className="card p-5 space-y-2">
-        <h2 className="font-bold text-2xl">📝 {dialect}検定のまとめ</h2>
+        <h2 className="font-bold text-2xl">{dialect}検定のまとめ</h2>
         <div className="stats">
           <div className="stat"><b>{onlyHereAll.length}語</b><span>{dialect}にしか立項がない語</span></div>
           {homos.length > 0 && (
@@ -712,7 +712,7 @@ export default async function QuizDialectPage({ params }: Props) {
             href="#quiz"
             className="btn-primary text-sm"
           >
-            🏅 {dialect}検定をはじめる
+            {dialect}検定をはじめる
           </a>
         </p>
       </section>
@@ -720,10 +720,10 @@ export default async function QuizDialectPage({ params }: Props) {
       {/* 2026-09-14: ヘッダーのグローバルナビと重複していた6本を、この方言から辿る意味のある3本に絞った */}
       <div className="flex flex-wrap justify-center gap-2 text-sm">
         {tSlug && (
-          <Link href={`/translate/${tSlug}`} className="btn-ghost">🗣️ {dialect}に変換</Link>
+          <Link href={`/translate/${tSlug}`} className="btn-ghost">{dialect}に変換</Link>
         )}
-        <Link href="/quiz" className="btn-ghost">🏅 検定の一覧</Link>
-        <Link href="/quiz/about" className="btn-ghost">📐 検定の作り方</Link>
+        <Link href="/quiz" className="btn-ghost">検定の一覧</Link>
+        <Link href="/quiz/about" className="btn-ghost">検定の作り方</Link>
       </div>
 
       <PageDates route={`/quiz/${slug}`} type="WebApplication" name={`${dialect}検定｜方言ラボ`} />

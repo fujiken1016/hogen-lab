@@ -153,12 +153,12 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
   if (phase === "done") {
     const score = Math.round((correct / questions.length) * 100);
     const passed = score >= 80;
-    const shareText = `【方言ラボ】${dialect}検定 ${passed ? "合格🎉" : "挑戦"}！ ${questions.length}問中${correct}問が辞典と一致（${score}点）あなたも挑戦してみて！ #方言ラボ #${dialect}検定`;
+    const shareText = `【方言ラボ】${dialect}検定 ${passed ? "合格" : "挑戦"}！ ${questions.length}問中${correct}問が辞典と一致（${score}点）あなたも挑戦してみて！ #方言ラボ #${dialect}検定`;
     // Wordle型: 正誤の「形」だけを見せ、設問も答えも出さない
     const shareBlockText = shareBlock([
       `${dialect}検定 ${questions.length}問中${correct}問が辞典と一致`,
       marks(logs.map((l) => l.picked === l.q.answer)),
-      `${passed ? "🏅合格" : "📚再挑戦中"} #方言ラボ #${dialect}検定`,
+      `${passed ? "合格" : "再挑戦中"} #方言ラボ #${dialect}検定`,
     ]);
     const url =
       typeof window !== "undefined"
@@ -169,7 +169,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
       <div className="space-y-4">
         <div className="card p-8 text-center space-y-5 anim-fade-up">
           {passed && <Confetti />}
-          <div className={`text-5xl ${passed ? "anim-pop" : ""}`}>{passed ? "🎉" : "📚"}</div>
+          <div className={`text-5xl ${passed ? "anim-pop" : ""}`}>{passed ? "" : ""}</div>
           <h2 className="text-2xl font-bold">{passed ? `${dialect}検定 合格！` : "もう少し！"}</h2>
           <p className="text-lg font-bold">
             {questions.length}問中 {correct}問が辞典と一致
@@ -182,7 +182,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
           )}
           {passed && (
             <p className="text-amber-800 bg-gold/15 border border-gold/40 rounded-xl p-3 text-sm">
-              🏅 「{dialect} 検定合格」バッジを獲得しました
+              「{dialect} 検定合格」バッジを獲得しました
             </p>
           )}
           {/* J1454: 結果の直後に「もう一度」を置く（Duolingo の結果画面は次の行動が1つ目）。シェアはその下 */}
@@ -209,7 +209,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
 
         {/* 結果は自動で流さず、自分のペースで読み返せるように全問残す */}
         <div className="card p-5 space-y-3">
-          <h3 className="font-bold text-xl">📋 出題のふりかえり（全{logs.length}問）</h3>
+          <h3 className="font-bold text-xl">出題のふりかえり（全{logs.length}問）</h3>
           <ul className="space-y-2">
             {logs.map((l, i) => {
               const ok = l.picked === l.q.answer;
@@ -219,7 +219,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
                   className={`rounded-xl border p-3 text-sm ${ok ? "border-green-500/50 bg-green-50" : "border-indigo/40 bg-indigo/5"}`}
                 >
                   <div className="font-bold">
-                    {ok ? "⭕" : "📖"}
+                    {ok ? "⭕" : ""}
                     {l.q.word ? `「${l.q.word}」= ` : ""}
                     {l.q.choices[l.q.answer]}
                   </div>
@@ -309,7 +309,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
       <div className="card p-5 sm:p-6 space-y-4">
         <h2 className="text-2xl font-bold break-words">{q.q}</h2>
         {q.verified && (
-          <p className="text-sm text-sub">📚 辞典の出典を照合ずみの語です</p>
+          <p className="text-sm text-sub">辞典の出典を照合ずみの語です</p>
         )}
         <div className="grid gap-2">
           {q.order.map((originalIdx) => {
@@ -349,7 +349,7 @@ export default function QuizRunner({ dialect }: { dialect: string }) {
               <p className="font-bold">
                 {picked === q.answer
                   ? "⭕ 辞典と一致！"
-                  : `📖 辞典では${q.word ? `「${q.word}」を` : ""}「${q.choices[q.answer]}」として収録しています`}
+                  : `辞典では${q.word ? `「${q.word}」を` : ""}「${q.choices[q.answer]}」として収録しています`}
               </p>
               <p className="mt-1">{q.explain}</p>
               {q.also.length > 0 && (
