@@ -10,11 +10,14 @@ import { BarFig } from "@/components/BarFig";
 
 const article = getArticle("iyo-ben-zonamoshi")!;
 
+// 🔴 2026-12-28 J2204：metadata の title だけ検索意図（ぞなもしとは・意味）に寄せる。h1・一覧カードは article.title のまま（戻し方＝下の2行を `${article.title} | 方言ラボ` に）
+const META_TITLE = "ぞなもしとは？意味と今も使うかを伊予弁99文で数えた｜東予・中予・南予 | 方言ラボ";
+
 export const metadata: Metadata = {
-  title: `${article.title} | 方言ラボ`,
+  title: META_TITLE,
   description: article.description,
   alternates: { canonical: "https://hogen.mainichi-lab.com/blog/iyo-ben-zonamoshi" },
-  ...ogMeta({ title: `${article.title} | 方言ラボ`, description: article.description, path: "/blog/iyo-ben-zonamoshi", type: "article", image: { path: "/og/blog-iyo-ben-zonamoshi.jpg", alt: "伊予弁の「ぞなもし」は今も使う？" } }),
+  ...ogMeta({ title: META_TITLE, description: article.description, path: "/blog/iyo-ben-zonamoshi", type: "article", image: { path: "/og/blog-iyo-ben-zonamoshi.jpg", alt: "伊予弁の「ぞなもし」は今も使う？" } }),
 };
 
 const LINK = "text-primary-text underline underline-offset-2";
