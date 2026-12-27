@@ -294,6 +294,10 @@ export default function Page() {
         山形弁の「おぼご」「んぼこ」は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、赤ちゃんと子どもの語として並べています。
       </P>
 
+      <P>
+        山形弁の「あっつぇ」（暑い）は、<Link href="/blog/atsui-hogen-nuge-ikireru-nukka" className="text-primary-text underline underline-offset-2">暑いの方言の記事</Link>で、新潟弁の「あっちぇ」と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

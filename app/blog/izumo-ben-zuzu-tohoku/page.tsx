@@ -357,6 +357,10 @@ export default function Page() {
         出雲弁の「はしる」（傷がずきずき痛む）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、岡山・山口・長崎の同じ形と並べています。
       </P>
 
+      <P>
+        出雲弁の「いかい」「がいな」（大きい）は、<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">大きい・小さいの方言の記事</Link>で、他の方言の語と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

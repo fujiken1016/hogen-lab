@@ -376,6 +376,10 @@ export default function Page() {
         岡山弁には、ぴりぴり痛む「はしる」と、腹が鈍く痛む「にがる」があります。<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言13語を痛み方で分けた記事</Link>で、ほかの方言と並べています。
       </P>
 
+      <P>
+        岡山弁の「ぬきー」「こめー」は、<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">あたたかいの方言の記事</Link>と<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">大きい・小さいの方言の記事</Link>で、他の方言の語と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

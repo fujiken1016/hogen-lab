@@ -264,6 +264,10 @@ export default function Page() {
         体の感覚の言葉では、眠いの方言も、<Link href="/blog/nemui-hogen-nebutai-nebuttee-arigataku-naru" className="text-primary-text underline underline-offset-2">「眠い・寝る」の方言の記事</Link>で、辞典の17語を形で分けています。
       </P>
 
+      <P>
+        気温の言葉では、暑いの方言を辞典の12語で<Link href="/blog/atsui-hogen-nuge-ikireru-nukka" className="text-primary-text underline underline-offset-2">数えた記事</Link>、あたたかいの方言を辞典の20語で<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">数えた記事</Link>があります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

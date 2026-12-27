@@ -108,6 +108,10 @@ export default function Page() {
         同じ語が複数の方言に載るときは、方言ごとに1項目と数えました。
       </Note>
 
+      <P>
+        「がいな」は大きいの意味も持ちます。大きい・小さいの語は、<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">辞典の28語を数えた記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

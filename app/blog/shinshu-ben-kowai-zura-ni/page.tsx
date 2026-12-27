@@ -325,6 +325,10 @@ export default function Page() {
         信州弁の「ぼこ」（赤ん坊・子ども）は、<Link href="/blog/akachan-kodomo-hogen-oboko-yaya-warabe" className="text-primary-text underline underline-offset-2">「赤ちゃん」「子ども」の方言の記事</Link>で、ほかの方言と並べています。
       </P>
 
+      <P>
+        信州弁の「のっとい」（暖かい）は、<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">あたたかいの方言の記事</Link>で、茨城弁の「のっこい」と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

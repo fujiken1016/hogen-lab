@@ -195,6 +195,10 @@ export default function Page() {
         東北6方言の語が、辞典の見出しでどこまで重なるかは、<Link href="/blog/tohoku-6hogen-kasanari" className="text-primary-text underline underline-offset-2">東北6方言の語の重なりを15組数えた記事</Link>にまとめています。
       </P>
 
+      <P>
+        秋田弁の「ぬげ」（暑い）は、<Link href="/blog/atsui-hogen-nuge-ikireru-nukka" className="text-primary-text underline underline-offset-2">暑いの方言の記事</Link>で、他の方言の語と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

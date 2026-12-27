@@ -337,6 +337,10 @@ export default function Page() {
         富山弁の「やめる」（痛む）は、<Link href="/blog/itai-hogen-hashiru-yameru-nigaru" className="text-primary-text underline underline-offset-2">「痛い」の方言の記事</Link>で、北海道・新潟の同じ意味の語と並べています。
       </P>
 
+      <P>
+        富山弁の「ぬくとい」（暖かい）は、<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">あたたかいの方言の記事</Link>で、静岡・飛騨の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

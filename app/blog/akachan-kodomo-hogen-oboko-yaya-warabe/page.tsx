@@ -222,6 +222,10 @@ export default function Page() {
         <li>出典の記録：国立国会図書館の古い方言集、山形県のサイト、国立国語研究所の沖縄語辞典などと、辞典の語を照らし合わせた記録です。</li>
       </ul>
 
+      <P>
+        小さい子どもだけでなく、物の小さいの言い方は、<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">「大きい」「小さい」の方言の記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -355,6 +355,10 @@ export default function Page() {
         福島弁の「まちぽい」「まじっぽい」（まぶしい）は、<Link href="/blog/mabushii-hogen-hidoroi-ababai-matsupoi" className="text-primary-text underline underline-offset-2">「まぶしい」の方言の記事</Link>で、南部弁の「まつぽい」と並べています。
       </P>
 
+      <P>
+        福島弁の「ずねー」（大きい）は、<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">大きい・小さいの方言の記事</Link>で、仙台弁・静岡弁の近い形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
