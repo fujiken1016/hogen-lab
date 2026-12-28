@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums } from "@/components/ArticleBlocks";
+import { CompactTable, ArticleTable, BigNums } from "@/components/ArticleBlocks";
 
 const article = getArticle("tabisaki-kisei-hogen-irasshai-inu-gochisou")!;
 
@@ -80,6 +80,7 @@ export default function Page() {
         { id: "s4", label: "別れの言葉「いぬ」は西日本に集まる" },
         { id: "s5", label: "もてなされる言葉「ごっつぉ」「よばれる」" },
         { id: "s6", label: "行き先を決めて予定を組むときに" },
+        { id: "needs", label: "「行き先」「休む」「いただきます」の語（辞典）" },
         { id: "s7", label: "よくある質問" },
         { id: "s8", label: "まとめ" },
       ]} />
@@ -298,6 +299,27 @@ export default function Page() {
           <span className="l2">アクティビティジャパンのサイトへ</span>
         </a>
       </aside>
+
+      <H2 id="needs">旅先で聞く「行き先・休み・いただきます」の語も、辞典で引く</H2>
+      <P>
+        迎える・別れる・もてなされる言葉のほかに、旅先では「どこへ行くの」「ちょっと休もう」「いただきます」といった声もかかります。辞典に載っている6語を並べました。
+      </P>
+      <CompactTable
+        caption="行き先・休む・食べる場面の語（2026年12月29日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["行き先", "どさ（津軽弁）", "どこへ行くの？", "「どさ」「ゆさ」"],
+          ["行く途中", "いきしな（阿波弁）", "行く途中", "いきしなにコンビニ寄って行こわ。"],
+          ["休む", "よこう（大分弁）", "休む、休憩する", "きついけん、ちょっとよこうか。"],
+          ["休む", "ゆくいん（沖縄方言）", "休む", "疲れたからちょっとゆくいんさー。"],
+          ["いただきます", "くゎっちーさびら（沖縄方言）", "いただきます（くゎっちー＝ごちそう）", "くゎっちーさびら！このじゅーしー、まーさんどー。"],
+          ["食べ物が傷む", "あめる（南部弁）", "（食べ物が）腐る", "暑さでご飯あめでしまった。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        津軽の「どさ」は語釈が「どこへ行くの？」で、例文は「どさ」「ゆさ」の2語だけです。広島弁の「いにしな」は帰り際・帰る途中、阿波弁の「いきしな」は行く途中と、向きが逆です。南部弁の「あめる」は食べ物が傷む意味で、辞典には北海道弁にも「食べ物が腐る、傷む」として載っています。沖縄の「くゎっちーさびら」は、語釈が「いただきます」で、「くゎっちー」はごちそうを指します。
+      </P>
 
       <H2 id="s7">よくある質問</H2>
       <ArticleTable

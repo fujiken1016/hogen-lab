@@ -6,7 +6,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("kusuguttai-hogen-kosobai-kochoba")!;
 
@@ -64,6 +64,7 @@ export default function Page() {
         { id: "s3", label: "「くすぐる」にあたる語は5語" },
         { id: "s4", label: "辞典に見出しがない方言を、Wikipedia で確かめる" },
         { id: "s5", label: "変換ツールに入れると、どう変わるか" },
+        { id: "needs", label: "「触る」「ふざける」「寒気」の語（辞典）" },
         { id: "s6", label: "よくある質問" },
         { id: "s7", label: "まとめ" },
       ]} />
@@ -223,6 +224,28 @@ export default function Page() {
         北海道弁の特徴は、
         <Link href="/blog/hokkaido-ben-touhoku-hokuriku" className={LINK}>北海道弁を他の方言と照らして数えた記事</Link>
         も読めます。
+      </P>
+
+      <H2 id="needs">「触る」「ふざける」「寒気」の語も、辞典で引く</H2>
+      <P>
+        くすぐったい感覚のそばには、触る・いたずらする・ぞくっとする、といった語があります。辞典に別の項目として載っている7語を並べました。
+      </P>
+      <CompactTable
+        caption="触る・いたずら・寒さの語（2026年12月29日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["触る", "ちょす（北海道弁）", "触る、いじる", "それ壊れるから、ちょさないで！"],
+          ["触る", "いらう（伊勢弁）", "触る", "展示品はいろたらあかんに。"],
+          ["触る", "いろう（山口弁）", "触る", "危ないけぇ、それにいろうたらいけんよ。"],
+          ["ふざける", "ほたえる（京都弁）", "ふざけて騒ぐ", "廊下でほたえたらあきまへんえ。"],
+          ["いたずら", "てんご（和歌山弁）", "いたずら、悪ふざけ", "弟にてんごしたらあかんで。"],
+          ["寒気", "ぞんぞ（出雲弁）", "寒気", "風邪ひいたかして、ぞんぞがしーわ。"],
+          ["寒さ", "かじける（出雲弁）", "寒さで手足がかじかむ", "手がかじけてボタンがはめられんわ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        出雲の「ぞんぞ」は語釈が「寒気」で、例文は「風邪ひいたかして、ぞんぞがしーわ。」と、風邪のときの寒気です。くすぐったい感覚の語ではありません。「触る」にあたる語は、伊勢・広島・神戸・阿波が「いらう」、山口が「いろう」、北海道・南部・山形が「ちょす」と、形が分かれます。
       </P>
 
       <H2 id="s6">よくある質問</H2>

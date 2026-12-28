@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 import { ArticleShell, H2, P, Note, Sources, WordCard } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("sugoi-totemo-hogen-gaina-gaini-dera-namara")!;
 
@@ -110,6 +111,28 @@ export default function Page() {
 
       <P>
         「がいな」は大きいの意味も持ちます。大きい・小さいの語は、<Link href="/blog/ookii-chiisai-hogen-zunee-ikai-koma" className="text-primary-text underline underline-offset-2">辞典の28語を数えた記事</Link>にあります。
+      </P>
+
+      <H2>「とても」の反対側の「少し」「ちょうど」の語も、辞典で引く</H2>
+      <P>
+        「とても」のとなりには、少しだけ・ちょうど、といった程度の語があります。辞典に別の項目として載っている7語を並べました。
+      </P>
+      <CompactTable
+        caption="少し・ちょうどの語（2026年12月29日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["少し", "わんつか（津軽弁）", "少し、ちょっと", "わんつか待っててけ"],
+          ["少し", "ちょんぼし（出雲弁）", "少し", "砂糖をちょんぼし入れてごせ。"],
+          ["少し", "ちっくと（土佐弁）", "少し、ちょっと", "ちっくと待ちよってや。"],
+          ["少しばかり", "ちーとばー（岡山弁）", "少しばかり", "ちーとばー待っとってくれられー。"],
+          ["ちょうど", "ちょっきり（北海道弁）", "ちょうど・ぴったり", "三時ちょっきりに着いたわ。"],
+          ["ちょうど", "ぼっちり（土佐弁）", "ちょうど・ぴったり", "この服、サイズがぼっちりやった。"],
+          ["ちょうど", "がっつい（鹿児島弁）", "ちょうど・ぴったり", "がっついよか時間に来たね。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        「ちょっきり」「ぼっちり」「がっつい」の3語は、語釈がどれも「ちょうど・ぴったり」で、少しの意味ではありません。例文は「三時ちょっきりに着いたわ。」「この服、サイズがぼっちりやった。」「がっついよか時間に来たね。」と、時間や大きさが合う場面です。「少し」にあたる語は、津軽が「わんつか」、出雲が「ちょんぼし」、土佐が「ちっくと」と分かれます。
       </P>
 
       <Note title="確かめたこと、確かめられていないこと">
