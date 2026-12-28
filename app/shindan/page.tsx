@@ -275,6 +275,61 @@ function NextQuizCard({ dialect, slug }: { dialect: string; slug: string }) {
   );
 }
 
+// J2331（実験3）：結果の見出し直下の共有ボタン（追加のみ）。Web Share API があれば端末の共有シート、無ければ URL＋一言をコピー。
+// 共有文＝結果の方言名と一言のみ（語の意味・地域の断定・実在人物なし）。URL は既存の /r/{相性コード}（入力内容・個人情報は含まない）。
+// 計測は shindan_share_view（50%表示・1回）と shindan_share_click（method=native|copy）。既存 ShareBar・既存の share イベントには触れない。
+function HeroShareButton({ dialect, url }: { dialect: string; url: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useRef(false);
+  const [canShare, setCanShare] = useState(false);
+  const { status, copy } = useCopy();
+  useEffect(() => {
+    setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (seen.current) return;
+        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) {
+          seen.current = true;
+          track("shindan_share_view", { dialect });
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [dialect]);
+  const text = `方言タイプ診断：わたしは「${dialect}」タイプでした。あなたは何弁？`;
+  function onClick() {
+    if (canShare) {
+      track("shindan_share_click", { dialect, method: "native" });
+      navigator.share({ text, url }).catch(() => {});
+    } else {
+      track("shindan_share_click", { dialect, method: "copy" });
+      void copy(`${text}\n${url}`);
+    }
+  }
+  return (
+    <div ref={ref} className="flex flex-col items-center gap-2" data-share-hero="1">
+      <button
+        type="button"
+        onClick={onClick}
+        className="inline-flex items-center justify-center gap-2 w-full max-w-xs min-h-[48px] rounded-full bg-white text-[#182A3E] text-base font-bold px-5 py-2.5 hover:opacity-90 active:scale-[0.99] transition"
+      >
+        {status === "ok" ? "✓ コピーしました" : canShare ? "📤 結果をシェアする" : "🔗 結果のリンクをコピー"}
+      </button>
+      <p aria-live="polite" className={status === "fail" ? "text-base text-white/90 break-all" : "sr-only"}>
+        {status === "ok" && "コピーしました。友達に貼って送れます"}
+        {status === "fail" && `コピーできませんでした。手動でコピーしてください：${url}`}
+      </p>
+    </div>
+  );
+}
+
 function ShindanPage() {
   const [phase, setPhase] = useState<"intro" | "region" | "quiz" | "reveal" | "result">("intro");
   const [grown, setGrown] = useState(false); // 結果画面のバーを0%から伸ばす演出用
@@ -934,6 +989,7 @@ function ShindanPage() {
             </span>
             <span className="text-sm align-top text-white/60 ml-1">ⓒ</span>
           </h1>
+          <HeroShareButton dialect={myType.dialect} url={inviteUrl} />
           <p className="text-sm opacity-90 anim-fade-up" style={{ animationDelay: "0.4s" }}>
             {myType.emoji} {myType.tagline}
           </p>
