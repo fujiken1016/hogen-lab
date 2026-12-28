@@ -237,6 +237,44 @@ function ShindanIntro() {
   );
 }
 
+// J2327（実験2）：結果画面の「次の1つ」＝結果の方言の検定（/quiz/{slug}）へ1カード。
+// 追加のみ。cta-btn・data-aff・data-cross は使わない（cta.js・oc.js に拾われない）。語の意味・地域の説明は書かない。
+// 計測は shindan_next_view（50%表示・1回）と shindan_next_click。TYPES の slug は検定の URL と同じ（quizSlug と同一）。
+function NextQuizCard({ dialect, slug }: { dialect: string; slug: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (seen.current) return;
+        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) {
+          seen.current = true;
+          track("shindan_next_view", { dialect });
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [dialect]);
+  return (
+    <div ref={ref} className="card p-5 space-y-3" data-next-quiz="1">
+      <div className="font-bold text-lg">🏅 {dialect}検定で腕試し</div>
+      <p className="text-base text-sub">あなたの結果は「{dialect}」。{dialect}検定（無料）で、どれくらい知っているか試せます。</p>
+      <Link
+        href={`/quiz/${slug}`}
+        onClick={() => track("shindan_next_click", { dialect, target: "quiz" })}
+        className="btn-primary w-full min-h-[48px] inline-flex items-center justify-center"
+      >
+        {dialect}検定に挑戦する →
+      </Link>
+    </div>
+  );
+}
+
 function ShindanPage() {
   const [phase, setPhase] = useState<"intro" | "region" | "quiz" | "reveal" | "result">("intro");
   const [grown, setGrown] = useState(false); // 結果画面のバーを0%から伸ばす演出用
@@ -976,6 +1014,9 @@ function ShindanPage() {
           </div>
         </div>
       </div>
+
+      {/* J2327 実験2：結果の方言の検定へ（標準語は検定なし＝出さない） */}
+      {myType.slug !== "std" && <NextQuizCard dialect={myType.dialect} slug={myType.slug} />}
 
       {/* 相性ランキング（%） */}
       <div className="card p-6 space-y-4 anim-fade-up" style={{ animationDelay: "0.2s" }}>
