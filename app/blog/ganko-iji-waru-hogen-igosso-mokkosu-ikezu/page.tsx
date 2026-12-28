@@ -224,6 +224,10 @@ export default function Page() {
         <li>「確認」「記録なし」：方言ラボの出典照合の記録（verified_words）の記録です。</li>
       </ul>
 
+      <P>
+        沖縄語の「がーじゅー」（強情者）は、<Link href="/blog/okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa" className="text-primary-text underline underline-offset-2">沖縄語で人を言うことばの記事</Link>で、「がんじゅー」（丈夫）との違いとあわせて載せています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

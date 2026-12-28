@@ -1182,6 +1182,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-28",
     readMin: 8,
   },
+  {
+    slug: "okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa",
+    title: "沖縄語で人を言うことば｜ふゆーなー・でぃきやー・なちぶさーなど13語を、辞典で確かめた",
+    description:
+      "沖縄語（首里方言）で人の性格や様子に関わる語13語を、国立国語研究所『沖縄語辞典』データ集の見出しで確かめました。方言ラボの辞典にある「ふゆーなー」は、同書では「ふゆー（物ぐさ・無精）」。「でぃきやー」はできぶつ、「がーじゅー」は強情者で、「がんじゅー」とは別の語です。",
+    lead: "「ふゆーなー」「でぃきやー」「なちぶさー」。沖縄語で人に関わる語を、国立国語研究所の『沖縄語辞典』データ集で確かめ、13語を意味で分けました。",
+    emoji: "🌺",
+    category: "解説",
+    date: "2026-12-29",
+    readMin: 7,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

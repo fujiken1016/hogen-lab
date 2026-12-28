@@ -289,6 +289,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        沖縄語の「ふらー」（ばか者）は、人を言う13語の一つとして、<Link href="/blog/okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa" className="text-primary-text underline underline-offset-2">沖縄語で人を言うことばの記事</Link>で、同書の語釈とともに載せています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

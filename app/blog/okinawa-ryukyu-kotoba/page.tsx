@@ -225,6 +225,10 @@ export default function Page() {
         にまとめています。
       </P>
 
+      <P>
+        人の性格を言う語（ふゆーなー・でぃきやー・なちぶさーなど）は、<Link href="/blog/okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa" className="text-primary-text underline underline-offset-2">沖縄語で人を言うことばの記事</Link>で、13語を辞典の見出しで確かめています。
+      </P>
+
       <Sources
         items={[
           {
