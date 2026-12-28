@@ -6,13 +6,13 @@ import { OG_IMAGES } from "@/lib/og";
 const BASE = "https://hogen.mainichi-lab.com";
 
 export const metadata: Metadata = {
-  title: "今日の方言｜日替わりで全国の方言をひとつ覚える | 方言ラボ",
+  title: "今日の方言｜日替わり1問と1語で全国の方言を覚える | 方言ラボ",
   description:
-    "毎日ひとつ、全国の方言から言葉を紹介します。意味・例文・どの地域の言葉かをまとめて確認でき、開いた日が続いた日数として残ります。",
+    "毎日ひとつ、方言の意味を4択で当てる「今日の1問」と、全国の方言を紹介する「今日の1語」。意味・例文・どの地域の言葉かを確認でき、開いた日が続いた日数として残ります。",
   alternates: { canonical: `${BASE}/today` },
   openGraph: { images: OG_IMAGES,
-    title: "今日の方言｜日替わりで全国の方言をひとつ覚える | 方言ラボ",
-    description: "毎日ひとつ、全国の方言から言葉を紹介。意味と例文つき。連続日数が残ります。",
+    title: "今日の方言｜日替わり1問と1語で全国の方言を覚える | 方言ラボ",
+    description: "毎日ひとつ、方言の意味を4択で当てる。答えたあとに今日の1語（意味と例文つき）。連続日数が残ります。",
     url: `${BASE}/today`,
     siteName: "方言ラボ",
     locale: "ja_JP",

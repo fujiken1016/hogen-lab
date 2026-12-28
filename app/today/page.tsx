@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { ToolHero } from "@/components/ToolHero";
 import ShareBar from "@/components/ShareBar";
 import { TodayWord, allWords, epochDay, speak, todayWord } from "@/lib/data";
+import Link from "next/link";
 import { charLen, maskWord, shareBlock } from "@/lib/share_text";
+import { track } from "@/lib/ga";
+import { DailyQ, dailyPool, dailyQuizHref, dailyShareBlock, markReturnSent, readDaily, todayQuestion, writeDaily } from "@/lib/daily_question";
 import { REGION_OF } from "@/lib/tools";
 import { ToolIntro } from "@/components/ToolIntro";
 import { PageDates } from "@/components/PageDates";
@@ -13,15 +16,19 @@ import { PageDates } from "@/components/PageDates";
  * ページ下部の静的解説。数値は props で実データから受け取る（手で書くと必ず古くなる）。
  * 文面はこの面だけのもの。ほかのツール面と同じ説明を貼り回さないこと。
  */
-function TodayIntro({ total, dialects }: { total: number; dialects: number }) {
+function TodayIntro({ total, dialects, poolSize }: { total: number; dialects: number; poolSize: number }) {
   return (
     <ToolIntro
       heading="今日の方言について"
       paragraphs={[
-        `全国${dialects}方言・${total.toLocaleString()}語の方言辞典から、その日の1語だけを大きく出すページです。意味と、その語を実際に使った例文が必ず付きます。検索しに来た人ではなく「今日はどの言葉だろう」と開きに来る人のための面なので、入口は1語しかありません。`,
+        `全国${dialects}方言・${total.toLocaleString()}語の方言辞典から、その日の1問と1語だけを出すページです。先頭の「今日の1問」は、方言の意味を4つの選択肢から選ぶ問題で、答えたあとに「今日の1語」として意味と、その語を実際に使った例文が出ます。検索しに来た人ではなく「今日はどの言葉だろう」と開きに来る人のための面なので、入口は1問と1語しかありません。`,
         "選ばれる語は乱数ではなく日付から決まります。だから同じ日に開いた人は、どの端末からでも全員が同じ語を見ます。スクリーンショットを送って「これ分かる？」と聞いたとき、相手の画面にも同じ語が出ているのはそのためです。日付が変われば語も変わります。",
       ]}
       steps={[
+        {
+          t: "今日の1問に答える",
+          d: "「「◯◯」の意味は？」に4つの選択肢が並びます。押した時点で判定が出て、辞典での収録と解説が下に出ます。答えは1日1回で、決めた答えは同じ日のうちは変えられません。続けて遊びたいときは、判定の下にある方言検定（全8問）へ進めます。",
+        },
         {
           t: "その日の語を読む",
           d: "カードの大きな文字がその日の方言、下が意味です。さらに下の枠に、その語を使った例文が1つ入っています。単語だけだと使いどころが分からないので、必ず文の形で置いています。",
@@ -32,7 +39,7 @@ function TodayIntro({ total, dialects }: { total: number; dialects: number }) {
         },
         {
           t: "友だちに出題する",
-          d: "共有ボタンには、語も意味も伏せた形が用意してあります。出るのは丸の数（＝文字数）とどの地方の言葉かだけなので、受け取った人はここへ答え合わせに来ることになります。",
+          d: "共有ボタンには、語も意味も伏せた形が用意してあります。出るのは丸の数（＝文字数）とどの地方の言葉かだけなので、受け取った人はここへ答え合わせに来ることになります。今日の1問の結果（🟩か⬜）も、同じように答えを伏せて共有できます。",
         },
         {
           t: "続けた日数を見る",
@@ -57,6 +64,7 @@ function TodayIntro({ total, dialects }: { total: number; dialects: number }) {
           body: [
             "その日の語は、日付から計算した番号で辞典の並びを引いています。サーバーが選んでいるわけでも、あなたに合わせて変えているわけでもありません。同じ日なら誰が開いても同じです。",
             `番号は1日ごとに辞典の中を大きく飛びながら進むので、同じ方言の語が2日続けて出ることはありません。${total.toLocaleString()}語が1回ずつ出てから最初に戻るので、一巡するまでに${total.toLocaleString()}日、およそ${(total / 365.2425).toFixed(1)}年かかります。辞典に語が足されると、その日から先の並びは組み直されます。`,
+            `今日の1問も同じ仕組みで日付から決まります。出題元は方言検定のうち、出典を1語ずつ照合した${poolSize}問です。辞典の一般語は使いません。${poolSize}日で全問が1回ずつ出て、隣り合う日の方言は重なりません。`,
             "逆に言うと、更新は1日1回だけです。何度読み込んでも日付が変わるまでは同じ語のままなので、「引き直す」ことはできません。もっとたくさんの語を続けて読みたいときは、下の一覧を開いてください。",
             "端末の日付を見て計算しているので、日付をまたいだ瞬間ではなく、あなたの端末が次の日になった時点で切り替わります。",
           ],
@@ -201,6 +209,105 @@ function StreakRow() {
   );
 }
 
+
+/**
+ * 今日の1問（手書き4択）。H2 と説明文は問題の描画分岐の外に置く（2026-09-14 の「読み込み中」事故の教訓）。
+ * 保存は端末の localStorage だけ。押した時点で判定＝start と complete は同時に送る（1日1回・保存で重複抑止）。
+ */
+function DailyQuestion() {
+  const [q, setQ] = useState<DailyQ | null>(null);
+  const [rec, setRec] = useState<{ picked: number; correct: boolean } | null>(null);
+  const [streak, setStreak] = useState(1);
+
+  useEffect(() => {
+    const day = epochDay();
+    const st = readStreak(day);
+    const s = st?.streak ?? 1;
+    setStreak(s);
+    setQ(todayQuestion());
+    const r = readDaily(day);
+    if (r) setRec({ picked: r.picked, correct: r.correct });
+    if (s >= 2 && markReturnSent(day)) track("daily_q_return", { streak: s });
+  }, []);
+
+  function pick(i: number) {
+    if (!q || rec) return;
+    const correct = i === q.answer;
+    const saved = writeDaily({ day: epochDay(), picked: i, correct });
+    setRec({ picked: i, correct });
+    if (saved) {
+      track("daily_q_start", { dialect: q.dialect });
+      track("daily_q_complete", { correct: correct ? 1 : 0, streak });
+    }
+  }
+
+  const url = typeof window !== "undefined" ? `${window.location.origin}/today` : "";
+  const href = q ? dailyQuizHref(q.dialect) : null;
+
+  return (
+    <section className="card p-5 space-y-4" aria-labelledby="daily-q-h">
+      <h2 id="daily-q-h" className="text-center text-xl font-bold">🎯 今日の1問</h2>
+      <p className="text-center text-base text-sub">
+        毎日ひとつ、方言の意味を4択で。答えると下に「今日の1語」が出ます。
+      </p>
+      {q ? (
+        <>
+          <p className="text-center text-base text-sub">{q.dialect}の言葉</p>
+          <p className="text-center text-xl font-bold font-display">{q.q}</p>
+          <div className="grid gap-3" role="group" aria-label="選択肢">
+            {q.choices.map((c, i) => {
+              const isAnswer = rec !== null && i === q.answer;
+              const isPicked = rec !== null && i === rec.picked;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => pick(i)}
+                  aria-disabled={rec !== null}
+                  className={`w-full min-h-[56px] rounded-xl border px-4 py-3 text-left text-base font-bold leading-snug ${
+                    isAnswer ? "border-green-700 bg-green-50 text-ink" : isPicked ? "border-ink bg-paper text-ink" : "border-line bg-white text-ink"
+                  } ${rec === null ? "hover:border-indigo active:scale-[0.99]" : "cursor-default"}`}
+                >
+                  {isAnswer ? "✅ " : isPicked ? "👉 " : ""}
+                  {c}
+                  {isPicked ? <span className="block text-base font-normal text-sub">あなたの答え</span> : null}
+                </button>
+              );
+            })}
+          </div>
+          {rec ? (
+            <div className="space-y-3" aria-live="polite">
+              <p className="text-base font-bold text-center">
+                {rec.correct
+                  ? "🟩 辞典の収録と一致しました"
+                  : `⬜ 辞典では「${q.word}」は「${q.choices[q.answer]}」として収録されています`}
+              </p>
+              <p className="text-base leading-relaxed">{q.explain}</p>
+              {q.also.length > 0 ? (
+                <p className="text-base text-sub">
+                  ※ 辞典は同じ語を{q.also.join("・")}にも収録しています（{q.dialect}だけの言葉ではありません）。
+                </p>
+              ) : null}
+              <ShareBar
+                text={`【今日の1問】${q.dialect}の言葉、意味わかる？ #方言ラボ`}
+                url={url}
+                block={dailyShareBlock(q, rec.correct, streak)}
+              />
+              {href ? (
+                <div className="flex justify-center">
+                  <Link href={href} className="btn-secondary">
+                    {q.dialect}検定で続ける →
+                  </Link>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      ) : null}
+    </section>
+  );
+}
+
 function TodayPage() {
   const [today, setToday] = useState<TodayWord | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -219,6 +326,9 @@ function TodayPage() {
       <ToolHero k="today" hideOnMobile alt="朝日と重なる山並みの切り絵風イラスト" />
       <h1 className="section-title text-center">📅 今日の方言</h1>
 
+      <DailyQuestion />
+
+      <h2 className="text-center text-xl font-bold">📖 今日の1語</h2>
       {today ? <TodayHero today={today} /> : <p className="text-center text-sub py-16">読み込み中…</p>}
 
       <StreakRow />
@@ -250,7 +360,7 @@ function TodayPage() {
           ))}
         </div>
       )}
-      <TodayIntro total={words.length} dialects={dialects.length - 1} />
+      <TodayIntro total={words.length} dialects={dialects.length - 1} poolSize={dailyPool().length} />
     </div>
   );
 }
