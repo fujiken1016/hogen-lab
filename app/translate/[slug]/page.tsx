@@ -7,6 +7,7 @@ import CrossSite from "@/components/CrossSite";
 import ToolReads from "@/components/ToolReads";
 import ToolReadCard from "@/components/ToolReadCard";
 import TranslateTool from "@/components/TranslateTool";
+import TranslateCrossNav from "@/components/TranslateCrossNav";
 import { DIALECT_NOTES, wordsOf } from "@/lib/data";
 import { aliasParen, aliasSentence, aliasSentenceShort } from "@/lib/dialect_alias";
 import { hasReverseDemand, reverseName } from "@/lib/translate_reverse";
@@ -78,6 +79,9 @@ const REGION_HUB: Record<string, { href: string; label: string }> = {
 const READ_CARD_SLUGS: ReadonlySet<string> = new Set([
   "kobe", "nagasaki", "shizuoka", "okayama", "tsugaru", "kumamoto", "hokkaido", "yamagata", "hiroshima",
 ]);
+// J2330（新規事業発掘 第3弾 P）：「同じ◯◯の変換ツール」「他の地方の変換ツール」を変換ツール群の直後へ出す面。
+// 試作（描画後DOMの並べ替え）で位置が測れた2面だけ。凍結面（kyoto・kansai）は絶対に入れない（下の && !frozen でも二重に止める）。
+const CROSS_NAV_EARLY_SLUGS: ReadonlySet<string> = new Set(["kagoshima", "kumamoto"]);
 const AI_FAQ_EXCLUDE: ReadonlySet<string> = new Set(["kyoto", "kansai"]);
 
 type Props = { params: Promise<{ slug: string }> };
@@ -247,6 +251,7 @@ export default async function TranslateDialectPage({ params }: Props) {
   };
 
   const frozen = isFrozenTranslate(slug);
+  const crossNavEarly = !frozen && CROSS_NAV_EARLY_SLUGS.has(slug);
   const ico = (e: string) => (frozen ? e + " " : ""); // 絵文字は A/B 凍結面（kyoto・kansai）だけ従来のまま
   const introRest = (
     <>
@@ -300,6 +305,17 @@ export default async function TranslateDialectPage({ params }: Props) {
 
       {/* J1558（K104）：変換した直後に、その方言の相棒キャラが一言あいさつ→診断へ。凍結面（kyoto・kansai）には出さない */}
       {!frozen && type && <TranslateMascotGuide dialect={dialect} slug={slug} />}
+
+      {/* J2330：他の方言への導線を、長い言葉一覧の前（変換ツール群の直後）へ。対象面だけ・中身は従来の2セクションと同じ */}
+      {crossNavEarly && (
+        <TranslateCrossNav
+          slug={slug}
+          region={region}
+          siblings={siblings.flatMap((d) => { const sl = translateSlug(d); return sl ? [{ dialect: d, slug: sl }] : []; })}
+          hub={REGION_HUB[slug]}
+          crossPicks={crossPicks.flatMap((d) => { const sl = translateSlug(d); return sl ? [{ dialect: d, slug: sl }] : []; })}
+        />
+      )}
 
       {/* J1564（K86・K96）：Google 翻訳・DeepL は入力欄が y≈190。ここは見出しの下の説明4行で入力欄が y≈520 まで下がっていた。
           ツールの中に「いまは 標準語→○○。「⇄ 逆向き」を押すと…」が既にあるので、同じ内容の2文目はツールの下へ移す（文面は同じ・順序だけ）。凍結面は従来どおり上に置く */}
@@ -476,7 +492,7 @@ export default async function TranslateDialectPage({ params }: Props) {
         </p>
       </section>
 
-      {siblings.length > 0 && (
+      {!crossNavEarly && siblings.length > 0 && (
         <section className="space-y-2">
           <h2 className="font-bold text-2xl text-center">同じ{region}の変換ツール</h2>
           <div className="flex flex-wrap justify-center gap-2">
@@ -501,7 +517,7 @@ export default async function TranslateDialectPage({ params }: Props) {
         </section>
       )}
 
-      {crossPicks.length > 0 && (
+      {!crossNavEarly && crossPicks.length > 0 && (
         <section className="space-y-2">
           <h2 className="font-bold text-2xl text-center">他の地方の変換ツール</h2>
           <div className="flex flex-wrap justify-center gap-2">
