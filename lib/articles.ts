@@ -1237,6 +1237,17 @@ export const ARTICLES: Article[] = [
     date: "2026-12-30",
     readMin: 6,
   },
+  {
+    slug: "amou-shite-kansai-ben-amai-u-onbin",
+    title: "「あもしてよ」「あもうして」とは？M-1で話題の言い方｜報じられた意味は「甘くして」",
+    description:
+      "M-1グランプリ2026の決勝で話題になった「あもしてよ」「あもうして」。報じられた意味は「甘くして」です。「く」が「う」になる形（ウ音便）でどこまで説明できるかを、国立国語研究所『方言文法全国地図』139図と見比べました。",
+    lead: "M-1グランプリ2026で話題になった「あもしてよ」「あもうして」。報じられた意味は「甘くして」です。ウ音便と、国立国語研究所の全国地図139図「高くなる」と見比べました。",
+    emoji: "🍯",
+    category: "解説",
+    date: "2026-12-30",
+    readMin: 6,
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

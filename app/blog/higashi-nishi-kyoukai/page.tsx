@@ -88,6 +88,7 @@ export default function Page() {
         「おはようございます」が全国共通なのは、
         京都で使われていたこのウ音便の形が、あいさつとして全国に広まったからだと説明されます。
         <strong>東日本の人も、朝だけは西日本の文法を使っている</strong>ことになります。
+        M-1グランプリ2026で話題になった「あもうして」（報じられた意味は「甘くして」）と、この形の関係は、<Link href="/blog/amou-shite-kansai-ben-amai-u-onbin" className="text-primary-text underline underline-offset-2">「あもしてよ」「あもうして」の記事</Link>で見比べています。
       </P>
 
       <H3>⑤ 進行形：〜てる／〜とる</H3>
