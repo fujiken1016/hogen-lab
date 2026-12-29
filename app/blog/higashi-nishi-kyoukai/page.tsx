@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta, AmazonBooks } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("higashi-nishi-kyoukai")!;
 
@@ -194,6 +195,26 @@ export default function Page() {
         <Link href="/blog/naze-hogen-umareru" className="inline-flex min-h-[48px] items-center text-sm font-bold text-primary-text underline underline-offset-2">
           → 方言はなぜ生まれるのかの記事
         </Link>
+      </P>
+
+      <H2>「〜している」の語も、辞典で引く</H2>
+      <P>
+        東西の境目で入れ替わる言い方に、「〜している」があります。西日本の語として辞典に載っている5語を並べました。
+      </P>
+      <CompactTable
+        caption="「〜している」の語（2026年12月30日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["完了・継続", "〜しとう（神戸弁）", "〜している（完了・継続）", "あの店の場所、知っとう？"],
+          ["進行中", "〜よう（神戸弁）", "〜しつつある（進行中）", "外、雨降りようで。はよ帰ろ。"],
+          ["進行", "〜ちょる（出雲弁）", "〜している（進行）", "なにしちょーかね？飯食っちょーとこだわ。"],
+          ["完了・存続", "〜ちょる（山口弁）", "〜している（完了・存続。進行中は「〜よる」）", "外は雨が降っちょるよ。"],
+          ["取ってある", "とっとっと（長崎弁）", "取ってある（確保している）", "この席、とっとっと？"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        山口の「〜ちょる」は、語釈が「〜している（完了・存続。進行中は「〜よる」）」で、例文は「外は雨が降っちょるよ。」です。出雲の「〜ちょる」は語釈が「〜している（進行）」で、同じ形でも語釈の区分が違います。神戸は「〜しとう」が完了・継続、「〜よう」が進行中と分かれています。長崎の「とっとっと」は「取ってある（確保している）」で、例文は「この席、とっとっと？」です。
       </P>
 
       <H2>まとめ</H2>

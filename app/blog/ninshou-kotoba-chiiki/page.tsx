@@ -3,6 +3,7 @@ import { ogMeta } from "@/lib/og";
 import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, WordCard, Sources, ShindanCta } from "@/components/article";
 import { getArticle } from "@/lib/articles";
+import { CompactTable } from "@/components/ArticleBlocks";
 import { BarFig } from "@/components/BarFig";
 import { StepFig, CompareFig } from "@/components/ArticleFigs";
 
@@ -274,6 +275,28 @@ export default function Page() {
         広島の「われ」「おどれ」「おんどりゃ」を辞典の例文で並べて確かめた話は、
         <Link href="/blog/hiroshima-ben-ware-odore-ninshou" className="text-primary-text underline underline-offset-2">広島弁の二人称を数えた記事</Link>
         にあります。
+      </P>
+
+      <H2>「私の家」「あなたたち」の語も、辞典で引く</H2>
+      <P>
+        人称の言葉のとなりには、「私の家」や「あなたたち」のように、人をまとめて指す言葉があります。辞典に別の項目として載っている7語を並べました。
+      </P>
+      <CompactTable
+        caption="「私の家」「あなたたち」の語（2026年12月30日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["私の家", "おらい（仙台弁）", "私の家・我が家", "今夜おらいさ泊まってげ。"],
+          ["我が家", "わげ（福島弁）", "我が家・自分の家", "今日はわげさ寄ってがっせ。"],
+          ["自分の家", "うちっち（静岡弁）", "自分の家", "今日うちっちに遊びに来るら？"],
+          ["私の家", "うちげ（鳥取弁）", "私の家", "今日はうちげに来るって約束したが。"],
+          ["私の家", "うちんく（讃岐弁）", "私の家", "学校帰りにうちんくでゲームせん？"],
+          ["あなたたち", "おまんた（新潟弁）", "あなたたち", "おまんた、どこ行くがだ？"],
+          ["私たち", "あがら（和歌山弁）", "私たち", "あがらも一緒に行こら。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        福島の「わげ」は、語釈が「我が家・自分の家」で、例文は「今日はわげさ寄ってがっせ。」です。津軽弁の「わ」は、語釈が「私、おれ」で、同じ「わ」で始まっても指すものが違います。静岡の「うちっち」は「自分の家」、鳥取の「うちげ」は「私の家」、讃岐の「うちんく」も「私の家」で、どれも辞典の語釈は家です。
       </P>
 
       <H2>人称は「地域」だけで決まらない</H2>

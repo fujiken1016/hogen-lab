@@ -5,7 +5,7 @@ import { ArticleShell, H2, P, Note, Sources } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
 import { BarFig } from "@/components/BarFig";
-import { ArticleTable } from "@/components/ArticleBlocks";
+import { CompactTable, ArticleTable } from "@/components/ArticleBlocks";
 
 const article = getArticle("onaji-kotoba-imi-chigau")!;
 
@@ -86,6 +86,7 @@ export default function Page() {
         { id: "s7", label: "変換ツールでは、どうなる？" },
         { id: "s8", label: "よくある質問" },
         { id: "s9", label: "まとめ：次にやること" },
+        { id: "needs", label: "「机を運ぶ」の語（辞典）" },
       ]} />
 
       <H2 id="s1">辞典で、同じ見出し語はどれくらい重なっている？</H2>
@@ -215,6 +216,26 @@ export default function Page() {
         標準語と音が同じで意味が違う語は、
         <Link href="/blog/hyoujungo-dato-omotteta" className={LINK}>標準語だと思ってた方言10選</Link>
         でも扱っています。
+      </P>
+
+      <H2 id="needs">「机を運ぶ」の語も、辞典で引く</H2>
+      <P>
+        同じ動作を、地域ごとに別の動詞で言う例が、辞典にもあります。「机などを運ぶ」にあたる5語を並べました。
+      </P>
+      <CompactTable
+        caption="「机を運ぶ」の語（2026年12月30日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["机を運ぶ", "つる（名古屋弁）", "（机などを）運ぶ", "掃除の時間だで、机つってちょう。"],
+          ["机を運ぶ", "つる（伊勢弁）", "（机を二人で）運ぶ", "掃除やで、その机いっしょにつってくれる？"],
+          ["机を運ぶ", "かく（讃岐弁）", "（机などを二人で）持ち運ぶ", "机を二人でかいて教室を移動した。"],
+          ["机を運ぶ", "かく（阿波弁）", "（机などを）担いで運ぶ", "机かくの、ちょっと手伝って。"],
+          ["机を運ぶ", "かく（伊予弁）", "（机などを複数人で）運ぶ", "その机、ふたりでかいてや。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        讃岐・阿波・伊予の「かく」は、語釈が「（机などを二人で）持ち運ぶ」「（机などを）担いで運ぶ」「（机などを複数人で）運ぶ」で、例文は「机を二人でかいて教室を移動した。」です。「掻く」の意味ではありません。名古屋・伊勢の「つる」も語釈は運ぶで、「机つってちょう」「その机いっしょにつってくれる？」と、掃除の場面の例文が載っています。
       </P>
 
       <H2 id="s8">よくある質問</H2>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArticleShell, H2, H3, P, Note, Sources, ShindanCta } from "@/components/article";
 import { getArticle } from "@/lib/articles";
 import { ArticleToc } from "@/components/ArticleToc";
-import { ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
+import { CompactTable, ArticleTable, BigNums, SentenceList } from "@/components/ArticleBlocks";
 
 const article = getArticle("hitei-kei-chiiki")!;
 
@@ -42,6 +42,7 @@ export default function Page() {
         { id: "s5", label: "過去の否定でも、地域が割れる" },
         { id: "s6", label: "そのほかの否定形" },
         { id: "s7", label: "まとめ：次にやること" },
+        { id: "needs", label: "「知らない」「できない」の語（辞典）" },
       ]} />
 
       <H2 id="s1">「行かん」の意味は？ 紛らわしい「いかん」との違い</H2>
@@ -226,6 +227,26 @@ export default function Page() {
           ["〜やん", "大阪の若年層。和歌山・三重・奈良南部の老年層", "周辺部にあった形が中心に入った、と説明される"],
         ]}
       />
+
+      <H2 id="needs">「知らない」「できない」「してはいけない」の語も、辞典で引く</H2>
+      <P>
+        否定の形は、「〜ない」と「〜ん」だけではありません。辞典に別の項目として載っている、否定を含む5語を並べました。
+      </P>
+      <CompactTable
+        caption="「知らない」「できない」「してはいけない」の語（2026年12月30日・方言ラボの辞典）"
+        heads={["場面", "語（方言）", "辞典の語釈", "辞典の例文"]}
+        rows={[
+          ["知らない", "しゃね（山形弁）", "知らない", "そんなこと、おれはしゃね。"],
+          ["できない", "ようせん（阿波弁）", "できない、する勇気がない", "そんな怖いこと、うちはようせんわ。"],
+          ["してはいけない", "せられん（阿波弁）", "してはいけない", "そんなことせられんでよ。"],
+          ["してはいけない", "つまらん（博多弁）", "してはいけない、だめだ", "ここで遊んだらつまらんばい。"],
+          ["だめだ", "でけん（長崎弁）", "だめだ・してはいけない", "廊下ば走ったらでけんよ。"],
+        ]}
+      />
+      <P>
+        <strong>つまずきやすい語：</strong>
+        博多の「つまらん」は、語釈が「してはいけない、だめだ」で、例文は「ここで遊んだらつまらんばい。」です。「退屈だ」の意味ではありません。長崎の「でけん」は「だめだ・してはいけない」で、例文は「廊下ば走ったらでけんよ。」と、禁止の形で出てきます。阿波の「ようせん」は「できない、する勇気がない」で、例文は「そんな怖いこと、うちはようせんわ。」と、気持ちのうえで「できない」ことを言います。
+      </P>
 
       <H2 id="s7">まとめ：次にやること</H2>
       <P>
