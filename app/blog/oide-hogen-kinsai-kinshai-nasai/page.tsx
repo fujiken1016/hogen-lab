@@ -236,6 +236,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        来る・行くと並べて、帰るの言い方は、<Link href="/blog/kaeru-hogen-inu-inuru-eno-kaeru" className="text-primary-text underline underline-offset-2">帰るの方言を辞典の17語で数えた記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -224,6 +224,10 @@ export default function Page() {
         <li>出典の記録：Wikipedia、国立国会図書館の古い方言集、国立国語研究所の『沖縄語辞典』データ集などと、辞典の語を照らし合わせた記録です。</li>
       </ul>
 
+      <P>
+        別れの挨拶と並べて、「帰る」の言い方は、<Link href="/blog/kaeru-hogen-inu-inuru-eno-kaeru" className="text-primary-text underline underline-offset-2">帰るの方言を辞典の17語で数えた記事</Link>で、「いぬ」「いぬる」を数えました。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

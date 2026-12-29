@@ -228,6 +228,10 @@ export default function Page() {
         沖縄語の「がーじゅー」（強情者）は、<Link href="/blog/okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa" className="text-primary-text underline underline-offset-2">沖縄語で人を言うことばの記事</Link>で、「がんじゅー」（丈夫）との違いとあわせて載せています。
       </P>
 
+      <P>
+        人の悪い所の言い方では、<Link href="/blog/uso-usotsuki-hogen-usokogi-oge-suragoto" className="text-primary-text underline underline-offset-2">嘘つきの方言の記事</Link>も、辞典の12語で並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

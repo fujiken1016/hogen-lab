@@ -308,6 +308,10 @@ export default function Page() {
         <li>変換ツールの結果：同日に自社のツールを実行した出力です。</li>
       </ul>
 
+      <P>
+        疲れたと並べて、具合が悪いの言い方は、<Link href="/blog/guai-warui-hogen-anbe-guts-nou" className="text-primary-text underline underline-offset-2">具合の方言を辞典の22語で数えた記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

@@ -268,6 +268,10 @@ export default function Page() {
         気温の言葉では、暑いの方言を辞典の12語で<Link href="/blog/atsui-hogen-nuge-ikireru-nukka" className="text-primary-text underline underline-offset-2">数えた記事</Link>、あたたかいの方言を辞典の20語で<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">数えた記事</Link>があります。
       </P>
 
+      <P>
+        寒いと並べて、物の冷たさの言い方は、<Link href="/blog/tsumetai-hogen-shakkoi-hyakkoi-hiyakoi" className="text-primary-text underline underline-offset-2">冷たいの方言を辞典の30語で数えた記事</Link>にあります。南部弁の「しばれる」も、そちらで冷え込みの語として扱いました。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

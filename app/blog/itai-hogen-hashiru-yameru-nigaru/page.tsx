@@ -231,6 +231,10 @@ export default function Page() {
         <li>出典の記録：国立国会図書館の古い方言集、広島市の資料、Wikipediaなどと、辞典の語を照らし合わせた記録です。</li>
       </ul>
 
+      <P>
+        痛いの「やむ」（病気になる）は、<Link href="/blog/guai-warui-hogen-anbe-guts-nou" className="text-primary-text underline underline-offset-2">具合の方言の記事</Link>で、「あんべわり」などと並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

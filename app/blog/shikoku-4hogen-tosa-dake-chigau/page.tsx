@@ -287,6 +287,10 @@ export default function Page() {
       </P>
 
 
+      <P>
+        四国の4方言で、嘘の「おげ」は<Link href="/blog/uso-usotsuki-hogen-usokogi-oge-suragoto" className="text-primary-text underline underline-offset-2">嘘の方言の記事</Link>、帰るの「いぬ」は<Link href="/blog/kaeru-hogen-inu-inuru-eno-kaeru" className="text-primary-text underline underline-offset-2">帰るの方言の記事</Link>で、讃岐・阿波・伊予・土佐の語を並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

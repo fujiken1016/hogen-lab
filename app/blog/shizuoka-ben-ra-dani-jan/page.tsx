@@ -296,6 +296,10 @@ export default function Page() {
         静岡弁の「いきれる」（蒸し暑い）は<Link href="/blog/atsui-hogen-nuge-ikireru-nukka" className="text-primary-text underline underline-offset-2">暑いの方言の記事</Link>、「ぬくとい」（暖かい）は<Link href="/blog/atatakai-hogen-nukui-nukutai-nukka" className="text-primary-text underline underline-offset-2">あたたかいの方言の記事</Link>に載せています。
       </P>
 
+      <P>
+        静岡弁の「ひゃっこい」（冷たい）は、<Link href="/blog/tsumetai-hogen-shakkoi-hyakkoi-hiyakoi" className="text-primary-text underline underline-offset-2">冷たいの方言の記事</Link>で、山形・茨城・福島の同じ形と並べています。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>

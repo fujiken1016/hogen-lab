@@ -293,6 +293,10 @@ export default function Page() {
         沖縄語の「ふらー」（ばか者）は、人を言う13語の一つとして、<Link href="/blog/okinawa-hito-wo-iu-kotoba-fuyuunaa-dikijaa-nachibusaa" className="text-primary-text underline underline-offset-2">沖縄語で人を言うことばの記事</Link>で、同書の語釈とともに載せています。
       </P>
 
+      <P>
+        ばかと並べて、嘘と嘘つきの言い方は、<Link href="/blog/uso-usotsuki-hogen-usokogi-oge-suragoto" className="text-primary-text underline underline-offset-2">嘘の方言を辞典の29語で数えた記事</Link>にあります。
+      </P>
+
       <Note title="確かめたこと、確かめられていないこと">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
