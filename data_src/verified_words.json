@@ -13173,6 +13173,30 @@
       "cycle": 128,
       "note": "第128回。WebSearch（標準）で定義に届かず。削除せず残す・断定出題に使わない",
       "src": "WebSearch（標準）1本・2026-12-30"
+    },
+    {
+      "word": "かなわん",
+      "dialect": "大阪弁",
+      "status": "unconfirmed",
+      "cycle": 129,
+      "note": "第129回。WebSearch（標準）で語釈に届かず。削除せず残す・断定出題に使わない",
+      "src": "WebSearch（標準）1本・2026-12-31"
+    },
+    {
+      "word": "がんごーずれ",
+      "dialect": "茨城弁",
+      "status": "unconfirmed",
+      "cycle": 129,
+      "note": "第129回。WebSearch（標準）で語釈に届かず。削除せず残す・断定出題に使わない",
+      "src": "WebSearch（標準）1本・2026-12-31"
+    },
+    {
+      "word": "ささる",
+      "dialect": "南部弁",
+      "status": "unconfirmed",
+      "cycle": 129,
+      "note": "第129回。WebSearch（標準）で語釈に届かず。削除せず残す・断定出題に使わない",
+      "src": "WebSearch（標準）1本・2026-12-31"
     }
   ]
 }
